@@ -174,6 +174,12 @@ Tools: pcdswidgets/common/tools
    * - Widget
      - Function
      - Example
+   * - :any:`ExpandableByteIndicator`
+     - | Compact row of bit indicators for a bitmask PV.
+       | Click to open a popup listing each labeled bit.
+       | Extra single-bit PVs can be appended, and bits with blank
+       | labels are left out of the popup.
+     - .. image:: /_static/catalog/expandable_byte_indicator.png
    * - :any:`FeatureFinder`
      - Generic "scanner" application to optimize signal.
      - .. image:: /_static/catalog/feature_finder.png
@@ -185,6 +191,12 @@ Tools: pcdswidgets/common/tools
        | specific widgets and set a dir/file path for the save file.
        | NOTE: widget is invisible at runtime (border goes away).
      - .. image:: /_static/catalog/view_saver.png
+   * - :any:`ExpertScreenLauncher`
+     - | A button which handles launching the expert screens built
+       | into the common `:LAUNCH_GUI` or `:LAUNCH_EDM` PVs. This
+       | widget is subclassed from `PyDMShellCommand` and inherits
+       | all the same properties and methods.
+     - .. image:: /_static/catalog/expert_screen_launcher.png
 
 **Imaging**
 -----------
@@ -198,13 +210,16 @@ Common: pcdswidgets/ui/imaging/common
      - Function
      - Example
    * - :any:`AcquisitionControlFull`
-     - | A panel for controlling camera acquisition, such as
-       | starting/stopping and setting the capture mode.
+     - | A panel for controlling camera acquisition, including
+       | starting/stopping acquisition and setting the capture mode.
      - N/a
    * - :any:`CameraViewerStretch`
      - | Top-level camera viewer that displays the live image alongside a
-       | sidebar of collapsible control panels.
-     - N/a
+       | sidebar of collapsible control panels. Acts as a container: any
+       | widget dropped here is automatically adopted into the sidebar on
+       | first show. Note that most imaging widgets will automatically
+       | connect to the camera preview.
+     - .. image:: /_static/catalog/camera_viewer_stretch.png
    * - :any:`CentroidTrackerFull`
      - N/a
      - N/a
@@ -220,8 +235,8 @@ Common: pcdswidgets/ui/imaging/common
      - A panel for adjusting exposure time and acquisition timing/rate.
      - N/a
    * - :any:`MarkerSelectionFull`
-     - | Widget for placing and configuring up to four crosshair markers
-       | (position, color, style, visibility) on camViewer image.
+     - | A widget for placing and configuring up to four crosshair markers
+       | (position, color, style, visibility) on the camera viewer image.
      - .. image:: /_static/catalog/marker_selection_full.png
 
 **Motion**
