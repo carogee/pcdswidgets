@@ -13,4 +13,5 @@ These are in the `Common Tools` group in the designer widgets box.
     view_saver.rst
     eps_byteindicator.rst
     expandable_byte_indicator.rst
+    expert_screen_launcher.rst
     table.rst

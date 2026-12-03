@@ -191,6 +191,12 @@ Tools: pcdswidgets/common/tools
        | specific widgets and set a dir/file path for the save file.
        | NOTE: widget is invisible at runtime (border goes away).
      - .. image:: /_static/catalog/view_saver.png
+   * - :any:`ExpertScreenLauncher`
+     - | A button which handles launching the expert screens built
+       | into the common `:LAUNCH_GUI` or `:LAUNCH_EDM` PVs. This
+       | widget is subclassed from `PyDMShellCommand` and inherits
+       | all the same properties and methods.
+     - .. image:: /_static/catalog/expert_screen_launcher.png
 
 **Imaging**
 -----------
