@@ -31,53 +31,52 @@ except ImportError:
 class MotorExpertScreenBeckhoffBase(DesignerWidget):
     DeviceName: "PyDMLabel"
     Form: "QtWidgets.QWidget"
+    PyDMByteIndicator: "PyDMByteIndicator"
+    PyDMByteIndicator_2: "PyDMByteIndicator"
+    PyDMByteIndicator_3: "PyDMByteIndicator"
+    PyDMByteIndicator_4: "PyDMByteIndicator"
+    PyDMCheckbox: "PyDMCheckbox"
+    PyDMCheckbox_2: "PyDMCheckbox"
+    PyDMTabWidget: "PyDMTabWidget"
+    acceleration_rbv: "PyDMLabel"
+    acceleration_set: "PyDMLineEdit"
     aliasCaption: "QtWidgets.QLabel"
     alias_set: "PyDMLineEdit"
     bDone_ind: "PyDMByteIndicator"
     bHomed_ind: "PyDMByteIndicator"
     bPowerEnabled_ind: "PyDMByteIndicator"
     descLine: "Line"
+    enableMode_rbv: "PyDMLabel"
+    enableMode_set: "PyDMEnumComboBox"
     encoderCount_rbv: "PyDMLabel"
     errorBool_rbv: "PyDMLabel"
     errorCode_rbv: "PyDMLabel"
     errorMessage_rbv: "PyDMLabel"
     frame: "QtWidgets.QFrame"
     hdr_readback: "QtWidgets.QLabel"
+    hdr_readback_2: "QtWidgets.QLabel"
     hdr_setpoint: "QtWidgets.QLabel"
-    highLimitEnable_rbv: "PyDMLabel"
-    highLimitEnable_set: "PyDMLineEdit"
-    highLimitTravel_rbv: "PyDMLabel"
+    hdr_setpoint_2: "QtWidgets.QLabel"
     highLimitTravel_set: "PyDMLineEdit"
     homeCmd_cmd_2: "PyDMPushButton"
     homeMode_rbv: "PyDMLabel"
     homeMode_set: "PyDMEnumComboBox"
     homePosition_rbv: "PyDMLabel"
     homePosition_set: "PyDMLineEdit"
-    lbl_done: "QtWidgets.QLabel"
+    lbl_acceleration: "QtWidgets.QLabel"
+    lbl_enableMode: "QtWidgets.QLabel"
     lbl_encoderCount: "QtWidgets.QLabel"
     lbl_errMessage: "QtWidgets.QLabel"
     lbl_errorBool: "QtWidgets.QLabel"
     lbl_errorCode: "QtWidgets.QLabel"
-    lbl_highLimitEnable: "QtWidgets.QLabel"
-    lbl_highLimitTravel: "QtWidgets.QLabel"
     lbl_homeMode: "QtWidgets.QLabel"
     lbl_homePosition: "QtWidgets.QLabel"
-    lbl_homed: "QtWidgets.QLabel"
-    lbl_lowLimitEnable: "QtWidgets.QLabel"
-    lbl_lowLimitTravel: "QtWidgets.QLabel"
-    lbl_negMotion: "QtWidgets.QLabel"
-    lbl_posMotion: "QtWidgets.QLabel"
-    lbl_powerEnabled: "QtWidgets.QLabel"
     lbl_userEnable: "QtWidgets.QLabel"
     lbl_userOffset: "QtWidgets.QLabel"
     lbl_velocity: "QtWidgets.QLabel"
-    lowLimitEnable_rbv: "PyDMLabel"
-    lowLimitEnable_set: "PyDMLineEdit"
-    lowLimitTravel_rbv: "PyDMLabel"
     lowLimitTravel_set: "PyDMLineEdit"
-    negMotionEnabled_rbv: "PyDMLabel"
-    posMotionEnabled_rbv: "PyDMLabel"
     reset_cmd: "PyDMPushButton"
+    tab_motorConfig: "QtWidgets.QWidget"
     userEnable_rbv: "PyDMLabel"
     userEnable_set: "PyDMEnumComboBox"
     userOffset_rbv: "PyDMLabel"
@@ -92,39 +91,65 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
         ],
         "MOTOR": [
             "DeviceName",
+            "PyDMByteIndicator",
+            "PyDMByteIndicator_2",
+            "PyDMByteIndicator_4",
+            "PyDMCheckbox",
+            "PyDMCheckbox_2",
+            "PyDMByteIndicator_3",
+            "lowLimitTravel_set",
+            "highLimitTravel_set",
             "bDone_ind",
             "bPowerEnabled_ind",
-            "errorBool_rbv",
-            "errorMessage_rbv",
             "bHomed_ind",
-            "encoderCount_rbv",
-            "errorCode_rbv",
-            "posMotionEnabled_rbv",
-            "negMotionEnabled_rbv",
-            "velocity_rbv",
-            "velocity_set",
-            "userOffset_rbv",
-            "userOffset_set",
-            "homeMode_rbv",
             "homeMode_set",
-            "homePosition_rbv",
+            "encoderCount_rbv",
+            "homeMode_rbv",
             "homePosition_set",
+            "homePosition_rbv",
+            "errorCode_rbv",
+            "errorBool_rbv",
+            "userOffset_set",
+            "acceleration_rbv",
+            "userOffset_rbv",
+            "velocity_set",
             "userEnable_rbv",
             "userEnable_set",
-            "highLimitEnable_rbv",
-            "highLimitEnable_set",
-            "highLimitTravel_rbv",
-            "highLimitTravel_set",
-            "lowLimitEnable_rbv",
-            "lowLimitEnable_set",
-            "lowLimitTravel_rbv",
-            "lowLimitTravel_set",
-            "reset_cmd",
+            "acceleration_set",
+            "velocity_rbv",
+            "enableMode_rbv",
+            "enableMode_set",
+            "errorMessage_rbv",
             "homeCmd_cmd_2",
+            "reset_cmd",
         ],
     }
     _widget_to_macro = {
         "DeviceName": [
+            "MOTOR",
+        ],
+        "PyDMByteIndicator": [
+            "MOTOR",
+        ],
+        "PyDMByteIndicator_2": [
+            "MOTOR",
+        ],
+        "PyDMByteIndicator_3": [
+            "MOTOR",
+        ],
+        "PyDMByteIndicator_4": [
+            "MOTOR",
+        ],
+        "PyDMCheckbox": [
+            "MOTOR",
+        ],
+        "PyDMCheckbox_2": [
+            "MOTOR",
+        ],
+        "acceleration_rbv": [
+            "MOTOR",
+        ],
+        "acceleration_set": [
             "MOTOR",
         ],
         "alias_set": [
@@ -139,6 +164,12 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
         "bPowerEnabled_ind": [
             "MOTOR",
         ],
+        "enableMode_rbv": [
+            "MOTOR",
+        ],
+        "enableMode_set": [
+            "MOTOR",
+        ],
         "encoderCount_rbv": [
             "MOTOR",
         ],
@@ -149,15 +180,6 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
             "MOTOR",
         ],
         "errorMessage_rbv": [
-            "MOTOR",
-        ],
-        "highLimitEnable_rbv": [
-            "MOTOR",
-        ],
-        "highLimitEnable_set": [
-            "MOTOR",
-        ],
-        "highLimitTravel_rbv": [
             "MOTOR",
         ],
         "highLimitTravel_set": [
@@ -178,22 +200,7 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
         "homePosition_set": [
             "MOTOR",
         ],
-        "lowLimitEnable_rbv": [
-            "MOTOR",
-        ],
-        "lowLimitEnable_set": [
-            "MOTOR",
-        ],
-        "lowLimitTravel_rbv": [
-            "MOTOR",
-        ],
         "lowLimitTravel_set": [
-            "MOTOR",
-        ],
-        "negMotionEnabled_rbv": [
-            "MOTOR",
-        ],
-        "posMotionEnabled_rbv": [
             "MOTOR",
         ],
         "reset_cmd": [
@@ -222,6 +229,30 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
         "DeviceName": [
             ("channel", """ca://${MOTOR}.DESC"""),
         ],
+        "PyDMByteIndicator": [
+            ("channel", """ca://${MOTOR}:NC:SoftPosMinOn:Val_RBV"""),
+        ],
+        "PyDMByteIndicator_2": [
+            ("channel", """ca://${MOTOR}:bNegativeMotionIsEnabled_RBV"""),
+        ],
+        "PyDMByteIndicator_3": [
+            ("channel", """ca://${MOTOR}:bPositiveMotionIsEnabled_RBV"""),
+        ],
+        "PyDMByteIndicator_4": [
+            ("channel", """ca://${MOTOR}:NC:SoftPosMaxOn:Val_RBV"""),
+        ],
+        "PyDMCheckbox": [
+            ("channel", """ca://${MOTOR}:NC:SoftPosMinOn:Goal"""),
+        ],
+        "PyDMCheckbox_2": [
+            ("channel", """ca://${MOTOR}:NC:SoftPosMaxOn:Goal"""),
+        ],
+        "acceleration_rbv": [
+            ("channel", """ca://${MOTOR}:fAcceleration_RBV"""),
+        ],
+        "acceleration_set": [
+            ("channel", """ca://${MOTOR}:fAcceleration"""),
+        ],
         "alias_set": [
             ("channel", """ca://${ALIAS}"""),
         ],
@@ -234,6 +265,12 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
         "bPowerEnabled_ind": [
             ("channel", """ca://${MOTOR}:bPowerIsEnabled_RBV"""),
         ],
+        "enableMode_rbv": [
+            ("channel", """ca://${MOTOR}:eEnableMode_RBV"""),
+        ],
+        "enableMode_set": [
+            ("channel", """ca://${MOTOR}:eEnableMode"""),
+        ],
         "encoderCount_rbv": [
             ("channel", """ca://${MOTOR}:nEncoderCount_RBV"""),
         ],
@@ -245,15 +282,6 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
         ],
         "errorMessage_rbv": [
             ("channel", """ca://${MOTOR}:sErrorMessage_RBV"""),
-        ],
-        "highLimitEnable_rbv": [
-            ("channel", """ca://${MOTOR}:NC:SoftPosMaxOn:Val_RBV"""),
-        ],
-        "highLimitEnable_set": [
-            ("channel", """ca://${MOTOR}:NC:SoftPosMaxOn:Goal"""),
-        ],
-        "highLimitTravel_rbv": [
-            ("channel", """ca://${MOTOR}:NC:MaxPos:Val_RBV"""),
         ],
         "highLimitTravel_set": [
             ("channel", """ca://${MOTOR}:NC:MaxPos:Goal"""),
@@ -273,23 +301,8 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
         "homePosition_set": [
             ("channel", """ca://${MOTOR}:fHomePosition"""),
         ],
-        "lowLimitEnable_rbv": [
-            ("channel", """ca://${MOTOR}:NC:SoftPosMinOn:Val_RBV"""),
-        ],
-        "lowLimitEnable_set": [
-            ("channel", """ca://${MOTOR}:NC:SoftPosMinOn:Goal"""),
-        ],
-        "lowLimitTravel_rbv": [
-            ("channel", """ca://${MOTOR}:NC:MinPos:Val_RBV"""),
-        ],
         "lowLimitTravel_set": [
             ("channel", """ca://${MOTOR}:NC:MinPos:Goal"""),
-        ],
-        "negMotionEnabled_rbv": [
-            ("channel", """ca://${MOTOR}:bNegativeMotionIsEnabled_RBV"""),
-        ],
-        "posMotionEnabled_rbv": [
-            ("channel", """ca://${MOTOR}:bPositiveMotionIsEnabled_RBV"""),
         ],
         "reset_cmd": [
             ("channel", """ca://${MOTOR}:bReset"""),
