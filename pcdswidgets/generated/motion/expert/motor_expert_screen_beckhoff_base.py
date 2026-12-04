@@ -316,7 +316,7 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
             ("channel", """ca://${MOTOR}:bUserEnable"""),
         ],
         "userOffset_rbv": [
-            ("channel", """ca://${MOTOR}:NC:PosBias:Val_RBV"""),
+            ("channel", """ca://${MOTOR}.OFF"""),
         ],
         "userOffset_set": [
             ("channel", """ca://${MOTOR}:NC:PosBias:Goal"""),
