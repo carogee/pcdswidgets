@@ -2,8 +2,6 @@
 # Originally generated from jinja template ui_main_widget.j2
 # This file can be safely edited to change the runtime behavior of the widget.
 
-from pydm.widgets.label import PyDMLabel
-
 from pcdswidgets.builder.designer_options import DesignerOptions
 from pcdswidgets.builder.icon_options import IconOptions
 from pcdswidgets.generated.motion.expert.motor_expert_screen_beckhoff_base import MotorExpertScreenBeckhoffBase
@@ -49,11 +47,23 @@ class MotorExpertScreenBeckhoff(MotorExpertScreenBeckhoffBase):
 
         combo.set_items = set_items
 
+        # Readback: map the integer enum value straight to the alias so the
+        # readback shows the same words as the setpoint. Driving this off the
+        # value (not the PV's enum strings) means it works even if
+        # eEnableMode_RBV is a plain integer that carries no enum strings --
+        # which would otherwise leave the label showing a bare number.
+        # value_changed is re-invoked on every value/enum-strings update, so
+        # the alias always has the final say on the displayed text.
         label = self.enableMode_rbv
+        original_value_changed = label.value_changed
 
-        def enum_strings_changed(new_enum_strings):
-            if new_enum_strings and len(new_enum_strings) == len(ENABLE_MODE_ALIASES):
-                new_enum_strings = ENABLE_MODE_ALIASES
-            PyDMLabel.enum_strings_changed(label, new_enum_strings)
+        def value_changed(new_value):
+            original_value_changed(new_value)
+            try:
+                index = int(new_value)
+            except (TypeError, ValueError):
+                return
+            if 0 <= index < len(ENABLE_MODE_ALIASES):
+                label.setText(ENABLE_MODE_ALIASES[index])
 
-        label.enum_strings_changed = enum_strings_changed
+        label.value_changed = value_changed

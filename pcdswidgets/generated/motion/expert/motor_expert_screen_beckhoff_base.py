@@ -249,7 +249,7 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
             ("channel", """ca://${MOTOR}:NC:SoftPosMaxOn:Goal"""),
         ],
         "acceleration_rbv": [
-            ("channel", """ca://${MOTOR}:fAcceleration_RBV"""),
+            ("channel", """ca://${MOTOR}.ACCL"""),
         ],
         "acceleration_set": [
             ("channel", """ca://${MOTOR}:fAcceleration"""),
@@ -322,7 +322,7 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
             ("channel", """ca://${MOTOR}:NC:PosBias:Goal"""),
         ],
         "velocity_rbv": [
-            ("channel", """ca://${MOTOR}:fVelocity_RBV"""),
+            ("channel", """ca://${MOTOR}.VELO"""),
         ],
         "velocity_set": [
             ("channel", """ca://${MOTOR}:fVelocity"""),

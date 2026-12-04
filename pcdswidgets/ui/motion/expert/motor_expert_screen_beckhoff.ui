@@ -124,6 +124,13 @@
                 <height>30</height>
                </size>
               </property>
+              <property name="font">
+               <font>
+                <pointsize>11</pointsize>
+                <weight>50</weight>
+                <bold>false</bold>
+               </font>
+              </property>
               <property name="toolTip">
                <string>User-defined alias for this motor.</string>
               </property>
@@ -154,6 +161,13 @@
                 <width>16777215</width>
                 <height>30</height>
                </size>
+              </property>
+              <property name="font">
+               <font>
+                <pointsize>11</pointsize>
+                <weight>50</weight>
+                <bold>false</bold>
+               </font>
               </property>
               <property name="toolTip">
                <string>User-defined alias for this motor.</string>
@@ -257,8 +271,13 @@ color: rgb(0, 0, 0);</string>
               <property name="maximumSize">
                <size>
                 <width>16777215</width>
-                <height>60</height>
+                <height>65</height>
                </size>
+              </property>
+              <property name="font">
+               <font>
+                <pointsize>11</pointsize>
+               </font>
               </property>
               <property name="toolTip">
                <string>Low Limit Switch Hit</string>
@@ -323,8 +342,13 @@ color: rgb(0, 0, 0);</string>
               <property name="maximumSize">
                <size>
                 <width>16777215</width>
-                <height>60</height>
+                <height>65</height>
                </size>
+              </property>
+              <property name="font">
+               <font>
+                <pointsize>11</pointsize>
+               </font>
               </property>
               <property name="toolTip">
                <string>Motion in Negative Direction Allowed</string>
@@ -389,8 +413,13 @@ color: rgb(0, 0, 0);</string>
               <property name="maximumSize">
                <size>
                 <width>16777215</width>
-                <height>60</height>
+                <height>65</height>
                </size>
+              </property>
+              <property name="font">
+               <font>
+                <pointsize>11</pointsize>
+               </font>
               </property>
               <property name="toolTip">
                <string>High Limit Switch Hit</string>
@@ -446,6 +475,11 @@ color: rgb(0, 0, 0);</string>
             </item>
             <item row="1" column="2" alignment="Qt::AlignHCenter">
              <widget class="PyDMCheckbox" name="PyDMCheckbox">
+              <property name="font">
+               <font>
+                <pointsize>11</pointsize>
+               </font>
+              </property>
               <property name="toolTip">
                <string>Low Soft Limit on/off</string>
               </property>
@@ -471,6 +505,11 @@ color: rgb(0, 0, 0);</string>
             </item>
             <item row="1" column="3" alignment="Qt::AlignHCenter">
              <widget class="PyDMCheckbox" name="PyDMCheckbox_2">
+              <property name="font">
+               <font>
+                <pointsize>11</pointsize>
+               </font>
+              </property>
               <property name="toolTip">
                <string>High Soft Limit on/off</string>
               </property>
@@ -505,8 +544,13 @@ color: rgb(0, 0, 0);</string>
               <property name="maximumSize">
                <size>
                 <width>16777215</width>
-                <height>60</height>
+                <height>65</height>
                </size>
+              </property>
+              <property name="font">
+               <font>
+                <pointsize>11</pointsize>
+               </font>
               </property>
               <property name="toolTip">
                <string>Motion in Positive Direction Allowed</string>
@@ -574,6 +618,13 @@ color: rgb(0, 0, 0);</string>
                 <height>25</height>
                </size>
               </property>
+              <property name="font">
+               <font>
+                <pointsize>11</pointsize>
+                <weight>50</weight>
+                <bold>false</bold>
+               </font>
+              </property>
               <property name="toolTip">
                <string>Low limit travel setpoint.</string>
               </property>
@@ -619,6 +670,13 @@ color: rgb(0, 0, 0);</string>
                 <width>16777215</width>
                 <height>25</height>
                </size>
+              </property>
+              <property name="font">
+               <font>
+                <pointsize>11</pointsize>
+                <weight>50</weight>
+                <bold>false</bold>
+               </font>
               </property>
               <property name="toolTip">
                <string>High limit travel setpoint.</string>
@@ -674,8 +732,13 @@ color: rgb(0, 0, 0);</string>
               <property name="maximumSize">
                <size>
                 <width>16777215</width>
-                <height>60</height>
+                <height>65</height>
                </size>
+              </property>
+              <property name="font">
+               <font>
+                <pointsize>11</pointsize>
+               </font>
               </property>
               <property name="toolTip">
                <string>Motor homed indicator.</string>
@@ -711,7 +774,7 @@ color: rgb(0, 0, 0);</string>
               </property>
              </widget>
             </item>
-            <item row="0" column="0">
+            <item row="0" column="4">
              <widget class="PyDMByteIndicator" name="bPowerEnabled_ind">
               <property name="minimumSize">
                <size>
@@ -722,8 +785,13 @@ color: rgb(0, 0, 0);</string>
               <property name="maximumSize">
                <size>
                 <width>16777215</width>
-                <height>60</height>
+                <height>65</height>
                </size>
+              </property>
+              <property name="font">
+               <font>
+                <pointsize>11</pointsize>
+               </font>
               </property>
               <property name="toolTip">
                <string>Power enabled indicator.</string>
@@ -756,18 +824,29 @@ color: rgb(0, 0, 0);</string>
               </property>
              </widget>
             </item>
-            <item row="0" column="1">
+            <item row="0" column="3">
              <layout class="QVBoxLayout" name="motionStatusLayout">
               <property name="spacing">
-               <number>0</number>
+               <number>5</number>
               </property>
               <item>
                <widget class="QLabel" name="lbl_motionStatus">
                 <property name="minimumSize">
                  <size>
                   <width>90</width>
-                  <height>0</height>
+                  <height>30</height>
                  </size>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>16777215</width>
+                  <height>30</height>
+                 </size>
+                </property>
+                <property name="font">
+                 <font>
+                  <pointsize>11</pointsize>
+                 </font>
                 </property>
                 <property name="toolTip">
                  <string>Overall motion status (moving / done / error) from the motor status word.</string>
@@ -790,14 +869,14 @@ color: rgb(0, 0, 0);</string>
                 </property>
                 <property name="minimumSize">
                  <size>
-                  <width>30</width>
-                  <height>30</height>
+                  <width>29</width>
+                  <height>29</height>
                  </size>
                 </property>
                 <property name="maximumSize">
                  <size>
-                  <width>30</width>
-                  <height>30</height>
+                  <width>29</width>
+                  <height>29</height>
                  </size>
                 </property>
                 <property name="toolTip">
@@ -832,7 +911,7 @@ color: rgb(0, 0, 0);</string>
                <widget class="PyDMLineEdit" name="homePosition_set">
                 <property name="minimumSize">
                  <size>
-                  <width>80</width>
+                  <width>85</width>
                   <height>25</height>
                  </size>
                 </property>
@@ -842,8 +921,18 @@ color: rgb(0, 0, 0);</string>
                   <height>25</height>
                  </size>
                 </property>
+                <property name="font">
+                 <font>
+                  <pointsize>-1</pointsize>
+                  <weight>50</weight>
+                  <bold>false</bold>
+                 </font>
+                </property>
                 <property name="toolTip">
                  <string>Home position setpoint.</string>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">font-size: 12px;</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignCenter</set>
@@ -1013,14 +1102,14 @@ color: rgb(0, 0, 0);</string>
                 </property>
                 <property name="font">
                  <font>
-                  <pointsize>11</pointsize>
+                  <pointsize>-1</pointsize>
                  </font>
                 </property>
                 <property name="toolTip">
                  <string>Homing mode readback.</string>
                 </property>
                 <property name="styleSheet">
-                 <string notr="true">border: 1px solid gray;</string>
+                 <string notr="true">border: 1px solid gray; font-size: 12px;</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignCenter</set>
@@ -1055,14 +1144,14 @@ color: rgb(0, 0, 0);</string>
                 </property>
                 <property name="font">
                  <font>
-                  <pointsize>11</pointsize>
+                  <pointsize>-1</pointsize>
                  </font>
                 </property>
                 <property name="toolTip">
                  <string>Home position readback.</string>
                 </property>
                 <property name="styleSheet">
-                 <string notr="true">border: 1px solid gray;</string>
+                 <string notr="true">border: 1px solid gray; font-size: 12px;</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignCenter</set>
@@ -1237,7 +1326,7 @@ color: rgb(0, 0, 0);</string>
                <widget class="PyDMEnumComboBox" name="homeMode_set">
                 <property name="minimumSize">
                  <size>
-                  <width>80</width>
+                  <width>85</width>
                   <height>25</height>
                  </size>
                 </property>
@@ -1247,8 +1336,18 @@ color: rgb(0, 0, 0);</string>
                   <height>25</height>
                  </size>
                 </property>
+                <property name="font">
+                 <font>
+                  <pointsize>-1</pointsize>
+                  <weight>50</weight>
+                  <bold>false</bold>
+                 </font>
+                </property>
                 <property name="toolTip">
                  <string>Homing mode selection.</string>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">font-size: 12px;</string>
                 </property>
                 <property name="alarmSensitiveContent">
                  <bool>false</bool>
@@ -1327,6 +1426,13 @@ color: rgb(0, 0, 0);</string>
                   <height>25</height>
                  </size>
                 </property>
+                <property name="font">
+                 <font>
+                  <pointsize>11</pointsize>
+                  <weight>50</weight>
+                  <bold>false</bold>
+                 </font>
+                </property>
                 <property name="toolTip">
                  <string>User enable selection.</string>
                 </property>
@@ -1390,6 +1496,13 @@ color: rgb(0, 0, 0);</string>
                   <height>25</height>
                  </size>
                 </property>
+                <property name="font">
+                 <font>
+                  <pointsize>11</pointsize>
+                  <weight>50</weight>
+                  <bold>false</bold>
+                 </font>
+                </property>
                 <property name="toolTip">
                  <string>Motor acceleration setpoint.</string>
                 </property>
@@ -1435,6 +1548,13 @@ color: rgb(0, 0, 0);</string>
                   <width>160</width>
                   <height>25</height>
                  </size>
+                </property>
+                <property name="font">
+                 <font>
+                  <pointsize>11</pointsize>
+                  <weight>50</weight>
+                  <bold>false</bold>
+                 </font>
                 </property>
                 <property name="toolTip">
                  <string>Motor velocity setpoint.</string>
@@ -1582,6 +1702,13 @@ color: rgb(0, 0, 0);</string>
                   <height>25</height>
                  </size>
                 </property>
+                <property name="font">
+                 <font>
+                  <pointsize>11</pointsize>
+                  <weight>50</weight>
+                  <bold>false</bold>
+                 </font>
+                </property>
                 <property name="toolTip">
                  <string>User coordinate offset setpoint.</string>
                 </property>
@@ -1728,8 +1855,18 @@ color: rgb(0, 0, 0);</string>
                   <height>25</height>
                  </size>
                 </property>
+                <property name="font">
+                 <font>
+                  <pointsize>-1</pointsize>
+                  <weight>50</weight>
+                  <bold>false</bold>
+                 </font>
+                </property>
                 <property name="toolTip">
                  <string>Automatic enable mode selection.</string>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">font-size: 12px;</string>
                 </property>
                 <property name="alarmSensitiveContent">
                  <bool>false</bool>
@@ -1791,17 +1928,35 @@ color: rgb(0, 0, 0);</string>
                 <property name="alignment">
                  <set>Qt::AlignCenter</set>
                 </property>
+                <property name="precision">
+                 <number>0</number>
+                </property>
                 <property name="showUnits">
                  <bool>true</bool>
                 </property>
                 <property name="precisionFromPV">
                  <bool>true</bool>
                 </property>
+                <property name="alarmSensitiveContent">
+                 <bool>false</bool>
+                </property>
                 <property name="alarmSensitiveBorder">
                  <bool>true</bool>
                 </property>
+                <property name="PyDMToolTip">
+                 <string/>
+                </property>
                 <property name="channel">
-                 <string>ca://${MOTOR}:fVelocity_RBV</string>
+                 <string>ca://${MOTOR}.VELO</string>
+                </property>
+                <property name="enableRichText">
+                 <bool>false</bool>
+                </property>
+                <property name="displayLabelText">
+                 <bool>false</bool>
+                </property>
+                <property name="disconnectedText">
+                 <string/>
                 </property>
                </widget>
               </item>
@@ -1850,14 +2005,14 @@ color: rgb(0, 0, 0);</string>
                 </property>
                 <property name="font">
                  <font>
-                  <pointsize>11</pointsize>
+                  <pointsize>-1</pointsize>
                  </font>
                 </property>
                 <property name="toolTip">
                  <string>Automatic enable mode readback.</string>
                 </property>
                 <property name="styleSheet">
-                 <string notr="true">border: 1px solid gray;</string>
+                 <string notr="true">border: 1px solid gray; font-size: 12px;</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignCenter</set>
@@ -1923,7 +2078,7 @@ color: rgb(0, 0, 0);</string>
                  <string/>
                 </property>
                 <property name="channel">
-                 <string>ca://${MOTOR}:fAcceleration_RBV</string>
+                 <string>ca://${MOTOR}.ACCL</string>
                 </property>
                 <property name="enableRichText">
                  <bool>false</bool>
@@ -1975,13 +2130,13 @@ color: rgb(0, 0, 0);</string>
              <widget class="QLabel" name="lbl_errMessage">
               <property name="minimumSize">
                <size>
-                <width>113</width>
+                <width>110</width>
                 <height>25</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>113</width>
+                <width>110</width>
                 <height>25</height>
                </size>
               </property>
