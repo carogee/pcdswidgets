@@ -31,13 +31,6 @@ except ImportError:
 class MotorExpertScreenBeckhoffBase(DesignerWidget):
     DeviceName: "PyDMLabel"
     Form: "QtWidgets.QWidget"
-    PyDMByteIndicator: "PyDMByteIndicator"
-    PyDMByteIndicator_2: "PyDMByteIndicator"
-    PyDMByteIndicator_3: "PyDMByteIndicator"
-    PyDMByteIndicator_4: "PyDMByteIndicator"
-    PyDMCheckbox: "PyDMCheckbox"
-    PyDMCheckbox_2: "PyDMCheckbox"
-    PyDMTabWidget: "PyDMTabWidget"
     acceleration_rbv: "PyDMLabel"
     acceleration_set: "PyDMLineEdit"
     aliasCaption: "QtWidgets.QLabel"
@@ -56,7 +49,9 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
     hdr_readback_2: "QtWidgets.QLabel"
     hdr_setpoint: "QtWidgets.QLabel"
     hdr_setpoint_2: "QtWidgets.QLabel"
+    highLimitSwitch_ind: "PyDMByteIndicator"
     highLimitTravel_set: "PyDMLineEdit"
+    highSoftLimitEnable_set: "PyDMCheckbox"
     homeCmd_cmd_2: "PyDMPushButton"
     homeMode_rbv: "PyDMLabel"
     homeMode_set: "PyDMEnumComboBox"
@@ -74,8 +69,13 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
     lbl_userEnable: "QtWidgets.QLabel"
     lbl_userOffset: "QtWidgets.QLabel"
     lbl_velocity: "QtWidgets.QLabel"
+    lowLimitSwitch_ind: "PyDMByteIndicator"
     lowLimitTravel_set: "PyDMLineEdit"
+    lowSoftLimitEnable_set: "PyDMCheckbox"
     motionStatus_led: "SvgMultiStateLED"
+    motorConfigTabs: "PyDMTabWidget"
+    negativeMotionOk_ind: "PyDMByteIndicator"
+    positiveMotionOk_ind: "PyDMByteIndicator"
     reset_cmd: "PyDMPushButton"
     tab_motorConfig: "QtWidgets.QWidget"
     userEnable_rbv: "PyDMLabel"
@@ -92,12 +92,12 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
         ],
         "MOTOR": [
             "DeviceName",
-            "PyDMByteIndicator",
-            "PyDMByteIndicator_2",
-            "PyDMByteIndicator_4",
-            "PyDMCheckbox",
-            "PyDMCheckbox_2",
-            "PyDMByteIndicator_3",
+            "lowLimitSwitch_ind",
+            "negativeMotionOk_ind",
+            "highLimitSwitch_ind",
+            "lowSoftLimitEnable_set",
+            "highSoftLimitEnable_set",
+            "positiveMotionOk_ind",
             "lowLimitTravel_set",
             "highLimitTravel_set",
             "bHomed_ind",
@@ -127,24 +127,6 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
     }
     _widget_to_macro = {
         "DeviceName": [
-            "MOTOR",
-        ],
-        "PyDMByteIndicator": [
-            "MOTOR",
-        ],
-        "PyDMByteIndicator_2": [
-            "MOTOR",
-        ],
-        "PyDMByteIndicator_3": [
-            "MOTOR",
-        ],
-        "PyDMByteIndicator_4": [
-            "MOTOR",
-        ],
-        "PyDMCheckbox": [
-            "MOTOR",
-        ],
-        "PyDMCheckbox_2": [
             "MOTOR",
         ],
         "acceleration_rbv": [
@@ -180,7 +162,13 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
         "errorMessage_rbv": [
             "MOTOR",
         ],
+        "highLimitSwitch_ind": [
+            "MOTOR",
+        ],
         "highLimitTravel_set": [
+            "MOTOR",
+        ],
+        "highSoftLimitEnable_set": [
             "MOTOR",
         ],
         "homeCmd_cmd_2": [
@@ -198,10 +186,22 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
         "homePosition_set": [
             "MOTOR",
         ],
+        "lowLimitSwitch_ind": [
+            "MOTOR",
+        ],
         "lowLimitTravel_set": [
             "MOTOR",
         ],
+        "lowSoftLimitEnable_set": [
+            "MOTOR",
+        ],
         "motionStatus_led": [
+            "MOTOR",
+        ],
+        "negativeMotionOk_ind": [
+            "MOTOR",
+        ],
+        "positiveMotionOk_ind": [
             "MOTOR",
         ],
         "reset_cmd": [
@@ -229,24 +229,6 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
     _widget_to_pre_template = {
         "DeviceName": [
             ("channel", """ca://${MOTOR}.DESC"""),
-        ],
-        "PyDMByteIndicator": [
-            ("channel", """ca://${MOTOR}:NC:SoftPosMinOn:Val_RBV"""),
-        ],
-        "PyDMByteIndicator_2": [
-            ("channel", """ca://${MOTOR}:bNegativeMotionIsEnabled_RBV"""),
-        ],
-        "PyDMByteIndicator_3": [
-            ("channel", """ca://${MOTOR}:bPositiveMotionIsEnabled_RBV"""),
-        ],
-        "PyDMByteIndicator_4": [
-            ("channel", """ca://${MOTOR}:NC:SoftPosMaxOn:Val_RBV"""),
-        ],
-        "PyDMCheckbox": [
-            ("channel", """ca://${MOTOR}:NC:SoftPosMinOn:Goal"""),
-        ],
-        "PyDMCheckbox_2": [
-            ("channel", """ca://${MOTOR}:NC:SoftPosMaxOn:Goal"""),
         ],
         "acceleration_rbv": [
             ("channel", """ca://${MOTOR}.ACCL"""),
@@ -281,8 +263,14 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
         "errorMessage_rbv": [
             ("channel", """ca://${MOTOR}:sErrorMessage_RBV"""),
         ],
+        "highLimitSwitch_ind": [
+            ("channel", """ca://${MOTOR}:NC:SoftPosMaxOn:Val_RBV"""),
+        ],
         "highLimitTravel_set": [
             ("channel", """ca://${MOTOR}:NC:MaxPos:Goal"""),
+        ],
+        "highSoftLimitEnable_set": [
+            ("channel", """ca://${MOTOR}:NC:SoftPosMaxOn:Goal"""),
         ],
         "homeCmd_cmd_2": [
             ("channel", """ca://${MOTOR}:bHomeCmd"""),
@@ -299,12 +287,24 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
         "homePosition_set": [
             ("channel", """ca://${MOTOR}:fHomePosition"""),
         ],
+        "lowLimitSwitch_ind": [
+            ("channel", """ca://${MOTOR}:NC:SoftPosMinOn:Val_RBV"""),
+        ],
         "lowLimitTravel_set": [
             ("channel", """ca://${MOTOR}:NC:MinPos:Goal"""),
+        ],
+        "lowSoftLimitEnable_set": [
+            ("channel", """ca://${MOTOR}:NC:SoftPosMinOn:Goal"""),
         ],
         "motionStatus_led": [
             ("channel", """ca://${MOTOR}.MSTA"""),
             ("motor", """${MOTOR}"""),
+        ],
+        "negativeMotionOk_ind": [
+            ("channel", """ca://${MOTOR}:bNegativeMotionIsEnabled_RBV"""),
+        ],
+        "positiveMotionOk_ind": [
+            ("channel", """ca://${MOTOR}:bPositiveMotionIsEnabled_RBV"""),
         ],
         "reset_cmd": [
             ("channel", """ca://${MOTOR}:bReset"""),
