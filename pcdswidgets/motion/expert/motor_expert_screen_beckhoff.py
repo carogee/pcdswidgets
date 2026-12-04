@@ -11,10 +11,18 @@ from pcdswidgets.generated.motion.expert.motor_expert_screen_beckhoff_base impor
 #   ALWAYS        -> "Holding Current On"  (axis stays energized)
 #   NEVER         -> "Never"               (other cases)
 #   DURING_MOTION -> "Holding Current Off" (energized only while moving)
-# The index position is preserved, so the integer written to / read back from
-# the PV is unchanged -- only the text shown to the operator is aliased. This
-# lets us present friendly names without the IOC record having to define them.
+# Used by the readback, which still shows "Never" if the PV genuinely reads it.
 ENABLE_MODE_ALIASES = ("Holding Current On", "Never", "Holding Current Off")
+
+# Operator-selectable setpoint options, each paired with its PLC enum value.
+# NEVER (1) is deliberately omitted from the dropdown. A PyDMEnumComboBox
+# normally writes/reads the item's *position*, so with the middle option gone
+# we remap position <-> PLC value to keep ALWAYS (0) and DURING_MOTION (2)
+# correct.
+ENABLE_MODE_SETPOINT_CHOICES = (
+    ("Holding Current On", 0),   # ALWAYS
+    ("Holding Current Off", 2),  # DURING_MOTION
+)
 
 
 class MotorExpertScreenBeckhoff(MotorExpertScreenBeckhoffBase):
@@ -29,25 +37,56 @@ class MotorExpertScreenBeckhoff(MotorExpertScreenBeckhoffBase):
         self._install_enable_mode_aliases()
 
     def _install_enable_mode_aliases(self):
-        """Display friendly labels for the eEnableMode enum, client-side.
+        """Present friendly eEnableMode names client-side, and drop NEVER.
 
-        The PV's own enum values and ordering are left untouched; we only swap
-        the strings shown by position. Because PyDMEnumComboBox reads/writes by
-        index (== the PV's integer value), relabeling in place keeps both the
-        setpoint writes and the readback correct even though the IOC record does
-        not define these names.
+        The PV's own enum values/ordering are untouched. The setpoint combo is
+        reduced to the two selectable options (NEVER omitted) with an explicit
+        index <-> PLC-value map so writes and the reflected selection stay
+        correct even though the combo is no longer position-indexed. The
+        readback label is driven straight off the integer value, so it still
+        shows "Never" if the PV genuinely reads NEVER.
         """
         combo = self.enableMode_set
+        labels = [text for text, _ in ENABLE_MODE_SETPOINT_CHOICES]
+        combo_to_pv = [value for _, value in ENABLE_MODE_SETPOINT_CHOICES]
+        pv_to_combo = {value: i for i, (_, value) in enumerate(ENABLE_MODE_SETPOINT_CHOICES)}
         original_set_items = combo.set_items
 
-        def set_items(enums):
-            if enums and len(enums) == len(ENABLE_MODE_ALIASES):
-                enums = ENABLE_MODE_ALIASES
-            original_set_items(enums)
+        def set_items(_enums):
+            # Ignore the PV's enum strings; always show just our filtered list.
+            original_set_items(labels)
 
         combo.set_items = set_items
+        set_items(None)  # populate now so NEVER never appears, even pre-connect
 
-        # Readback: map the integer enum value straight to the alias so the
+        # Writing: a user picking option N must write its PLC value, not N.
+        try:
+            combo.activated[int].disconnect()
+        except (TypeError, RuntimeError):
+            pass
+
+        def on_activated(index):
+            if 0 <= index < len(combo_to_pv):
+                combo.send_value_signal.emit(combo_to_pv[index])
+
+        combo.activated[int].connect(on_activated)
+        self._enable_mode_activated = on_activated  # keep a strong reference
+
+        # Reading back: select the option matching the PV value (blank if the
+        # value is NEVER or otherwise not offered).
+        original_combo_value_changed = combo.value_changed
+
+        def combo_value_changed(new_value):
+            original_combo_value_changed(new_value)
+            try:
+                value = int(new_value)
+            except (TypeError, ValueError):
+                return
+            combo.setCurrentIndex(pv_to_combo.get(value, -1))
+
+        combo.value_changed = combo_value_changed
+
+        # Readback label: map the integer enum value straight to the alias so the
         # readback shows the same words as the setpoint. Driving this off the
         # value (not the PV's enum strings) means it works even if
         # eEnableMode_RBV is a plain integer that carries no enum strings --
