@@ -301,7 +301,7 @@ Expert: pcdswidgets/ui/motion/expert
      - Function
      - Example
    * - :any:`MotorExpertScreenBeckhoff`
-     - Expert configuration options for Beckhoff motors.
+     - | Expert configuration and diagnostics for a Beckhoff (TwinCAT) motor.
      - .. image:: /_static/catalog/motor_expert_screen_beckhoff.png
 
 SmarAct: pcdswidgets/ui/motion/smaract
