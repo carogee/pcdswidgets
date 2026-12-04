@@ -2078,7 +2078,7 @@ color: rgb(0, 0, 0);</string>
                  <string/>
                 </property>
                 <property name="channel">
-                 <string>ca://${MOTOR}.ACCL</string>
+                 <string>ca://${MOTOR}.ACCS</string>
                 </property>
                 <property name="enableRichText">
                  <bool>false</bool>

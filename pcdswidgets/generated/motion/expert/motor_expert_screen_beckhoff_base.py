@@ -231,7 +231,7 @@ class MotorExpertScreenBeckhoffBase(DesignerWidget):
             ("channel", """ca://${MOTOR}.DESC"""),
         ],
         "acceleration_rbv": [
-            ("channel", """ca://${MOTOR}.ACCL"""),
+            ("channel", """ca://${MOTOR}.ACCS"""),
         ],
         "acceleration_set": [
             ("channel", """ca://${MOTOR}:fAcceleration"""),
