@@ -20,7 +20,7 @@ ENABLE_MODE_ALIASES = ("Holding Current On", "Never", "Holding Current Off")
 # we remap position <-> PLC value to keep ALWAYS (0) and DURING_MOTION (2)
 # correct.
 ENABLE_MODE_SETPOINT_CHOICES = (
-    ("Holding Current On", 0),   # ALWAYS
+    ("Holding Current On", 0),  # ALWAYS
     ("Holding Current Off", 2),  # DURING_MOTION
 )
 
