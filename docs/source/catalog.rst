@@ -301,11 +301,7 @@ Expert: pcdswidgets/ui/motion/expert
      - Function
      - Example
    * - :any:`MotorExpertScreenBeckhoff`
-     - | Expert configuration and diagnostics for a Beckhoff (TwinCAT) motor:
-       | soft limit switches and enables, drive/done/homed status indicators,
-       | and readback/setpoint fields for home mode, home position, velocity,
-       | acceleration, user offset, power enable, and enable mode, plus error
-       | code/message readouts with home and clear-error commands.
+     - | Expert configuration and diagnostics for a Beckhoff (TwinCAT) motor.
      - .. image:: /_static/catalog/motor_expert_screen_beckhoff.png
 
 SmarAct: pcdswidgets/ui/motion/smaract
