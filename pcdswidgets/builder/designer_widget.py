@@ -286,7 +286,7 @@ class MacroValueEditor(QDialog):
         for prop_name, value in self.widget.editable_str_properties.items():
             self.edit_widgets[prop_name] = QLineEdit()
             self.edit_widgets[prop_name].setText(self.widget.property(prop_name) or value)
-            edit_form_layout.addRow(prop_name.lower(), self.edit_widgets[prop_name])
+            edit_form_layout.addRow(prop_name, self.edit_widgets[prop_name])
 
         for prop_name, choices in self.widget.editable_choice_properties.items():
             combo = QComboBox()
@@ -318,7 +318,10 @@ class MacroValueEditor(QDialog):
 
     def save_changes(self):
         for macro_name, widget in self.edit_widgets.items():
-            update_property_for_widget(self.widget, macro_name.lower(), widget.text())
+            # automatically generated macro properties are caps in text and lower in property name;
+            # editable_str_properties are real Qt property names, used as-is.
+            prop_name = macro_name.lower() if macro_name in self.widget._macro_values else macro_name
+            update_property_for_widget(self.widget, prop_name, widget.text())
         for prop_name, combo in self.choice_widgets.items():
             update_property_for_widget(self.widget, prop_name, combo.currentData())
         if self.sender() == self.save_button:

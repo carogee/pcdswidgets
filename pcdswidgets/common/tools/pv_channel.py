@@ -77,3 +77,19 @@ class PVChannel(QObject):
 
     def write(self, value: float) -> None:
         self._value_signal.emit(value)
+
+    def disconnect(self, destroying: bool = False) -> None:
+        """Disconnect from the PV and cancel any pending reconnect attempt.
+
+        Pass ``destroying=True`` when calling from a teardown hook such as the
+        parent widget's ``destroyed`` signal. By then Qt has already deleted
+        this object (and its retry timer), so the timer is left alone, and PyDM
+        lets Qt drop the signal connections instead of touching plugin
+        connections that may already be gone during application exit.
+        """
+        if not destroying:
+            self._retry_timer.stop()
+        if self._channel is not None:
+            self._channel.disconnect(destroying=destroying)
+            self._channel = None
+        self._address = None
