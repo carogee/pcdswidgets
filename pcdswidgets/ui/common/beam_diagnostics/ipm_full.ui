@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>944</width>
-    <height>171</height>
+    <height>318</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -127,22 +127,6 @@
              <string/>
             </property>
             <layout class="QGridLayout" name="targetGrid">
-             <item row="1" column="2">
-              <widget class="PyDMEnumComboBox" name="PyDMEnumComboBox_state">
-               <property name="minimumSize">
-                <size>
-                 <width>120</width>
-                 <height>0</height>
-                </size>
-               </property>
-               <property name="toolTip">
-                <string>Insert target: select OUT / TARGET1-4 to drive the state positioner.</string>
-               </property>
-               <property name="channel">
-                <string>ca://${P}:MMS:STATE:SET</string>
-               </property>
-              </widget>
-             </item>
              <item row="1" column="0">
               <widget class="QLabel" name="stateLabel">
                <property name="font">
@@ -209,6 +193,22 @@ PyDMShellCommand:pressed {
                 <stringlist>
                  <string>pcdswidgets-show IPM_target_expert --P ${P}</string>
                 </stringlist>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="2">
+              <widget class="PyDMEnumComboBox" name="PyDMEnumComboBox_state">
+               <property name="minimumSize">
+                <size>
+                 <width>120</width>
+                 <height>0</height>
+                </size>
+               </property>
+               <property name="toolTip">
+                <string>Insert target: select OUT / TARGET1-4 to drive the state positioner.</string>
+               </property>
+               <property name="channel">
+                <string>ca://${P}:MMS:STATE:SET</string>
                </property>
               </widget>
              </item>
@@ -523,6 +523,13 @@ PyDMShellCommand:pressed {
         </item>
        </layout>
       </item>
+      <item>
+       <widget class="MotorStateMover" name="MotorStateMover">
+        <property name="toolTip">
+         <string/>
+        </property>
+       </widget>
+      </item>
      </layout>
     </widget>
    </item>
@@ -543,6 +550,11 @@ PyDMShellCommand:pressed {
    <class>PyDMLabel</class>
    <extends>QLabel</extends>
    <header>pydm.widgets.label</header>
+  </customwidget>
+  <customwidget>
+   <class>MotorStateMover</class>
+   <extends>QWidget</extends>
+   <header>pcdswidgets.motion.common.motor_state_mover</header>
   </customwidget>
   <customwidget>
    <class>ThrottledPyDMLabel</class>

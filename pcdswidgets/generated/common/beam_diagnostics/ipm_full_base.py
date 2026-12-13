@@ -32,6 +32,7 @@ class IpmFullBase(DesignerWidget):
     DeviceName: "QtWidgets.QLabel"
     ExpertButton: "PyDMShellCommand"
     Form: "QtWidgets.QWidget"
+    MotorStateMover: "MotorStateMover"
     PyDMEnumComboBox_state: "PyDMEnumComboBox"
     PyDMLabel_readback: "PyDMLabel"
     PyDMLabel_sum: "ThrottledPyDMLabel"
@@ -52,9 +53,9 @@ class IpmFullBase(DesignerWidget):
     _macro_to_widget = {
         "P": [
             "DeviceName",
-            "PyDMEnumComboBox_state",
             "PyDMLabel_readback",
             "ExpertButton",
+            "PyDMEnumComboBox_state",
         ],
         "W8": [
             "PyDMLabel_sum",

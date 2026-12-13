@@ -14,12 +14,13 @@ from pydm.widgets.shell_command import PyDMShellCommand
 from qtpy import QtCore, QtGui, QtWidgets
 
 from pcdswidgets.common.beam_diagnostics.ipm_widgets import ThrottledPyDMLabel
+from pcdswidgets.motion.common.motor_state_mover import MotorStateMover
 
 
 class Ui_Form(object):
     def setupUi(self, Form):
         Form.setObjectName("Form")
-        Form.resize(944, 171)
+        Form.resize(944, 318)
         self.outerLayout = QtWidgets.QVBoxLayout(Form)
         self.outerLayout.setContentsMargins(2, 2, 2, 2)
         self.outerLayout.setObjectName("outerLayout")
@@ -74,10 +75,6 @@ class Ui_Form(object):
         self.targetBox.setObjectName("targetBox")
         self.targetGrid = QtWidgets.QGridLayout(self.targetBox)
         self.targetGrid.setObjectName("targetGrid")
-        self.PyDMEnumComboBox_state = PyDMEnumComboBox(self.targetBox)
-        self.PyDMEnumComboBox_state.setMinimumSize(QtCore.QSize(120, 0))
-        self.PyDMEnumComboBox_state.setObjectName("PyDMEnumComboBox_state")
-        self.targetGrid.addWidget(self.PyDMEnumComboBox_state, 1, 2, 1, 1)
         self.stateLabel = QtWidgets.QLabel(self.targetBox)
         font = QtGui.QFont()
         font.setPointSize(11)
@@ -113,6 +110,10 @@ class Ui_Form(object):
         self.ExpertButton.setShowIcon(True)
         self.ExpertButton.setObjectName("ExpertButton")
         self.targetGrid.addWidget(self.ExpertButton, 1, 3, 1, 1)
+        self.PyDMEnumComboBox_state = PyDMEnumComboBox(self.targetBox)
+        self.PyDMEnumComboBox_state.setMinimumSize(QtCore.QSize(120, 0))
+        self.PyDMEnumComboBox_state.setObjectName("PyDMEnumComboBox_state")
+        self.targetGrid.addWidget(self.PyDMEnumComboBox_state, 1, 2, 1, 1)
         self.targetColumn.addWidget(self.targetBox)
         self.row1.addLayout(self.targetColumn)
         self.diodeColumn = QtWidgets.QVBoxLayout()
@@ -243,6 +244,10 @@ class Ui_Form(object):
         self.diodeColumn.addWidget(self.diodeBox)
         self.row1.addLayout(self.diodeColumn)
         self.verticalLayout.addLayout(self.row1)
+        self.MotorStateMover = MotorStateMover(self.screenFrame)
+        self.MotorStateMover.setToolTip("")
+        self.MotorStateMover.setObjectName("MotorStateMover")
+        self.verticalLayout.addWidget(self.MotorStateMover)
         self.outerLayout.addWidget(self.screenFrame)
 
         self.retranslateUi(Form)
@@ -252,12 +257,12 @@ class Ui_Form(object):
         _translate = QtCore.QCoreApplication.translate
         Form.setWindowTitle(_translate("Form", "IPM Full"))
         self.targetTitle.setText(_translate("Form", "Target"))
-        self.PyDMEnumComboBox_state.setToolTip(
-            _translate("Form", "Insert target: select OUT / TARGET1-4 to drive the state positioner.")
-        )
         self.stateLabel.setText(_translate("Form", "State"))
         self.ExpertButton.setToolTip(_translate("Form", "Open the target state-positioner expert screen."))
         self.ExpertButton.setPyDMIcon(_translate("Form", "cog"))
+        self.PyDMEnumComboBox_state.setToolTip(
+            _translate("Form", "Insert target: select OUT / TARGET1-4 to drive the state positioner.")
+        )
         self.diodeTitle.setText(_translate("Form", "Wave8 Diodes"))
         self.yposLabel.setText(_translate("Form", "Y Pos"))
         self.PyDMShellCommand.setPyDMIcon(_translate("Form", "cog"))
