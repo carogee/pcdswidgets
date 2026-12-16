@@ -208,15 +208,13 @@ Beam Diagnostics: pcdswidgets/common/beam_diagnostics
      - Example
    * - :any:`IpmVert`
      - | Vertical intensity-position-monitor (IPM) Wave8-diode panel: live
-       | Sum / X Pos / Y Pos readouts stacked vertically, with a button to
-       | open the Wave8 Configuration screen. Pairs with a MotorStateMover
+       | Sum / X Pos / Y Pos readouts stacked vertically, with Wave8 Configuration screen button. Pairs with a MotorStateMover
        | for the target state.
      - .. image:: /_static/catalog/ipm_vert.png
    * - ``IPM_target_expert``
      - | Expert screen for the IPM target state positioner (opened from the
        | MotorStateMover expert button, or via ``pcdswidgets-show IPM_target_expert``):
-       | state control, status/error readouts with a Clear Error button,
-       | and the configured target positions with editable setpoints.
+       | state control, status/error readouts, and configured target positions with editable setpoints.
      - .. image:: /_static/catalog/ipm_target_expert.png
 
 **Imaging**
