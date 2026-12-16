@@ -11,4 +11,4 @@ box.
 .. toctree::
     :maxdepth: 1
 
-    ipm_full.rst
+    ipm_vert.rst

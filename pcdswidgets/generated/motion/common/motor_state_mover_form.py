@@ -146,9 +146,7 @@ class Ui_Form(object):
         font.setBold(True)
         font.setWeight(75)
         self.expertScreenButton.setFont(font)
-        self.expertScreenButton.setFilenames(
-            ["/reg/g/pcds/epics-dev/cagee/screens/screen_dev/XPP/IPM_target_expert.ui"]
-        )
+        self.expertScreenButton.setFilenames(["pcdswidgets/screens/common/beam_diagnostics/IPM_target_expert.ui"])
         self.expertScreenButton.setShowIcon(False)
         self.expertScreenButton.setOpenInNewWindow(True)
         self.expertScreenButton.setObjectName("expertScreenButton")
@@ -217,11 +215,11 @@ class Ui_Form(object):
         self.stateSelector.setWhatsThis(
             _translate("Form", "This dropdown writes the selected state to the setpoint PV.")
         )
-        self.expertScreenButton.setToolTip(_translate("Form", "Open the expert screen (Normal + Configuration tabs)."))
+        self.expertScreenButton.setToolTip(_translate("Form", "Open the target state expert screen."))
         self.expertScreenButton.setWhatsThis(
             _translate(
                 "Form",
-                "Opens motor_state_mover_expert.py, forwarding the DEVICE, STATE_COUNT and DEVICE_TOKENS macros.",
+                "Opens pcdswidgets/screens/common/beam_diagnostics/IPM_target_expert.ui (resolved to an absolute package path at runtime), forwarding the DEVICE macro.",
             )
         )
         self.expertScreenButton.setText(_translate("Form", "Expert\nScreen"))

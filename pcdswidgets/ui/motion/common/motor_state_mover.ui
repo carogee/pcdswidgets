@@ -397,10 +397,10 @@
            </font>
           </property>
           <property name="toolTip">
-           <string>Open the expert screen (Normal + Configuration tabs).</string>
+           <string>Open the target state expert screen.</string>
           </property>
           <property name="whatsThis">
-           <string>Opens motor_state_mover_expert.py, forwarding the DEVICE, STATE_COUNT and DEVICE_TOKENS macros.</string>
+           <string>Opens pcdswidgets/screens/common/beam_diagnostics/IPM_target_expert.ui (resolved to an absolute package path at runtime), forwarding the DEVICE macro.</string>
           </property>
           <property name="text">
            <string>Expert
@@ -408,7 +408,7 @@ Screen</string>
           </property>
           <property name="filenames">
            <stringlist>
-            <string>/reg/g/pcds/epics-dev/cagee/screens/screen_dev/XPP/IPM_target_expert.ui</string>
+            <string>pcdswidgets/screens/common/beam_diagnostics/IPM_target_expert.ui</string>
            </stringlist>
           </property>
           <property name="showIcon">

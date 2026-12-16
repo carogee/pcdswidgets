@@ -66,7 +66,7 @@
          </font>
         </property>
         <property name="text">
-         <string>Target State  ${P}</string>
+         <string>Target State  ${DEVICE}</string>
         </property>
         <property name="alignment">
          <set>Qt::AlignCenter</set>
@@ -118,7 +118,7 @@
             <bool>true</bool>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:GET_RBV</string>
+            <string>ca://${DEVICE}:STATE:GET_RBV</string>
            </property>
           </widget>
          </item>
@@ -149,7 +149,7 @@
             <string>Command the target state (OUT / TARGET1-4).</string>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:SET</string>
+            <string>ca://${DEVICE}:STATE:SET</string>
            </property>
           </widget>
          </item>
@@ -201,7 +201,7 @@
             <bool>true</bool>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:ERR_RBV</string>
+            <string>ca://${DEVICE}:STATE:ERR_RBV</string>
            </property>
           </widget>
          </item>
@@ -216,7 +216,7 @@
             <set>Qt::AlignCenter</set>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:DONE_RBV</string>
+            <string>ca://${DEVICE}:STATE:DONE_RBV</string>
            </property>
           </widget>
          </item>
@@ -255,7 +255,7 @@
             <bool>true</bool>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:ERRMSG_RBV</string>
+            <string>ca://${DEVICE}:STATE:ERRMSG_RBV</string>
            </property>
            <property name="displayFormat">
             <enum>PyDMLabel::String</enum>
@@ -273,7 +273,7 @@
             <set>Qt::AlignCenter</set>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:BUSY_RBV</string>
+            <string>ca://${DEVICE}:STATE:BUSY_RBV</string>
            </property>
           </widget>
          </item>
@@ -312,7 +312,7 @@
             <set>Qt::AlignCenter</set>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:ERRID_RBV</string>
+            <string>ca://${DEVICE}:STATE:ERRID_RBV</string>
            </property>
           </widget>
          </item>
@@ -337,7 +337,7 @@
             <string>Clear Error</string>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:RESET</string>
+            <string>ca://${DEVICE}:STATE:RESET</string>
            </property>
            <property name="pressValue">
             <string>1</string>
@@ -464,7 +464,7 @@
             </font>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:01:NAME_RBV</string>
+            <string>ca://${DEVICE}:STATE:01:NAME_RBV</string>
            </property>
            <property name="displayFormat">
             <enum>PyDMLabel::String</enum>
@@ -486,7 +486,7 @@
             <bool>false</bool>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:01:SETPOINT</string>
+            <string>ca://${DEVICE}:STATE:01:SETPOINT</string>
            </property>
           </widget>
          </item>
@@ -508,7 +508,7 @@
             <bool>false</bool>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:01:SETPOINT_RBV</string>
+            <string>ca://${DEVICE}:STATE:01:SETPOINT_RBV</string>
            </property>
           </widget>
          </item>
@@ -527,7 +527,7 @@
             <bool>false</bool>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:01:VELO</string>
+            <string>ca://${DEVICE}:STATE:01:VELO</string>
            </property>
           </widget>
          </item>
@@ -539,7 +539,7 @@
             </font>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:02:NAME_RBV</string>
+            <string>ca://${DEVICE}:STATE:02:NAME_RBV</string>
            </property>
            <property name="displayFormat">
             <enum>PyDMLabel::String</enum>
@@ -561,7 +561,7 @@
             <bool>false</bool>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:02:SETPOINT</string>
+            <string>ca://${DEVICE}:STATE:02:SETPOINT</string>
            </property>
           </widget>
          </item>
@@ -583,7 +583,7 @@
             <bool>false</bool>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:02:SETPOINT_RBV</string>
+            <string>ca://${DEVICE}:STATE:02:SETPOINT_RBV</string>
            </property>
           </widget>
          </item>
@@ -602,7 +602,7 @@
             <bool>false</bool>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:02:VELO</string>
+            <string>ca://${DEVICE}:STATE:02:VELO</string>
            </property>
           </widget>
          </item>
@@ -614,7 +614,7 @@
             </font>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:03:NAME_RBV</string>
+            <string>ca://${DEVICE}:STATE:03:NAME_RBV</string>
            </property>
            <property name="displayFormat">
             <enum>PyDMLabel::String</enum>
@@ -636,7 +636,7 @@
             <bool>false</bool>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:03:SETPOINT</string>
+            <string>ca://${DEVICE}:STATE:03:SETPOINT</string>
            </property>
           </widget>
          </item>
@@ -658,7 +658,7 @@
             <bool>false</bool>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:03:SETPOINT_RBV</string>
+            <string>ca://${DEVICE}:STATE:03:SETPOINT_RBV</string>
            </property>
           </widget>
          </item>
@@ -677,7 +677,7 @@
             <bool>false</bool>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:03:VELO</string>
+            <string>ca://${DEVICE}:STATE:03:VELO</string>
            </property>
           </widget>
          </item>
@@ -689,7 +689,7 @@
             </font>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:04:NAME_RBV</string>
+            <string>ca://${DEVICE}:STATE:04:NAME_RBV</string>
            </property>
            <property name="displayFormat">
             <enum>PyDMLabel::String</enum>
@@ -711,7 +711,7 @@
             <bool>false</bool>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:04:SETPOINT</string>
+            <string>ca://${DEVICE}:STATE:04:SETPOINT</string>
            </property>
           </widget>
          </item>
@@ -733,7 +733,7 @@
             <bool>false</bool>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:04:SETPOINT_RBV</string>
+            <string>ca://${DEVICE}:STATE:04:SETPOINT_RBV</string>
            </property>
           </widget>
          </item>
@@ -752,7 +752,7 @@
             <bool>false</bool>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:04:VELO</string>
+            <string>ca://${DEVICE}:STATE:04:VELO</string>
            </property>
           </widget>
          </item>
@@ -764,7 +764,7 @@
             </font>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:05:NAME_RBV</string>
+            <string>ca://${DEVICE}:STATE:05:NAME_RBV</string>
            </property>
            <property name="displayFormat">
             <enum>PyDMLabel::String</enum>
@@ -786,7 +786,7 @@
             <bool>false</bool>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:05:SETPOINT</string>
+            <string>ca://${DEVICE}:STATE:05:SETPOINT</string>
            </property>
           </widget>
          </item>
@@ -808,7 +808,7 @@
             <bool>false</bool>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:05:SETPOINT_RBV</string>
+            <string>ca://${DEVICE}:STATE:05:SETPOINT_RBV</string>
            </property>
           </widget>
          </item>
@@ -827,7 +827,7 @@
             <bool>false</bool>
            </property>
            <property name="channel">
-            <string>ca://${P}:MMS:STATE:05:VELO</string>
+            <string>ca://${DEVICE}:STATE:05:VELO</string>
            </property>
           </widget>
          </item>
