@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>226</width>
+    <height>233</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>IPM Full</string>
+  </property>
+  <layout class="QVBoxLayout" name="outerLayout">
+   <property name="leftMargin">
+    <number>2</number>
+   </property>
+   <property name="topMargin">
+    <number>2</number>
+   </property>
+   <property name="rightMargin">
+    <number>2</number>
+   </property>
+   <property name="bottomMargin">
+    <number>2</number>
+   </property>
+   <item>
+    <widget class="QFrame" name="screenFrame">
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Plain</enum>
+     </property>
+     <property name="lineWidth">
+      <number>0</number>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout">
+      <property name="spacing">
+       <number>6</number>
+      </property>
+      <property name="leftMargin">
+       <number>8</number>
+      </property>
+      <property name="topMargin">
+       <number>8</number>
+      </property>
+      <property name="rightMargin">
+       <number>8</number>
+      </property>
+      <property name="bottomMargin">
+       <number>8</number>
+      </property>
+      <item>
+       <layout class="QHBoxLayout" name="row1">
+        <property name="spacing">
+         <number>12</number>
+        </property>
+        <item>
+         <layout class="QVBoxLayout" name="targetColumn">
+          <item>
+           <layout class="QHBoxLayout" name="targetHeader">
+            <item>
+             <widget class="QGroupBox" name="diodeBox">
+              <property name="title">
+               <string/>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">QGroupBox#diodeBox { border: none; margin-top: 0px; }</string>
+              </property>
+              <layout class="QGridLayout" name="diodeGrid">
+               <item row="2" column="1">
+                <widget class="QLabel" name="yposLabel">
+                 <property name="font">
+                  <font>
+                   <pointsize>11</pointsize>
+                  </font>
+                 </property>
+                 <property name="text">
+                  <string>Y Pos</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="2">
+                <widget class="ThrottledPyDMLabel" name="PyDMLabel_ypos">
+                 <property name="font">
+                  <font>
+                   <pointsize>11</pointsize>
+                  </font>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                 </property>
+                 <property name="precision">
+                  <number>4</number>
+                 </property>
+                 <property name="precisionFromPV">
+                  <bool>false</bool>
+                 </property>
+                 <property name="alarmSensitiveContent">
+                  <bool>true</bool>
+                 </property>
+                 <property name="channel">
+                  <string>ca://${W8}:YPOS</string>
+                 </property>
+                 <property name="throttleRate" stdset="0">
+                  <double>5.000000000000000</double>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="2">
+                <widget class="ThrottledPyDMLabel" name="PyDMLabel_xpos">
+                 <property name="font">
+                  <font>
+                   <pointsize>11</pointsize>
+                  </font>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                 </property>
+                 <property name="precision">
+                  <number>4</number>
+                 </property>
+                 <property name="precisionFromPV">
+                  <bool>false</bool>
+                 </property>
+                 <property name="alarmSensitiveContent">
+                  <bool>true</bool>
+                 </property>
+                 <property name="channel">
+                  <string>ca://${W8}:XPOS</string>
+                 </property>
+                 <property name="throttleRate" stdset="0">
+                  <double>5.000000000000000</double>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLabel" name="sumLabel">
+                 <property name="font">
+                  <font>
+                   <pointsize>11</pointsize>
+                  </font>
+                 </property>
+                 <property name="text">
+                  <string>Sum</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="2">
+                <widget class="ThrottledPyDMLabel" name="PyDMLabel_sum">
+                 <property name="minimumSize">
+                  <size>
+                   <width>110</width>
+                   <height>0</height>
+                  </size>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <pointsize>11</pointsize>
+                  </font>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                 </property>
+                 <property name="precision">
+                  <number>2</number>
+                 </property>
+                 <property name="precisionFromPV">
+                  <bool>false</bool>
+                 </property>
+                 <property name="alarmSensitiveContent">
+                  <bool>true</bool>
+                 </property>
+                 <property name="channel">
+                  <string>ca://${W8}:SUM</string>
+                 </property>
+                 <property name="throttleRate" stdset="0">
+                  <double>5.000000000000000</double>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QLabel" name="xposLabel">
+                 <property name="font">
+                  <font>
+                   <pointsize>11</pointsize>
+                  </font>
+                 </property>
+                 <property name="text">
+                  <string>X Pos</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="1" colspan="2">
+                <widget class="PyDMShellCommand" name="wave8ExpertButton">
+                 <property name="font">
+                  <font>
+                   <pointsize>11</pointsize>
+                  </font>
+                 </property>
+                 <property name="toolTip">
+                  <string>Open the Wave8 expert screen for this IOC (W8_EXPERT_CMD macro).</string>
+                 </property>
+                 <property name="text">
+                  <string>Wave8 Config</string>
+                 </property>
+                 <property name="showIcon">
+                  <bool>false</bool>
+                 </property>
+                 <property name="commands">
+                  <stringlist>
+                   <string>bash ${W8_EXPERT_CMD}</string>
+                  </stringlist>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>PyDMShellCommand</class>
+   <extends>QPushButton</extends>
+   <header>pydm.widgets.shell_command</header>
+  </customwidget>
+  <customwidget>
+   <class>PyDMLabel</class>
+   <extends>QLabel</extends>
+   <header>pydm.widgets.label</header>
+  </customwidget>
+  <customwidget>
+   <class>ThrottledPyDMLabel</class>
+   <extends>PyDMLabel</extends>
+   <header>pcdswidgets.common.beam_diagnostics.ipm_widgets</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

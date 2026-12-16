@@ -21,7 +21,7 @@ from pcdswidgets.motion.common.state_mover_common import MovingLabel
 class Ui_Form(object):
     def setupUi(self, Form):
         Form.setObjectName("Form")
-        Form.resize(680, 110)
+        Form.resize(680, 115)
         self.verticalLayout = QtWidgets.QVBoxLayout(Form)
         self.verticalLayout.setContentsMargins(0, 0, 0, 0)
         self.verticalLayout.setObjectName("verticalLayout")
@@ -99,8 +99,8 @@ class Ui_Form(object):
         self.movingIndicatorLayout.addWidget(self.movingIndicator, 0, QtCore.Qt.AlignHCenter)
         self.movingIndicatorLabel = MovingLabel(self.movingIndicatorBox)
         self.movingIndicatorLabel.setAlignment(QtCore.Qt.AlignCenter)
-        self.movingIndicatorLabel.setAlarmSensitiveContent(False)
-        self.movingIndicatorLabel.setAlarmSensitiveBorder(False)
+        self.movingIndicatorLabel.setProperty("alarmSensitiveContent", False)
+        self.movingIndicatorLabel.setProperty("alarmSensitiveBorder", False)
         self.movingIndicatorLabel.setObjectName("movingIndicatorLabel")
         self.movingIndicatorLayout.addWidget(self.movingIndicatorLabel)
         self.mainRow.addWidget(self.movingIndicatorBox, 0, QtCore.Qt.AlignVCenter)
@@ -110,8 +110,8 @@ class Ui_Form(object):
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.stateReadback.sizePolicy().hasHeightForWidth())
         self.stateReadback.setSizePolicy(sizePolicy)
-        self.stateReadback.setMinimumSize(QtCore.QSize(170, 46))
-        self.stateReadback.setMaximumSize(QtCore.QSize(16777215, 46))
+        self.stateReadback.setMinimumSize(QtCore.QSize(90, 46))
+        self.stateReadback.setMaximumSize(QtCore.QSize(180, 46))
         font = QtGui.QFont()
         font.setPointSize(20)
         font.setBold(True)
@@ -126,8 +126,8 @@ class Ui_Form(object):
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.stateSelector.sizePolicy().hasHeightForWidth())
         self.stateSelector.setSizePolicy(sizePolicy)
-        self.stateSelector.setMinimumSize(QtCore.QSize(150, 46))
-        self.stateSelector.setMaximumSize(QtCore.QSize(16777215, 46))
+        self.stateSelector.setMinimumSize(QtCore.QSize(90, 46))
+        self.stateSelector.setMaximumSize(QtCore.QSize(190, 46))
         font = QtGui.QFont()
         font.setPointSize(16)
         self.stateSelector.setFont(font)
@@ -146,7 +146,9 @@ class Ui_Form(object):
         font.setBold(True)
         font.setWeight(75)
         self.expertScreenButton.setFont(font)
-        self.expertScreenButton.setFilenames(["pcdswidgets/screens/motion/motor_state_mover_expert.py"])
+        self.expertScreenButton.setFilenames(
+            ["/reg/g/pcds/epics-dev/cagee/screens/screen_dev/XPP/IPM_target_expert.ui"]
+        )
         self.expertScreenButton.setShowIcon(False)
         self.expertScreenButton.setOpenInNewWindow(True)
         self.expertScreenButton.setObjectName("expertScreenButton")
@@ -170,8 +172,6 @@ class Ui_Form(object):
         self.errorStatus.setDisplayFormat(PyDMLabel.String)
         self.errorStatus.setObjectName("errorStatus")
         self.statusRow.addWidget(self.errorStatus, 0, QtCore.Qt.AlignVCenter)
-        spacerItem = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
-        self.statusRow.addItem(spacerItem)
         self.clearErrorButton = PyDMPushButton(self.frame)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
         sizePolicy.setHorizontalStretch(0)
@@ -200,7 +200,6 @@ class Ui_Form(object):
         self.statusIndicator.setWhatsThis(
             _translate("Form", "Combined status indicator for the motor state group (STATE:ERR_RBV).")
         )
-        self.statusIndicatorLabel.setStyleSheet(_translate("Form", "color: rgb(17, 17, 17); background: transparent;"))
         self.statusIndicatorLabel.setText(_translate("Form", "ok"))
         self.movingIndicator.setToolTip(
             _translate("Form", "Blue while the motor is moving; dark when the move is done.")
@@ -208,44 +207,15 @@ class Ui_Form(object):
         self.movingIndicator.setWhatsThis(
             _translate("Form", "Byte indicator that reflects motor movement state using STATE:DONE_RBV.")
         )
-        self.movingIndicatorLabel.setStyleSheet(_translate("Form", "color: rgb(17, 17, 17); background: transparent;"))
         self.movingIndicatorLabel.setText(_translate("Form", "done"))
         self.stateReadback.setToolTip(_translate("Form", "Current motor state readback (STATE:GET_RBV)."))
         self.stateReadback.setWhatsThis(
             _translate("Form", "This label displays the readback value for the current state.")
         )
-        self.stateReadback.setStyleSheet(
-            _translate(
-                "Form",
-                "color: rgb(255, 255, 255); background-color: rgb(11, 58, 232); border-radius: 3px; padding: 0px 14px;",
-            )
-        )
+        self.stateReadback.setStyleSheet(_translate("Form", "border: 1px solid gray;"))
         self.stateSelector.setToolTip(_translate("Form", "Select the desired motor state (writes STATE:SET)."))
         self.stateSelector.setWhatsThis(
             _translate("Form", "This dropdown writes the selected state to the setpoint PV.")
-        )
-        self.stateSelector.setStyleSheet(
-            _translate(
-                "Form",
-                "PyDMEnumComboBox {\n"
-                "    color: rgb(120, 120, 120);\n"
-                "    background-color: rgb(255, 255, 255);\n"
-                "    border: 2px solid rgb(42, 91, 215);\n"
-                "    border-radius: 3px;\n"
-                "    padding-left: 10px;\n"
-                "}\n"
-                "PyDMEnumComboBox::drop-down {\n"
-                "    width: 26px;\n"
-                "    border-left: 1px solid rgb(208, 208, 208);\n"
-                "}\n"
-                "PyDMEnumComboBox::down-arrow {\n"
-                "    image: none;\n"
-                "    border-left: 5px solid transparent;\n"
-                "    border-right: 5px solid transparent;\n"
-                "    border-top: 7px solid rgb(154, 154, 154);\n"
-                "    margin-right: 8px;\n"
-                "}",
-            )
         )
         self.expertScreenButton.setToolTip(_translate("Form", "Open the expert screen (Normal + Configuration tabs)."))
         self.expertScreenButton.setWhatsThis(
@@ -254,23 +224,10 @@ class Ui_Form(object):
                 "Opens motor_state_mover_expert.py, forwarding the DEVICE, STATE_COUNT and DEVICE_TOKENS macros.",
             )
         )
-        self.expertScreenButton.setStyleSheet(
-            _translate(
-                "Form",
-                "color: rgb(20, 20, 20); background-color: rgb(245, 245, 245); border: 1px solid rgb(219, 219, 219); border-radius: 4px;",
-            )
-        )
         self.expertScreenButton.setText(_translate("Form", "Expert\nScreen"))
         self.errorStatus.setToolTip(_translate("Form", "Current motor state/error message (STATE:ERRID_RBV)."))
         self.errorStatus.setWhatsThis(_translate("Form", "Shows the current motor state/error description string."))
-        self.errorStatus.setStyleSheet(_translate("Form", "color: rgb(125, 125, 125); background: transparent;"))
         self.clearErrorButton.setToolTip(_translate("Form", "Clear the current motor error (writes STATE:RESET)."))
         self.clearErrorButton.setWhatsThis(_translate("Form", "Writes a reset value to clear the motor error state."))
-        self.clearErrorButton.setStyleSheet(
-            _translate(
-                "Form",
-                "color: rgb(20, 20, 20); background-color: rgb(245, 245, 245); border: 1px solid rgb(219, 219, 219); border-radius: 4px;",
-            )
-        )
         self.clearErrorButton.setText(_translate("Form", "Clear Error"))
         self.clearErrorButton.setPressValue(_translate("Form", "1"))

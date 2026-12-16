@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>680</width>
-    <height>110</height>
+    <height>115</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -161,9 +161,6 @@
            </item>
            <item>
             <widget class="QLabel" name="statusIndicatorLabel">
-             <property name="styleSheet">
-              <string>color: rgb(17, 17, 17); background: transparent;</string>
-             </property>
              <property name="text">
               <string>ok</string>
              </property>
@@ -272,22 +269,19 @@
            </item>
            <item>
             <widget class="MovingLabel" name="movingIndicatorLabel">
-             <property name="styleSheet">
-              <string>color: rgb(17, 17, 17); background: transparent;</string>
-             </property>
              <property name="text">
               <string>done</string>
              </property>
              <property name="alignment">
               <set>Qt::AlignCenter</set>
              </property>
-             <property name="alarmSensitiveContent">
+             <property name="alarmSensitiveContent" stdset="0">
               <bool>false</bool>
              </property>
-             <property name="alarmSensitiveBorder">
+             <property name="alarmSensitiveBorder" stdset="0">
               <bool>false</bool>
              </property>
-             <property name="channel">
+             <property name="channel" stdset="0">
               <string>ca://${DEVICE}:STATE:BUSY_RBV</string>
              </property>
             </widget>
@@ -305,13 +299,13 @@
           </property>
           <property name="minimumSize">
            <size>
-            <width>170</width>
+            <width>90</width>
             <height>46</height>
            </size>
           </property>
           <property name="maximumSize">
            <size>
-            <width>16777215</width>
+            <width>180</width>
             <height>46</height>
            </size>
           </property>
@@ -329,7 +323,7 @@
            <string>This label displays the readback value for the current state.</string>
           </property>
           <property name="styleSheet">
-           <string>color: rgb(255, 255, 255); background-color: rgb(11, 58, 232); border-radius: 3px; padding: 0px 14px;</string>
+           <string>border: 1px solid gray;</string>
           </property>
           <property name="alignment">
            <set>Qt::AlignCenter</set>
@@ -349,13 +343,13 @@
           </property>
           <property name="minimumSize">
            <size>
-            <width>150</width>
+            <width>90</width>
             <height>46</height>
            </size>
           </property>
           <property name="maximumSize">
            <size>
-            <width>16777215</width>
+            <width>190</width>
             <height>46</height>
            </size>
           </property>
@@ -369,26 +363,6 @@
           </property>
           <property name="whatsThis">
            <string>This dropdown writes the selected state to the setpoint PV.</string>
-          </property>
-          <property name="styleSheet">
-           <string>PyDMEnumComboBox {
-    color: rgb(120, 120, 120);
-    background-color: rgb(255, 255, 255);
-    border: 2px solid rgb(42, 91, 215);
-    border-radius: 3px;
-    padding-left: 10px;
-}
-PyDMEnumComboBox::drop-down {
-    width: 26px;
-    border-left: 1px solid rgb(208, 208, 208);
-}
-PyDMEnumComboBox::down-arrow {
-    image: none;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 7px solid rgb(154, 154, 154);
-    margin-right: 8px;
-}</string>
           </property>
           <property name="channel">
            <string>ca://${DEVICE}:STATE:SET</string>
@@ -428,16 +402,13 @@ PyDMEnumComboBox::down-arrow {
           <property name="whatsThis">
            <string>Opens motor_state_mover_expert.py, forwarding the DEVICE, STATE_COUNT and DEVICE_TOKENS macros.</string>
           </property>
-          <property name="styleSheet">
-           <string>color: rgb(20, 20, 20); background-color: rgb(245, 245, 245); border: 1px solid rgb(219, 219, 219); border-radius: 4px;</string>
-          </property>
           <property name="text">
            <string>Expert
 Screen</string>
           </property>
           <property name="filenames">
            <stringlist>
-            <string>pcdswidgets/screens/motion/motor_state_mover_expert.py</string>
+            <string>/reg/g/pcds/epics-dev/cagee/screens/screen_dev/XPP/IPM_target_expert.ui</string>
            </stringlist>
           </property>
           <property name="showIcon">
@@ -491,9 +462,6 @@ Screen</string>
           <property name="whatsThis">
            <string>Shows the current motor state/error description string.</string>
           </property>
-          <property name="styleSheet">
-           <string>color: rgb(125, 125, 125); background: transparent;</string>
-          </property>
           <property name="alignment">
            <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
           </property>
@@ -504,19 +472,6 @@ Screen</string>
            <enum>PyDMLabel::String</enum>
           </property>
          </widget>
-        </item>
-        <item>
-         <spacer name="statusSpacer">
-          <property name="orientation">
-           <enum>Qt::Horizontal</enum>
-          </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>40</width>
-            <height>20</height>
-           </size>
-          </property>
-         </spacer>
         </item>
         <item alignment="Qt::AlignVCenter">
          <widget class="PyDMPushButton" name="clearErrorButton">
@@ -551,9 +506,6 @@ Screen</string>
           <property name="whatsThis">
            <string>Writes a reset value to clear the motor error state.</string>
           </property>
-          <property name="styleSheet">
-           <string>color: rgb(20, 20, 20); background-color: rgb(245, 245, 245); border: 1px solid rgb(219, 219, 219); border-radius: 4px;</string>
-          </property>
           <property name="text">
            <string>Clear Error</string>
           </property>
@@ -574,21 +526,6 @@ Screen</string>
  </widget>
  <customwidgets>
   <customwidget>
-   <class>PyDMLabel</class>
-   <extends>QLabel</extends>
-   <header>pydm.widgets.label</header>
-  </customwidget>
-  <customwidget>
-   <class>MovingLabel</class>
-   <extends>QLabel</extends>
-   <header>pcdswidgets.motion.common.state_mover_common</header>
-  </customwidget>
-  <customwidget>
-   <class>PyDMByteIndicator</class>
-   <extends>QWidget</extends>
-   <header>pydm.widgets.byte</header>
-  </customwidget>
-  <customwidget>
    <class>PyDMEnumComboBox</class>
    <extends>QComboBox</extends>
    <header>pydm.widgets.enum_combo_box</header>
@@ -599,9 +536,24 @@ Screen</string>
    <header>pydm.widgets.pushbutton</header>
   </customwidget>
   <customwidget>
+   <class>PyDMByteIndicator</class>
+   <extends>QWidget</extends>
+   <header>pydm.widgets.byte</header>
+  </customwidget>
+  <customwidget>
+   <class>PyDMLabel</class>
+   <extends>QLabel</extends>
+   <header>pydm.widgets.label</header>
+  </customwidget>
+  <customwidget>
    <class>PyDMRelatedDisplayButton</class>
    <extends>QPushButton</extends>
    <header>pydm.widgets.related_display_button</header>
+  </customwidget>
+  <customwidget>
+   <class>MovingLabel</class>
+   <extends>QLabel</extends>
+   <header>pcdswidgets.motion.common.state_mover_common</header>
   </customwidget>
  </customwidgets>
  <resources/>

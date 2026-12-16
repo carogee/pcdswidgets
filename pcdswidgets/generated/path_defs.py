@@ -74,7 +74,7 @@ WIDGET_PATHS = {
     "IndicatorGrid": "pcdswidgets.common.dock.indicator_grid:IndicatorGrid",
     "IonPump": "pcdswidgets.vacuum.pumps:IonPump",
     "IonPumpNoIlk": "pcdswidgets.vacuum.pumps:IonPumpNoIlk",
-    "IpmFull": "pcdswidgets.common.beam_diagnostics.ipm_full:IpmFull",
+    "IpmVert": "pcdswidgets.common.beam_diagnostics.ipm_vert:IpmVert",
     "MarkerSelectionFull": "pcdswidgets.imaging.common.marker_selection_full:MarkerSelectionFull",
     "MotorBeckhoffSlits": "pcdswidgets.motion.common.motor_beckhoff_slits:MotorBeckhoffSlits",
     "MotorClassicFull": "pcdswidgets.motion.common.motor_classic_full:MotorClassicFull",
