@@ -133,6 +133,27 @@ background-color: rgb(250, 250, 250);</string>
       </item>
       <item row="0" column="16">
        <widget class="PyDMShellCommand" name="PyDMShellCommand">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>34</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>34</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">padding: 2px;</string>
+        </property>
         <property name="toolTip">
          <string/>
         </property>
@@ -366,13 +387,13 @@ background-color: rgb(250, 250, 250);</string>
        <widget class="PyDMPushButton" name="PyDMPushButton_stop">
         <property name="minimumSize">
          <size>
-          <width>40</width>
+          <width>72</width>
           <height>0</height>
          </size>
         </property>
         <property name="maximumSize">
          <size>
-          <width>40</width>
+          <width>100</width>
           <height>16777215</height>
          </size>
         </property>

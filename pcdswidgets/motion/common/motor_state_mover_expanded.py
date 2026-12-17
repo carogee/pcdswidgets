@@ -38,6 +38,11 @@ resolve to::
 
 with ``{NN}`` the zero-padded state index (2 digits, or the width the IOC
 publishes) and ``{leaf}`` one of ``NAME``, ``SETPOINT``.
+
+The IOC-metadata engine and the per-state / diagnostics / PMPS grid builders live
+in :class:`_StateMoverEngine`, a mixin reused by the ``.ui``-backed
+``StateMoverExpert`` (``pcdswidgets.motion.expert.state_mover_expert``) so both
+screens discover the state table and draw the colored bars the same way.
 """
 
 from __future__ import annotations
@@ -202,17 +207,29 @@ class _StateScrollArea(QtWidgets.QScrollArea):
             self._grid.setColumnMinimumWidth(col, width)
 
 
-class MotorStateMoverExpanded(QtWidgets.QFrame):
-    """Plain state mover + a read-only, dynamically sized state-config grid."""
+class _StateMoverEngine:
+    """Shared engine for the state-mover expert screens.
 
-    # Plain QFrame (not a DesignerWidget), so PyDM reads _qt_designer_ directly.
-    _qt_designer_ = {
-        "group": "ECS Motion Common",
-        "is_container": False,
-    }
+    Discovers the device's state-table layout from the IOC (pytmc) metadata PVs
+    and builds the colored per-state / per-motor / PMPS grids. It is mixed into a
+    host ``QWidget`` (``MotorStateMoverExpanded`` and the ``.ui``-backed
+    ``StateMoverExpert``). The host must:
 
-    def __init__(self, parent: QtWidgets.QWidget | None = None):
-        super().__init__(parent)
+    * call :meth:`_init_engine` from its ``__init__``;
+    * implement :meth:`_rebuild_all` -- called whenever the layout inputs change
+      (a property setter or an IOC metadata update) -- to (re)place the builder
+      outputs into its own layout;
+    * optionally override :meth:`_set_note_tooltip` to surface config/IOC
+      mismatch notes.
+
+    The builder methods (:meth:`_build_state_grid`, :meth:`_build_diag_group`,
+    :meth:`_build_pmps_box`) return detached widgets; the host decides where they
+    go (a tab, or injected into a loaded ``.ui``).
+    """
+
+    def _init_engine(self) -> None:
+        """Initialise the metadata state, timers and channel bookkeeping. Call
+        once from the host ``__init__`` before the first ``_rebuild_all``."""
         self._device = ""
         self._state_count = 0
         self._state_start = 1
@@ -232,12 +249,315 @@ class MotorStateMoverExpanded(QtWidgets.QFrame):
         # PV updates arrive one at a time; rebuild once for the batch
         self._refresh_timer = QtCore.QTimer(self)
         self._refresh_timer.setSingleShot(True)
-        self._refresh_timer.timeout.connect(self._rebuild_grid)
+        self._refresh_timer.timeout.connect(self._rebuild_all)
         # tabs depend on the IOC's metadata PVs unless the properties are set;
         # say so if nothing has arrived after a while
         self._metadata_timer = QtCore.QTimer(self)
         self._metadata_timer.setSingleShot(True)
         self._metadata_timer.timeout.connect(self._warn_no_metadata)
+
+    # host hooks
+    def _rebuild_all(self) -> None:
+        """(Re)build the host-specific layout from the current inputs. Hosts must
+        implement this; the engine calls it on every metadata update."""
+        raise NotImplementedError
+
+    def _set_note_tooltip(self, tip: str) -> None:
+        """Surface accumulated config/IOC mismatch notes (default: no-op)."""
+
+    # metadata
+    def _connect_metadata(self) -> None:
+        """(Re)subscribe to the state-table metadata the IOC publishes for the
+        current device (see pytmc's MOTOR_TOKENS_RBV / STATE_COUNT_RBV records)."""
+        for chan in self._metadata_channels:
+            _safe_disconnect(chan)
+        self._metadata_channels.clear()
+        self._pv_tokens = None
+        self._pv_state_count = None
+        self._pv_state_digits = None
+        self._notes.clear()
+        self._set_note_tooltip("")
+        self._metadata_timer.stop()
+        if not self._device:
+            return
+        self._metadata_timer.start(_METADATA_TIMEOUT_MS)
+        for leaf, slot in (
+            (_TOKENS_LEAF, self._on_pv_tokens),
+            ("STATE_COUNT_RBV", self._on_pv_state_count),
+            ("STATE_INDEX_DIGITS_RBV", self._on_pv_state_digits),
+        ):
+            chan = PyDMChannel(address=f"ca://{self._device}:STATE:{leaf}", value_slot=slot)
+            chan.connect()
+            self._metadata_channels.append(chan)
+
+    def _warn_no_metadata(self) -> None:
+        if self._tokens and self._effective_state_count() > 0:
+            return
+        missing = [
+            leaf
+            for leaf, value in ((_TOKENS_LEAF, self._pv_tokens), ("STATE_COUNT_RBV", self._pv_state_count))
+            if not value
+        ]
+        logger.warning(
+            "%s: no usable %s received from ca://%s:STATE:. The Configuration and Diagnostics tabs "
+            "need them (or the deviceTokens/stateCount properties). Check that the IOC was built "
+            "with a pytmc that generates them (MOTOR_TOKENS_RBV is an lsi, read as .VAL$).",
+            self._device,
+            ", ".join(missing),
+            self._device,
+        )
+
+    def _on_pv_tokens(self, value) -> None:
+        tokens = _decode_tokens(value) or None
+        logger.debug("%s: MOTOR_TOKENS_RBV -> %s", self._device, tokens)
+        if tokens != self._pv_tokens:
+            self._pv_tokens = tokens
+            self._refresh_timer.start(0)
+
+    def _on_pv_state_count(self, value) -> None:
+        try:
+            count = int(value)
+        except (TypeError, ValueError):
+            return
+        count = count if count > 0 else None
+        if count != self._pv_state_count:
+            self._pv_state_count = count
+            self._refresh_timer.start(0)
+
+    def _on_pv_state_digits(self, value) -> None:
+        try:
+            digits = int(value)
+        except (TypeError, ValueError):
+            return
+        digits = digits if digits > 0 else None
+        if digits != self._pv_state_digits:
+            self._pv_state_digits = digits
+            self._refresh_timer.start(0)
+
+    def _note(self, message: str) -> None:
+        """Log a configuration/IOC mismatch once and expose it as a tooltip."""
+        if message in self._notes:
+            return
+        self._notes.append(message)
+        logger.warning("%s: %s", self._device, message)
+        self._set_note_tooltip("\n".join(self._notes))
+
+    @property
+    def _tokens(self) -> list[str]:
+        """Device tokens to show. The IOC's list is used when ``deviceTokens`` is
+        empty; otherwise ``deviceTokens`` is kept (in its order) minus any token
+        the IOC does not publish."""
+        user = [t.strip() for t in self._device_tokens.split(",") if t.strip()]
+        published = self._pv_tokens
+        if not published:
+            return user
+        if not user:
+            return list(published)
+        unknown = [t for t in user if t not in published]
+        if unknown:
+            self._note(
+                f"deviceTokens not published by the IOC were ignored: {', '.join(unknown)} "
+                f"(IOC publishes: {', '.join(published)})"
+            )
+        return [t for t in user if t in published]
+
+    def _effective_state_count(self) -> int:
+        """State rows to show: the IOC's count when ``stateCount`` is unset, else
+        ``stateCount`` capped at what the IOC has."""
+        user, published = self._state_count, self._pv_state_count
+        if not published:
+            return user
+        if user <= 0:
+            return published
+        if user > published:
+            self._note(f"stateCount {user} exceeds the {published} states the IOC publishes; using {published}")
+            return published
+        return user
+
+    def _motor_index(self, token: str, position: int) -> int:
+        """1-based motor index used in the ``{leaf}:{NN}`` diagnostics PVs: the
+        token's place in the IOC's list, else its position in ``deviceTokens``."""
+        published = self._pv_tokens
+        if published and token in published:
+            return published.index(token) + 1
+        return position + 1
+
+    def _motor_index_width(self) -> int:
+        count = len(self._pv_tokens) if self._pv_tokens else len(self._tokens)
+        return _index_width(count)
+
+    def _state_index_width(self) -> int:
+        # the IOC publishes the width pytmc used; it follows the declared array
+        # bound, which can exceed what the shown state count would suggest.
+        # Older IOCs: assume the slice reaches the declared bound.
+        if self._pv_state_digits:
+            return self._pv_state_digits
+        count = self._pv_state_count or self._effective_state_count()
+        return _index_width(self._state_start + count - 1)
+
+    def _channel(self, token: str, index: int, leaf: str) -> str:
+        return f"ca://{self._device}:STATE:{token}:{index:0{self._state_index_width()}d}:{leaf}_RBV"
+
+    # provided-checks
+    def _config_provided(self) -> bool:
+        """The Configuration grid exists once there is a state count and tokens,
+        from the caller or published by the IOC."""
+        return self._effective_state_count() > 0 and bool(self._tokens)
+
+    def _diag_provided(self) -> bool:
+        """The Diagnostics grid needs the device prefix and the motor tokens."""
+        return bool(self._device) and bool(self._tokens)
+
+    # builders (return detached widgets; the host places them)
+    def _build_state_grid(self) -> QtWidgets.QGroupBox | None:
+        """ "States" frame holding the scrollable per-state grid (state name |
+        "<motor>: Position" x N), or None when no state count / tokens were supplied."""
+        tokens = self._tokens
+        state_count = self._effective_state_count()
+        if not (state_count > 0 and tokens):
+            return None
+
+        box = QtWidgets.QWidget()
+        grid = QtWidgets.QGridLayout(box)
+        # keep the cells off the vertical scroll bar when there is one
+        scrolls_vertically = state_count > self._max_visible_states
+        grid.setContentsMargins(0, 0, _SCROLLBAR_GAP if scrolls_vertically else 0, 0)
+        grid.setHorizontalSpacing(6)
+        grid.setVerticalSpacing(_STATE_GRID_SPACING)
+
+        # header row: one "<motor>: Position" column per device token; the state
+        # column is fixed, the setpoint columns share the remaining width equally
+        for col, token in enumerate(tokens, start=1):
+            header = _hdr(f"{token}: Position", sub=True)
+            header.setFixedHeight(_STATE_HEADER_HEIGHT)
+            grid.addWidget(header, 0, col)
+            grid.setColumnStretch(col, 1)
+
+        for r in range(state_count):
+            index = self._state_start + r
+            row = r + 1
+            # state name: read from the first device token (char waveform -> string)
+            name = _cell_label(
+                self._channel(tokens[0], index, "NAME"),
+                bold=True,
+                align=QtCore.Qt.AlignLeft | QtCore.Qt.AlignVCenter,
+                as_string=True,
+            )
+            grid.addWidget(name, row, 0)
+
+            for col, token in enumerate(tokens, start=1):
+                grid.addWidget(_cell_label(self._channel(token, index, "SETPOINT")), row, col)
+
+        # The view shows at most maxVisibleStates rows (plus the header) and
+        # maxVisibleMotors columns, and scrolls for more, so the window does not
+        # grow with the state or motor count.
+        grid.setColumnMinimumWidth(0, _STATE_NAME_COLUMN_WIDTH)
+        visible = min(state_count, self._max_visible_states)
+        scroll = _StateScrollArea(grid, len(tokens), self._max_visible_motors)
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QtWidgets.QFrame.NoFrame)
+        scroll.setVerticalScrollBarPolicy(QtCore.Qt.ScrollBarAsNeeded)
+        height = _STATE_HEADER_HEIGHT + visible * (_STATE_GRID_SPACING + _STATE_ROW_HEIGHT)
+        if scroll.scrolls_horizontally:
+            scroll.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAsNeeded)
+            height += scroll.horizontalScrollBar().sizeHint().height()
+        else:
+            scroll.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAlwaysOff)
+        scroll.setFixedHeight(height)
+        _tag(scroll, "transparent")
+        scroll.setWidget(box)
+        return _group("States", scroll)
+
+    def _build_diag_group(self) -> QtWidgets.QGroupBox | None:
+        """ "Per-Motor Diagnostics" frame: a MOVING / STATUS bar (plus a cog expert
+        button) per device token, or None when the device / tokens are missing."""
+        if not self._diag_provided():
+            return None
+
+        box = QtWidgets.QWidget()
+        grid = QtWidgets.QGridLayout(box)
+        grid.setContentsMargins(0, 0, 0, 0)
+        grid.setHorizontalSpacing(8)
+        grid.setVerticalSpacing(6)
+
+        for col, (title, _leaf, _kind) in enumerate(_DIAG_COLUMNS, start=1):
+            header = _hdr(title, sub=True)
+            header.setFixedHeight(22)
+            grid.addWidget(header, 0, col)
+            grid.setColumnStretch(col, 1)
+
+        motor_width = self._motor_index_width()
+        for r, token in enumerate(self._tokens):
+            # no minimum width: the token column only needs to fit the token
+            grid.addWidget(_row_label(token, min_width=0), r + 1, 0)
+            motor_index = self._motor_index(token, r)
+            for col, (_title, leaf, kind) in enumerate(_DIAG_COLUMNS, start=1):
+                channel = f"ca://{self._device}:{leaf}:{motor_index:0{motor_width}d}_RBV"
+                if kind == "bool":
+                    widget = _bool_bar(channel, "led")
+                else:
+                    # a set axis error turns the status bar red whatever the status is
+                    widget = _status_bar(channel, _axis_error_channel(self._device, token))
+                grid.addWidget(widget, r + 1, col)
+            grid.addWidget(_expert_button(f"{self._device}:{token}", self._motor_type), r + 1, len(_DIAG_COLUMNS) + 1)
+
+        # Shows at most maxVisibleMotors rows (plus the header) and scrolls for
+        # more, so the window does not grow with the motor count. Row height is
+        # taken from the laid-out content rather than hard-coded.
+        rows = len(self._tokens)
+        visible = min(rows, self._max_visible_motors)
+        content_height = box.sizeHint().height()
+        scroll = QtWidgets.QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QtWidgets.QFrame.NoFrame)
+        scroll.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAlwaysOff)
+        scroll.setVerticalScrollBarPolicy(QtCore.Qt.ScrollBarAsNeeded)
+        header_height = 22
+        scroll.setFixedHeight(header_height + visible * (content_height - header_height) // max(rows, 1))
+        _tag(scroll, "transparent")
+        scroll.setWidget(box)
+        return _group("Per-Motor Diagnostics", scroll)
+
+    def _build_pmps_box(self) -> QtWidgets.QGroupBox:
+        """ "PMPS" frame: arb_enable / maint_mode value readback bar + setpoint
+        selector, sharing the ${DEVICE} prefix."""
+        box = QtWidgets.QWidget()
+        grid = QtWidgets.QGridLayout(box)
+        grid.setContentsMargins(0, 0, 0, 0)
+        grid.setHorizontalSpacing(8)
+        grid.setVerticalSpacing(6)
+        grid.setColumnStretch(1, 1)
+        grid.setColumnStretch(2, 1)
+
+        for r, (label, suffix) in enumerate(_PMPS_ROWS):
+            grid.addWidget(_row_label(label), r, 0)
+            grid.addWidget(_bool_bar(f"ca://{self._device}:{suffix}_RBV", "always-on"), r, 1)
+            grid.addWidget(_setpoint_combo(f"ca://{self._device}:{suffix}"), r, 2)
+
+        return _group("PMPS", box)
+
+    @staticmethod
+    def _clear_layout(layout: QtWidgets.QLayout) -> None:
+        while layout.count():
+            item = layout.takeAt(0)
+            widget = item.widget()
+            if widget is not None:
+                widget.setParent(None)  # remove from view now; deleteLater is async
+                widget.deleteLater()
+
+
+class MotorStateMoverExpanded(_StateMoverEngine, QtWidgets.QFrame):
+    """Plain state mover + a read-only, dynamically sized state-config grid."""
+
+    # Plain QFrame (not a DesignerWidget), so PyDM reads _qt_designer_ directly.
+    _qt_designer_ = {
+        "group": "ECS Motion Common",
+        "is_container": False,
+    }
+
+    def __init__(self, parent: QtWidgets.QWidget | None = None):
+        super().__init__(parent)
+        self._init_engine()
 
         self.setStyleSheet(_stylesheet())
         self._outer = QtWidgets.QVBoxLayout(self)
@@ -369,149 +689,9 @@ class MotorStateMoverExpanded(QtWidgets.QFrame):
     motorType = pyqtProperty(str, get_motor_type, set_motor_type)
 
     # build
-    def _connect_metadata(self) -> None:
-        """(Re)subscribe to the state-table metadata the IOC publishes for the
-        current device (see pytmc's MOTOR_TOKENS_RBV / STATE_COUNT_RBV records)."""
-        for chan in self._metadata_channels:
-            _safe_disconnect(chan)
-        self._metadata_channels.clear()
-        self._pv_tokens = None
-        self._pv_state_count = None
-        self._pv_state_digits = None
-        self._notes.clear()
-        self._config_tab.setToolTip("")
-        self._diag_tab.setToolTip("")
-        self._metadata_timer.stop()
-        if not self._device:
-            return
-        self._metadata_timer.start(_METADATA_TIMEOUT_MS)
-        for leaf, slot in (
-            (_TOKENS_LEAF, self._on_pv_tokens),
-            ("STATE_COUNT_RBV", self._on_pv_state_count),
-            ("STATE_INDEX_DIGITS_RBV", self._on_pv_state_digits),
-        ):
-            chan = PyDMChannel(address=f"ca://{self._device}:STATE:{leaf}", value_slot=slot)
-            chan.connect()
-            self._metadata_channels.append(chan)
-
-    def _warn_no_metadata(self) -> None:
-        if self._tokens and self._effective_state_count() > 0:
-            return
-        missing = [
-            leaf
-            for leaf, value in ((_TOKENS_LEAF, self._pv_tokens), ("STATE_COUNT_RBV", self._pv_state_count))
-            if not value
-        ]
-        logger.warning(
-            "%s: no usable %s received from ca://%s:STATE:. The Configuration and Diagnostics tabs "
-            "need them (or the deviceTokens/stateCount properties). Check that the IOC was built "
-            "with a pytmc that generates them (MOTOR_TOKENS_RBV is an lsi, read as .VAL$).",
-            self._device,
-            ", ".join(missing),
-            self._device,
-        )
-
-    def _on_pv_tokens(self, value) -> None:
-        tokens = _decode_tokens(value) or None
-        logger.debug("%s: MOTOR_TOKENS_RBV -> %s", self._device, tokens)
-        if tokens != self._pv_tokens:
-            self._pv_tokens = tokens
-            self._refresh_timer.start(0)
-
-    def _on_pv_state_count(self, value) -> None:
-        try:
-            count = int(value)
-        except (TypeError, ValueError):
-            return
-        count = count if count > 0 else None
-        if count != self._pv_state_count:
-            self._pv_state_count = count
-            self._refresh_timer.start(0)
-
-    def _on_pv_state_digits(self, value) -> None:
-        try:
-            digits = int(value)
-        except (TypeError, ValueError):
-            return
-        digits = digits if digits > 0 else None
-        if digits != self._pv_state_digits:
-            self._pv_state_digits = digits
-            self._refresh_timer.start(0)
-
-    def _note(self, message: str) -> None:
-        """Log a configuration/IOC mismatch once and expose it as a tooltip."""
-        if message in self._notes:
-            return
-        self._notes.append(message)
-        logger.warning("%s: %s", self._device, message)
-        tip = "\n".join(self._notes)
+    def _set_note_tooltip(self, tip: str) -> None:
         self._config_tab.setToolTip(tip)
         self._diag_tab.setToolTip(tip)
-
-    @property
-    def _tokens(self) -> list[str]:
-        """Device tokens to show. The IOC's list is used when ``deviceTokens`` is
-        empty; otherwise ``deviceTokens`` is kept (in its order) minus any token
-        the IOC does not publish."""
-        user = [t.strip() for t in self._device_tokens.split(",") if t.strip()]
-        published = self._pv_tokens
-        if not published:
-            return user
-        if not user:
-            return list(published)
-        unknown = [t for t in user if t not in published]
-        if unknown:
-            self._note(
-                f"deviceTokens not published by the IOC were ignored: {', '.join(unknown)} "
-                f"(IOC publishes: {', '.join(published)})"
-            )
-        return [t for t in user if t in published]
-
-    def _effective_state_count(self) -> int:
-        """State rows to show: the IOC's count when ``stateCount`` is unset, else
-        ``stateCount`` capped at what the IOC has."""
-        user, published = self._state_count, self._pv_state_count
-        if not published:
-            return user
-        if user <= 0:
-            return published
-        if user > published:
-            self._note(f"stateCount {user} exceeds the {published} states the IOC publishes; using {published}")
-            return published
-        return user
-
-    def _motor_index(self, token: str, position: int) -> int:
-        """1-based motor index used in the ``{leaf}:{NN}`` diagnostics PVs: the
-        token's place in the IOC's list, else its position in ``deviceTokens``."""
-        published = self._pv_tokens
-        if published and token in published:
-            return published.index(token) + 1
-        return position + 1
-
-    def _motor_index_width(self) -> int:
-        count = len(self._pv_tokens) if self._pv_tokens else len(self._tokens)
-        return _index_width(count)
-
-    def _state_index_width(self) -> int:
-        # the IOC publishes the width pytmc used; it follows the declared array
-        # bound, which can exceed what the shown state count would suggest.
-        # Older IOCs: assume the slice reaches the declared bound.
-        if self._pv_state_digits:
-            return self._pv_state_digits
-        count = self._pv_state_count or self._effective_state_count()
-        return _index_width(self._state_start + count - 1)
-
-    def _channel(self, token: str, index: int, leaf: str) -> str:
-        return f"ca://{self._device}:STATE:{token}:{index:0{self._state_index_width()}d}:{leaf}_RBV"
-
-    @staticmethod
-    def _clear_layout(layout: QtWidgets.QLayout) -> None:
-        while layout.count():
-            item = layout.takeAt(0)
-            widget = item.widget()
-            if widget is not None:
-                widget.setParent(None)  # remove from view now; deleteLater is async
-                widget.deleteLater()
 
     def _rebuild_normal(self) -> None:
         self._clear_layout(self._normal_layout)
@@ -547,15 +727,6 @@ class MotorStateMoverExpanded(QtWidgets.QFrame):
         self._normal_layout.addWidget(panel)
         self._normal_layout.addStretch(1)
 
-    def _config_provided(self) -> bool:
-        """The Configuration tab exists once there is a state count and tokens,
-        from the caller or published by the IOC."""
-        return self._effective_state_count() > 0 and bool(self._tokens)
-
-    def _diag_provided(self) -> bool:
-        """The Diagnostics tab needs the device prefix and the motor tokens."""
-        return bool(self._device) and bool(self._tokens)
-
     def _sync_tabs(self) -> None:
         """Attach/detach the optional tabs, keeping Normal / Configuration /
         Diagnostics order."""
@@ -577,113 +748,11 @@ class MotorStateMoverExpanded(QtWidgets.QFrame):
 
     def _rebuild_diag(self) -> None:
         self._clear_layout(self._diag_layout)
-        if not self._diag_provided():
+        group = self._build_diag_group()
+        if group is None:
             return
-
-        box = QtWidgets.QWidget()
-        grid = QtWidgets.QGridLayout(box)
-        grid.setContentsMargins(0, 0, 0, 0)
-        grid.setHorizontalSpacing(8)
-        grid.setVerticalSpacing(6)
-
-        for col, (title, _leaf, _kind) in enumerate(_DIAG_COLUMNS, start=1):
-            header = _hdr(title, sub=True)
-            header.setFixedHeight(22)
-            grid.addWidget(header, 0, col)
-            grid.setColumnStretch(col, 1)
-
-        motor_width = self._motor_index_width()
-        for r, token in enumerate(self._tokens):
-            # no minimum width: the token column only needs to fit the token
-            grid.addWidget(_row_label(token, min_width=0), r + 1, 0)
-            motor_index = self._motor_index(token, r)
-            for col, (_title, leaf, kind) in enumerate(_DIAG_COLUMNS, start=1):
-                channel = f"ca://{self._device}:{leaf}:{motor_index:0{motor_width}d}_RBV"
-                if kind == "bool":
-                    widget = _bool_bar(channel, "led")
-                else:
-                    # a set axis error turns the status bar red whatever the status is
-                    widget = _status_bar(channel, _axis_error_channel(self._device, token))
-                grid.addWidget(widget, r + 1, col)
-            grid.addWidget(_expert_button(f"{self._device}:{token}", self._motor_type), r + 1, len(_DIAG_COLUMNS) + 1)
-
-        # Shows at most maxVisibleMotors rows (plus the header) and scrolls for
-        # more, so the window does not grow with the motor count. Row height is
-        # taken from the laid-out content rather than hard-coded.
-        rows = len(self._tokens)
-        visible = min(rows, self._max_visible_motors)
-        content_height = box.sizeHint().height()
-        scroll = QtWidgets.QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QtWidgets.QFrame.NoFrame)
-        scroll.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAlwaysOff)
-        scroll.setVerticalScrollBarPolicy(QtCore.Qt.ScrollBarAsNeeded)
-        header_height = 22
-        scroll.setFixedHeight(header_height + visible * (content_height - header_height) // max(rows, 1))
-        _tag(scroll, "transparent")
-        scroll.setWidget(box)
-
-        self._diag_layout.addWidget(_group("Per-Motor Diagnostics", scroll))
+        self._diag_layout.addWidget(group)
         self._diag_layout.addStretch(1)
-
-    def _build_state_grid(self) -> QtWidgets.QGroupBox | None:
-        """ "States" frame holding the scrollable per-state grid (state name |
-        "<motor>: Position" x N), or None when no state count / tokens were supplied."""
-        tokens = self._tokens
-        state_count = self._effective_state_count()
-        if not (state_count > 0 and tokens):
-            return None
-
-        box = QtWidgets.QWidget()
-        grid = QtWidgets.QGridLayout(box)
-        # keep the cells off the vertical scroll bar when there is one
-        scrolls_vertically = state_count > self._max_visible_states
-        grid.setContentsMargins(0, 0, _SCROLLBAR_GAP if scrolls_vertically else 0, 0)
-        grid.setHorizontalSpacing(6)
-        grid.setVerticalSpacing(_STATE_GRID_SPACING)
-
-        # header row: one "<motor>: Position" column per device token; the state
-        # column is fixed, the setpoint columns share the remaining width equally
-        for col, token in enumerate(tokens, start=1):
-            header = _hdr(f"{token}: Position", sub=True)
-            header.setFixedHeight(_STATE_HEADER_HEIGHT)
-            grid.addWidget(header, 0, col)
-            grid.setColumnStretch(col, 1)
-
-        for r in range(state_count):
-            index = self._state_start + r
-            row = r + 1
-            # state name: read from the first device token (char waveform -> string)
-            name = _cell_label(
-                self._channel(tokens[0], index, "NAME"),
-                bold=True,
-                align=QtCore.Qt.AlignLeft | QtCore.Qt.AlignVCenter,
-                as_string=True,
-            )
-            grid.addWidget(name, row, 0)
-
-            for col, token in enumerate(tokens, start=1):
-                grid.addWidget(_cell_label(self._channel(token, index, "SETPOINT")), row, col)
-
-        # The view shows at most maxVisibleStates rows (plus the header) and
-        # maxVisibleMotors columns, and scrolls for more, so the window does not
-        # grow with the state or motor count.
-        grid.setColumnMinimumWidth(0, _STATE_NAME_COLUMN_WIDTH)
-        visible = min(state_count, self._max_visible_states)
-        scroll = _StateScrollArea(grid, len(tokens), self._max_visible_motors)
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QtWidgets.QFrame.NoFrame)
-        scroll.setVerticalScrollBarPolicy(QtCore.Qt.ScrollBarAsNeeded)
-        height = _STATE_HEADER_HEIGHT + visible * (_STATE_GRID_SPACING + _STATE_ROW_HEIGHT)
-        if scroll.scrolls_horizontally:
-            scroll.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAsNeeded)
-            height += scroll.horizontalScrollBar().sizeHint().height()
-        else:
-            scroll.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAlwaysOff)
-        scroll.setFixedHeight(height)
-        _tag(scroll, "transparent")
-        scroll.setWidget(box)
-        return _group("States", scroll)
 
     def _rebuild_grid(self) -> None:
         self._clear_layout(self._config_layout)
@@ -698,6 +767,9 @@ class MotorStateMoverExpanded(QtWidgets.QFrame):
         self._config_layout.addStretch(1)
         self._sync_tabs()
 
+    # the engine's metadata timer rebuilds through here
+    _rebuild_all = _rebuild_grid
+
 
 class MotorStateMoverExpandedPMPS(MotorStateMoverExpanded):
     """PMPS variant: the Configuration tab holds the PMPS controls (arb_enable,
@@ -708,22 +780,6 @@ class MotorStateMoverExpandedPMPS(MotorStateMoverExpanded):
     def _config_provided(self) -> bool:
         # the PMPS controls only need the device prefix (no state count / tokens)
         return bool(self._device)
-
-    def _build_pmps_box(self) -> QtWidgets.QGroupBox:
-        box = QtWidgets.QWidget()
-        grid = QtWidgets.QGridLayout(box)
-        grid.setContentsMargins(0, 0, 0, 0)
-        grid.setHorizontalSpacing(8)
-        grid.setVerticalSpacing(6)
-        grid.setColumnStretch(1, 1)
-        grid.setColumnStretch(2, 1)
-
-        for r, (label, suffix) in enumerate(_PMPS_ROWS):
-            grid.addWidget(_row_label(label), r, 0)
-            grid.addWidget(_bool_bar(f"ca://{self._device}:{suffix}_RBV", "always-on"), r, 1)
-            grid.addWidget(_setpoint_combo(f"ca://{self._device}:{suffix}"), r, 2)
-
-        return _group("PMPS", box)
 
     def _rebuild_grid(self) -> None:
         self._clear_layout(self._config_layout)
@@ -741,6 +797,8 @@ class MotorStateMoverExpandedPMPS(MotorStateMoverExpanded):
             self._config_layout.addWidget(state_box)
         self._config_layout.addStretch(1)
         self._sync_tabs()
+
+    _rebuild_all = _rebuild_grid
 
 
 # helpers

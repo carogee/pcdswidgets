@@ -14,9 +14,12 @@ from pcdswidgets.motion.common import motor_state_mover_expanded as module
 from pcdswidgets.motion.common.motor_state_mover_expanded import (
     MotorStateMoverExpanded,
     MotorStateMoverExpandedPMPS,
+    _BoolBar,
     _decode_tokens,
+    _ErrorMessage,
     _index_width,
 )
+from pcdswidgets.motion.expert.state_mover_expert import StateMoverExpert
 
 DEVICE = "TST:MOTION"
 
@@ -317,3 +320,50 @@ def test_warning_fires_when_nothing_arrives(mover, monkeypatch, qtbot, caplog):
     with caplog.at_level(logging.WARNING, logger=module.logger.name):
         mover.device = DEVICE
         qtbot.waitUntil(lambda: "no usable" in caplog.text, timeout=2000)
+
+
+# the .ui-backed expert screen (StateMoverExpert) reuses the same engine
+
+
+@pytest.fixture
+def expert(qtbot: QtBot) -> StateMoverExpert:
+    widget = StateMoverExpert()
+    qtbot.addWidget(widget)
+    return widget
+
+
+def expert_tabs(widget: StateMoverExpert) -> list[str]:
+    return [widget.tabs.tabText(i) for i in range(widget.tabs.count())]
+
+
+def test_expert_loads_the_ui_and_shows_the_static_table_without_a_device(expert):
+    # the .ui's own Configured Positions table is shown until tokens are known
+    assert not expert._bars_installed
+    assert not expert.configBox.isHidden()
+    assert expert_tabs(expert) == []
+
+
+def test_expert_swaps_the_status_readbacks_for_bars(expert):
+    expert.setProperty("device", DEVICE)
+    assert expert._bars_installed
+    # busy / done / error_id / error -> four colored bars; message -> one
+    assert len(expert.statusBox.findChildren(_BoolBar)) == 4
+    assert len(expert.statusBox.findChildren(_ErrorMessage)) == 1
+
+
+def test_expert_builds_per_motor_columns(expert):
+    expert.setProperty("deviceTokens", "M1,M2,M3")
+    expert.setProperty("stateCount", 2)
+    expert.setProperty("device", DEVICE)
+
+    assert expert.configBox.isHidden()  # replaced by the per-motor grid
+    chans = channels_of(expert._states_holder)
+    assert f"ca://{DEVICE}:STATE:M2:01:SETPOINT_RBV" in chans
+    assert f"ca://{DEVICE}:STATE:M1:01:NAME_RBV" in chans
+    assert "Diagnostics" in expert_tabs(expert)
+
+
+def test_expert_pmps_adds_a_pmps_tab(expert):
+    expert.setProperty("pmps", True)
+    expert.setProperty("device", DEVICE)
+    assert "PMPS" in expert_tabs(expert)

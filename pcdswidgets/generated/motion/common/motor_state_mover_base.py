@@ -32,7 +32,7 @@ class MotorStateMoverBase(DesignerWidget):
     Form: "QtWidgets.QWidget"
     clearErrorButton: "PyDMPushButton"
     errorStatus: "PyDMLabel"
-    expertScreenButton: "PyDMRelatedDisplayButton"
+    expertScreenButton: "PyDMShellCommand"
     frame: "QtWidgets.QFrame"
     movingIndicator: "PyDMByteIndicator"
     movingIndicatorBox: "QtWidgets.QWidget"
@@ -91,9 +91,9 @@ class MotorStateMoverBase(DesignerWidget):
         ],
         "expertScreenButton": [
             (
-                "macros",
+                "commands",
                 [
-                    """DEVICE=${DEVICE}""",
+                    """pcdswidgets-show motor_state_mover_expert --DEVICE ${DEVICE}""",
                 ],
             ),
         ],

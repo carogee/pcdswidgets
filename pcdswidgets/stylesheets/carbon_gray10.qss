@@ -1,0 +1,612 @@
+/*
+ * carbon_gray10.qss  —  IBM Carbon Design System (Gray 10 / "g10" theme), for Qt/PyDM
+ *
+ * A STANDALONE, reusable Qt Style Sheet for PyDM / PyQt .ui screens, styled
+ * after IBM's Carbon Design System v11 GRAY 10 theme. Carbon is a WEB design
+ * system (React/CSS); this is a faithful reimplementation of its g10 design
+ * *tokens* (color, type, spacing) as QSS.
+ *
+ * It is the light sibling of carbon.qss (White theme) and carbon_dark.qss. The
+ * difference from the White theme is the LAYERING: the page background is
+ * Gray 10 (#f4f4f4) and the first layer — fields, inputs, table rows, the
+ * selected tab — is WHITE (#ffffff). (In the White theme it is the reverse:
+ * white page, #f4f4f4 fields.) Everything else — the Blue 60 accent, dark
+ * secondary buttons, square corners, IBM Plex type — is shared Carbon.
+ *
+ * SCOPE: generic and CLASS-based (QPushButton, QLineEdit, PyDMLabel, ...), so
+ * it drops onto ANY .ui file with no per-widget objectName requirements.
+ *
+ * Load with:
+ *     pydm --stylesheet carbon_gray10.qss <screen>.ui
+ * or globally:
+ *     export PYDM_STYLESHEET=/full/path/to/carbon_gray10.qss
+ *
+ * ----------------------------------------------------------------------
+ * CARBON v11 GRAY 10 TOKENS
+ * ----------------------------------------------------------------------
+ *   background ............ #f4f4f4   (Gray 10 — the page)
+ *   background-hover ...... #e8e8e8
+ *   layer-01 (fields/rows)  #ffffff   (white sits ON the g10 page)
+ *   layer-accent-01 ....... #e0e0e0   (headers, selected/hover surfaces)
+ *   field-01 .............. #ffffff
+ *   field-02 / readonly ... #f4f4f4
+ *   text-primary .......... #161616
+ *   text-secondary ........ #525252
+ *   text-placeholder ...... #a8a8a8
+ *   text-on-color ......... #ffffff
+ *   text/icon disabled .... #c6c6c6
+ *   border-subtle ......... #e0e0e0
+ *   border-strong ......... #8d8d8d
+ *   border-interactive .... #0f62fe   (focus)
+ *   button primary ........ #0f62fe   hover #0353e9   active #002d9c
+ *   button secondary ...... #393939   hover #4c4c4c   active #6f6f6f
+ *   button danger ......... #da1e28   hover #ba1b23   active #750e13
+ *   support-error ......... #da1e28
+ *   support-success ....... #24a148
+ *   support-warning ....... #f1c21b
+ *   type .................. IBM Plex Sans, 14px (Carbon body-01)
+ *
+ * ----------------------------------------------------------------------
+ * CARBON SIGNATURES
+ * ----------------------------------------------------------------------
+ *   - NO rounded corners anywhere (border-radius: 0).
+ *   - Text fields are WHITE (layer-01) with a single bottom "underline";
+ *     focus thickens that underline to Blue 60.
+ *   - Default buttons are DARK (Gray 80 secondary), not light gray.
+ *   - Blue 60 (#0f62fe) is the single interaction/focus accent.
+ *   - IBM Plex Sans type (falls back to the platform sans-serif).
+ *
+ * ----------------------------------------------------------------------
+ * ALARM COMPATIBILITY (PyDM)
+ * ----------------------------------------------------------------------
+ * This sheet EMBEDS PyDM's standard alarm rules verbatim (see section 12 at the
+ * bottom), so alarm coloring works even when this sheet REPLACES PyDM's default
+ * stylesheet — i.e. without needing PYDM_STYLESHEET_INCLUDE_DEFAULT=True. The
+ * colors are PyDM's own: MINOR #EBEB00, MAJOR #FF0000, INVALID #EB00EB,
+ * DISCONNECTED #FFFFFF. None of the base rules above set a `border` on an
+ * `*[alarmSeverity="..."]` selector, so they never fight the alarm palette.
+ */
+
+/* ====================================================================== */
+/* 1. Base surface + type                                                 */
+/* ====================================================================== */
+QWidget,
+QDialog,
+QMainWindow {
+    background-color: #f4f4f4;
+    color: #161616;
+    font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+}
+
+QToolTip {
+    background-color: #393939;
+    color: #ffffff;
+    border: none;
+    padding: 4px 8px;
+}
+
+/* ====================================================================== */
+/* 2. Labels                                                              */
+/* ====================================================================== */
+/* Static QLabel captions are unfilled primary text. Read-only PyDMLabel
+ * readbacks get a visible gray box border matching the motor_expert_screen
+ * readback treatment (`border: 1px solid gray`, i.e. #808080). The alarm rules
+ * in section 12 override only `color`, so the border survives alarm coloring.
+ * For secondary (helper) text, set color #525252 on that specific label. */
+QLabel {
+    background-color: transparent;
+    color: #161616;
+}
+PyDMLabel {
+    background-color: transparent;
+    border: 1px solid #808080;
+    color: #161616;
+    padding: 2px 8px;
+}
+/* Status captions beside byte-indicator LEDs (e.g. MovingLabel "moving"/"done")
+ * are not numeric readbacks — keep them unboxed. Declared after the PyDMLabel
+ * rule so the exact-class selector wins. */
+MovingLabel {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+}
+
+/* ====================================================================== */
+/* 3. Text inputs — Carbon "field" (white layer-01 + bottom underline)    */
+/* ====================================================================== */
+QLineEdit,
+PyDMLineEdit,
+QPlainTextEdit,
+QTextEdit,
+QSpinBox,
+QDoubleSpinBox,
+PyDMSpinbox {
+    background-color: #ffffff;
+    color: #161616;
+    border: none;
+    border-bottom: 1px solid #8d8d8d;
+    border-radius: 0;
+    padding: 5px 8px;
+    selection-background-color: #0f62fe;
+    selection-color: #ffffff;
+}
+
+QLineEdit:focus,
+PyDMLineEdit:focus,
+QPlainTextEdit:focus,
+QTextEdit:focus,
+QSpinBox:focus,
+QDoubleSpinBox:focus,
+PyDMSpinbox:focus {
+    border-bottom: 2px solid #0f62fe;
+    padding-bottom: 4px;   /* keep total height stable under the thicker line */
+}
+
+QLineEdit:disabled,
+PyDMLineEdit:disabled,
+QPlainTextEdit:disabled,
+QTextEdit:disabled,
+QSpinBox:disabled,
+QDoubleSpinBox:disabled,
+PyDMSpinbox:disabled {
+    background-color: #f4f4f4;
+    color: #c6c6c6;
+    border-bottom: 1px solid #c6c6c6;
+}
+
+QLineEdit[readOnly="true"],
+PyDMLineEdit[readOnly="true"] {
+    background-color: #f4f4f4;
+    color: #525252;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* ====================================================================== */
+/* 4. Buttons — Carbon secondary (Gray 80) by default                     */
+/* ====================================================================== */
+/* Square corners, dark fill, white text. Primary (blue) and danger (red)
+ * variants are opt-in via the `carbonKind` dynamic property (§4b). */
+QPushButton,
+PyDMPushButton,
+PyDMShellCommand,
+PyDMRelatedDisplayButton,
+PyDMEnumButton,
+QToolButton {
+    background-color: #393939;
+    color: #ffffff;
+    border: 1px solid #393939;
+    border-radius: 0;
+    padding: 6px 14px;
+    min-height: 16px;
+}
+
+QPushButton:hover,
+PyDMPushButton:hover,
+PyDMShellCommand:hover,
+PyDMRelatedDisplayButton:hover,
+PyDMEnumButton:hover,
+QToolButton:hover {
+    background-color: #4c4c4c;
+    border-color: #4c4c4c;
+}
+
+QPushButton:pressed,
+PyDMPushButton:pressed,
+PyDMShellCommand:pressed,
+PyDMRelatedDisplayButton:pressed,
+PyDMEnumButton:pressed,
+QToolButton:pressed {
+    background-color: #6f6f6f;
+    border-color: #6f6f6f;
+}
+
+QPushButton:focus,
+PyDMPushButton:focus,
+PyDMShellCommand:focus,
+PyDMRelatedDisplayButton:focus,
+PyDMEnumButton:focus,
+QToolButton:focus {
+    border: 1px solid #0f62fe;
+}
+
+QPushButton:disabled,
+PyDMPushButton:disabled,
+PyDMShellCommand:disabled,
+PyDMRelatedDisplayButton:disabled,
+PyDMEnumButton:disabled,
+QToolButton:disabled {
+    background-color: #c6c6c6;
+    color: #ffffff;
+    border-color: #c6c6c6;
+}
+
+/* ---- 4b. Opt-in Carbon button kinds ---------------------------------- */
+/* Dynamic property:  carbonKind = primary | danger */
+QPushButton[carbonKind="primary"],
+PyDMPushButton[carbonKind="primary"] {
+    background-color: #0f62fe;
+    border-color: #0f62fe;
+    color: #ffffff;
+}
+QPushButton[carbonKind="primary"]:hover,
+PyDMPushButton[carbonKind="primary"]:hover {
+    background-color: #0353e9;
+    border-color: #0353e9;
+}
+QPushButton[carbonKind="primary"]:pressed,
+PyDMPushButton[carbonKind="primary"]:pressed {
+    background-color: #002d9c;
+    border-color: #002d9c;
+}
+
+QPushButton[carbonKind="danger"],
+PyDMPushButton[carbonKind="danger"] {
+    background-color: #da1e28;
+    border-color: #da1e28;
+    color: #ffffff;
+}
+QPushButton[carbonKind="danger"]:hover,
+PyDMPushButton[carbonKind="danger"]:hover {
+    background-color: #ba1b23;
+    border-color: #ba1b23;
+}
+QPushButton[carbonKind="danger"]:pressed,
+PyDMPushButton[carbonKind="danger"]:pressed {
+    background-color: #750e13;
+    border-color: #750e13;
+}
+
+/* ====================================================================== */
+/* 5. Combo boxes                                                         */
+/* ====================================================================== */
+QComboBox,
+PyDMEnumComboBox {
+    background-color: #ffffff;
+    color: #161616;
+    border: none;
+    border-bottom: 1px solid #8d8d8d;
+    border-radius: 0;
+    padding: 5px 8px;
+}
+
+QComboBox:focus,
+PyDMEnumComboBox:focus {
+    border-bottom: 2px solid #0f62fe;
+    padding-bottom: 4px;
+}
+
+QComboBox:disabled,
+PyDMEnumComboBox:disabled {
+    color: #c6c6c6;
+    border-bottom: 1px solid #c6c6c6;
+}
+
+QComboBox::drop-down,
+PyDMEnumComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 22px;
+    border-left: 1px solid #e0e0e0;
+    background-color: transparent;
+}
+
+QComboBox QAbstractItemView,
+PyDMEnumComboBox QAbstractItemView {
+    background-color: #ffffff;
+    color: #161616;
+    border: 1px solid #e0e0e0;
+    selection-background-color: #0f62fe;
+    selection-color: #ffffff;
+    outline: none;
+}
+
+/* ====================================================================== */
+/* 6. Checkboxes + radio buttons                                          */
+/* ====================================================================== */
+QCheckBox,
+PyDMCheckbox,
+QRadioButton {
+    background-color: transparent;
+    color: #161616;
+    spacing: 8px;
+}
+
+QCheckBox::indicator,
+PyDMCheckbox::indicator,
+QRadioButton::indicator {
+    width: 16px;
+    height: 16px;
+    background-color: #ffffff;
+    border: 1px solid #8d8d8d;
+}
+
+QRadioButton::indicator {
+    border-radius: 8px;   /* radios are the ONE round exception */
+}
+
+QCheckBox::indicator:hover,
+PyDMCheckbox::indicator:hover,
+QRadioButton::indicator:hover {
+    border-color: #161616;
+}
+
+QCheckBox::indicator:checked,
+PyDMCheckbox::indicator:checked,
+QRadioButton::indicator:checked {
+    background-color: #161616;
+    border-color: #161616;
+}
+
+QCheckBox::indicator:disabled,
+PyDMCheckbox::indicator:disabled,
+QRadioButton::indicator:disabled {
+    border-color: #c6c6c6;
+    background-color: #f4f4f4;
+}
+
+/* ====================================================================== */
+/* 7. Group boxes + frames                                                */
+/* ====================================================================== */
+QGroupBox {
+    background-color: transparent;
+    border: 1px solid #e0e0e0;
+    border-radius: 0;
+    margin-top: 20px;
+    padding: 10px 8px 8px 8px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 8px;
+    padding: 0 4px;
+    color: #525252;
+}
+
+QFrame[frameShape="4"],   /* HLine */
+QFrame[frameShape="5"] {  /* VLine */
+    color: #e0e0e0;
+}
+
+/* ====================================================================== */
+/* 8. Tables + headers                                                    */
+/* ====================================================================== */
+QTableView,
+QTreeView,
+QListView {
+    background-color: #ffffff;
+    alternate-background-color: #f4f4f4;
+    color: #161616;
+    gridline-color: #e0e0e0;
+    border: 1px solid #e0e0e0;
+    selection-background-color: #0f62fe;
+    selection-color: #ffffff;
+    outline: none;
+}
+
+QHeaderView::section {
+    background-color: #e0e0e0;
+    color: #161616;
+    padding: 6px 8px;
+    border: none;
+    border-right: 1px solid #f4f4f4;
+    border-bottom: 1px solid #f4f4f4;
+}
+
+QTableCornerButton::section {
+    background-color: #e0e0e0;
+    border: none;
+    border-right: 1px solid #f4f4f4;
+    border-bottom: 1px solid #f4f4f4;
+}
+
+/* ====================================================================== */
+/* 9. Tabs                                                                */
+/* ====================================================================== */
+QTabWidget::pane {
+    border: 1px solid #e0e0e0;
+    background-color: #ffffff;
+}
+
+QTabBar::tab {
+    background-color: #f4f4f4;
+    color: #525252;
+    padding: 8px 16px;
+    border: none;
+    border-right: 1px solid #e0e0e0;
+}
+
+QTabBar::tab:selected {
+    background-color: #ffffff;
+    color: #161616;
+    border-bottom: 2px solid #0f62fe;
+}
+
+QTabBar::tab:hover:!selected {
+    background-color: #e8e8e8;
+}
+
+/* ====================================================================== */
+/* 10. Scrollbars                                                         */
+/* ====================================================================== */
+QScrollBar:vertical {
+    background-color: #f4f4f4;
+    width: 12px;
+    margin: 0;
+}
+QScrollBar::handle:vertical {
+    background-color: #c6c6c6;
+    min-height: 24px;
+}
+QScrollBar::handle:vertical:hover {
+    background-color: #8d8d8d;
+}
+QScrollBar:horizontal {
+    background-color: #f4f4f4;
+    height: 12px;
+    margin: 0;
+}
+QScrollBar::handle:horizontal {
+    background-color: #c6c6c6;
+    min-width: 24px;
+}
+QScrollBar::handle:horizontal:hover {
+    background-color: #8d8d8d;
+}
+QScrollBar::add-line,
+QScrollBar::sub-line {
+    width: 0;
+    height: 0;
+}
+QScrollBar::add-page,
+QScrollBar::sub-page {
+    background: transparent;
+}
+
+/* ====================================================================== */
+/* 11. Progress bar                                                       */
+/* ====================================================================== */
+QProgressBar {
+    background-color: #e0e0e0;
+    border: none;
+    border-radius: 0;
+    text-align: center;
+    color: #161616;
+}
+QProgressBar::chunk {
+    background-color: #0f62fe;
+}
+
+/* ====================================================================== */
+/* 12. Alarm palette (PyDM) — embedded verbatim                           */
+/* ====================================================================== */
+/* PyDM's own default alarm rules, copied in so this sheet is             */
+/* self-contained: alarm coloring works even when this sheet REPLACES     */
+/* PyDM's default stylesheet (no PYDM_STYLESHEET_INCLUDE_DEFAULT needed).  */
+/* Severity codes: 0 NONE  1 MINOR  2 MAJOR  3 INVALID  4 DISCONNECTED.    */
+/* Colors are PyDM's own: #EBEB00 minor, #FF0000 major, #EB00EB invalid,   */
+/* #FFFFFF disconnected. Edit here only to deliberately diverge from PyDM. */
+
+/* Alarm-sensitive BORDER (any widget) */
+*[alarmSensitiveBorder="true"][alarmSeverity="0"] {
+    padding: 2px;
+}
+*[alarmSensitiveBorder="true"][alarmSeverity="1"] {
+    border: 2px solid #EBEB00;
+}
+*[alarmSensitiveBorder="true"][alarmSeverity="2"] {
+    border: 2px solid #FF0000;
+}
+*[alarmSensitiveBorder="true"][alarmSeverity="3"] {
+    border: 2px solid #EB00EB;
+}
+*[alarmSensitiveBorder="true"][alarmSeverity="4"] {
+    border: 2px dashed #FFFFFF;
+}
+
+/* PyDMDrawing border */
+PyDMDrawing[alarmSensitiveBorder="true"] {
+    border: none;
+    qproperty-penWidth: 2;
+}
+PyDMDrawing[alarmSensitiveBorder="true"][alarmSeverity="1"] {
+    border: none;
+    qproperty-penColor: #EBEB00;
+    qproperty-penStyle: SolidLine;
+}
+PyDMDrawing[alarmSensitiveBorder="true"][alarmSeverity="2"] {
+    border: none;
+    qproperty-penColor: #FF0000;
+    qproperty-penStyle: SolidLine;
+}
+PyDMDrawing[alarmSensitiveBorder="true"][alarmSeverity="3"] {
+    border: none;
+    qproperty-penColor: #EB00EB;
+    qproperty-penStyle: SolidLine;
+}
+PyDMDrawing[alarmSensitiveBorder="true"][alarmSeverity="4"] {
+    border: none;
+    qproperty-penColor: #FFFFFF;
+    qproperty-penStyle: DashLine;
+}
+
+/* Alarm-sensitive CONTENT — buttons / controls (background fill) */
+PyDMCheckbox[alarmSensitiveContent="true"][alarmSeverity="1"],
+PyDMSpinbox[alarmSensitiveContent="true"][alarmSeverity="1"],
+PyDMEnumComboBox[alarmSensitiveContent="true"][alarmSeverity="1"],
+PyDMPushButton[alarmSensitiveContent="true"][alarmSeverity="1"] {
+    background-color: #EBEB00;
+}
+PyDMCheckbox[alarmSensitiveContent="true"][alarmSeverity="2"],
+PyDMSpinbox[alarmSensitiveContent="true"][alarmSeverity="2"],
+PyDMEnumComboBox[alarmSensitiveContent="true"][alarmSeverity="2"],
+PyDMPushButton[alarmSensitiveContent="true"][alarmSeverity="2"] {
+    background-color: #FF0000;
+}
+PyDMCheckbox[alarmSensitiveContent="true"][alarmSeverity="3"],
+PyDMSpinbox[alarmSensitiveContent="true"][alarmSeverity="3"],
+PyDMEnumComboBox[alarmSensitiveContent="true"][alarmSeverity="3"],
+PyDMPushButton[alarmSensitiveContent="true"][alarmSeverity="3"] {
+    background-color: #EB00EB;
+}
+PyDMCheckbox[alarmSensitiveContent="true"][alarmSeverity="4"],
+PyDMSpinbox[alarmSensitiveContent="true"][alarmSeverity="4"],
+PyDMEnumComboBox[alarmSensitiveContent="true"][alarmSeverity="4"],
+PyDMPushButton[alarmSensitiveContent="true"][alarmSeverity="4"] {
+    background-color: #FFFFFF;
+}
+
+/* Alarm-sensitive CONTENT — labels / text (foreground color) */
+PyDMLabel[alarmSensitiveContent="true"][alarmSeverity="1"],
+PyDMLineEdit[alarmSensitiveContent="true"][alarmSeverity="1"],
+PyDMSlider[alarmSensitiveContent="true"][alarmSeverity="1"] > QLabel#valueLabel {
+    color: #EBEB00;
+}
+PyDMLabel[alarmSensitiveContent="true"][alarmSeverity="2"],
+PyDMLineEdit[alarmSensitiveContent="true"][alarmSeverity="2"],
+PyDMSlider[alarmSensitiveContent="true"][alarmSeverity="2"] > QLabel#valueLabel {
+    color: #FF0000;
+}
+PyDMLabel[alarmSensitiveContent="true"][alarmSeverity="3"],
+PyDMLineEdit[alarmSensitiveContent="true"][alarmSeverity="3"],
+PyDMSlider[alarmSensitiveContent="true"][alarmSeverity="3"] > QLabel#valueLabel {
+    color: #EB00EB;
+}
+PyDMLabel[alarmSensitiveContent="true"][alarmSeverity="4"],
+PyDMLineEdit[alarmSensitiveContent="true"][alarmSeverity="4"],
+PyDMSlider[alarmSensitiveContent="true"][alarmSeverity="4"] > QLabel#valueLabel {
+    color: #FFFFFF;
+}
+
+/* PyDMFrame background */
+PyDMFrame[alarmSensitiveContent="true"][alarmSeverity="0"] {
+    background-color: rgba(0,220,0,120);
+}
+PyDMFrame[alarmSensitiveContent="true"][alarmSeverity="1"] {
+    background-color: rgba(220,220,0,255);
+}
+PyDMFrame[alarmSensitiveContent="true"][alarmSeverity="2"] {
+    background-color: rgba(255,0,0,255);
+}
+PyDMFrame[alarmSensitiveContent="true"][alarmSeverity="3"] {
+    background-color: rgba(220,0,220,120);
+}
+PyDMFrame[alarmSensitiveContent="true"][alarmSeverity="4"] {
+    background-color: rgba(255,255,255,255);
+}
+
+/* PyDMDrawing fill */
+PyDMDrawing[alarmSensitiveContent="true"][alarmSeverity="1"] {
+    qproperty-brush: #EBEB00;
+}
+PyDMDrawing[alarmSensitiveContent="true"][alarmSeverity="2"] {
+    qproperty-brush: #FF0000;
+}
+PyDMDrawing[alarmSensitiveContent="true"][alarmSeverity="3"] {
+    qproperty-brush: #EB00EB;
+}
+PyDMDrawing[alarmSensitiveContent="true"][alarmSeverity="4"] {
+    qproperty-brush: #FFFFFF;
+}

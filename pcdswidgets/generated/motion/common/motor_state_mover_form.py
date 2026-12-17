@@ -12,7 +12,7 @@ from pydm.widgets.byte import PyDMByteIndicator
 from pydm.widgets.enum_combo_box import PyDMEnumComboBox
 from pydm.widgets.label import PyDMLabel
 from pydm.widgets.pushbutton import PyDMPushButton
-from pydm.widgets.related_display_button import PyDMRelatedDisplayButton
+from pydm.widgets.shell_command import PyDMShellCommand
 from qtpy import QtCore, QtGui, QtWidgets
 
 from pcdswidgets.motion.common.state_mover_common import MovingLabel
@@ -133,7 +133,7 @@ class Ui_Form(object):
         self.stateSelector.setFont(font)
         self.stateSelector.setObjectName("stateSelector")
         self.mainRow.addWidget(self.stateSelector, 0, QtCore.Qt.AlignVCenter)
-        self.expertScreenButton = PyDMRelatedDisplayButton(self.frame)
+        self.expertScreenButton = PyDMShellCommand(self.frame)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
@@ -146,9 +146,7 @@ class Ui_Form(object):
         font.setBold(True)
         font.setWeight(75)
         self.expertScreenButton.setFont(font)
-        self.expertScreenButton.setFilenames(["pcdswidgets/screens/common/beam_diagnostics/IPM_target_expert.ui"])
         self.expertScreenButton.setShowIcon(False)
-        self.expertScreenButton.setOpenInNewWindow(True)
         self.expertScreenButton.setObjectName("expertScreenButton")
         self.mainRow.addWidget(self.expertScreenButton, 0, QtCore.Qt.AlignVCenter)
         self.frameLayout.addLayout(self.mainRow)
@@ -219,7 +217,7 @@ class Ui_Form(object):
         self.expertScreenButton.setWhatsThis(
             _translate(
                 "Form",
-                "Opens pcdswidgets/screens/common/beam_diagnostics/IPM_target_expert.ui (resolved to an absolute package path at runtime), forwarding the DEVICE macro.",
+                "Launches the python-enhanced state mover expert screen (pcdswidgets.screens.motion.motor_state_mover_expert:MotorStateMoverExpert) via pcdswidgets-show, forwarding the DEVICE macro. The remaining macros (PMPS, STATE_COUNT, DEVICE_TOKENS, MOTOR_TYPE) default from the IOC.",
             )
         )
         self.expertScreenButton.setText(_translate("Form", "Expert\nScreen"))

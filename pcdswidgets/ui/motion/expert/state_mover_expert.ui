@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>339</width>
+    <width>342</width>
     <height>401</height>
    </rect>
   </property>
@@ -372,7 +372,7 @@
         <property name="title">
          <string>Configured Positions</string>
         </property>
-        <layout class="QGridLayout" name="configGrid" columnstretch="0,1,1,1">
+        <layout class="QGridLayout" name="configGrid" columnstretch="0,0,0">
          <property name="leftMargin">
           <number>6</number>
          </property>
@@ -391,93 +391,16 @@
          <property name="verticalSpacing">
           <number>2</number>
          </property>
-         <item row="0" column="0">
-          <widget class="QLabel" name="hdrName">
-           <property name="font">
-            <font>
-             <pointsize>9</pointsize>
-             <weight>75</weight>
-             <bold>true</bold>
-            </font>
-           </property>
-           <property name="text">
-            <string>State</string>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="1">
-          <widget class="QLabel" name="hdrSet">
-           <property name="font">
-            <font>
-             <pointsize>9</pointsize>
-             <weight>75</weight>
-             <bold>true</bold>
-            </font>
-           </property>
-           <property name="text">
-            <string>Setpoint</string>
-           </property>
-           <property name="alignment">
-            <set>Qt::AlignCenter</set>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="2">
-          <widget class="QLabel" name="hdrRbv">
-           <property name="font">
-            <font>
-             <pointsize>9</pointsize>
-             <weight>75</weight>
-             <bold>true</bold>
-            </font>
-           </property>
-           <property name="text">
-            <string>Readback</string>
-           </property>
-           <property name="alignment">
-            <set>Qt::AlignCenter</set>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="3">
-          <widget class="QLabel" name="hdrVelo">
-           <property name="font">
-            <font>
-             <pointsize>9</pointsize>
-             <weight>75</weight>
-             <bold>true</bold>
-            </font>
-           </property>
-           <property name="text">
-            <string>Velo</string>
-           </property>
-           <property name="alignment">
-            <set>Qt::AlignCenter</set>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="0">
-          <widget class="PyDMLabel" name="PyDMLabel_name01">
-           <property name="font">
-            <font>
-             <pointsize>10</pointsize>
-            </font>
-           </property>
-           <property name="channel">
-            <string>ca://${DEVICE}:STATE:01:NAME_RBV</string>
-           </property>
-           <property name="displayFormat">
-            <enum>PyDMLabel::String</enum>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="1">
-          <widget class="PyDMLineEdit" name="PyDMLineEdit_set01">
+         <item row="4" column="1">
+          <widget class="PyDMLabel" name="PyDMLabel_setrbv04">
            <property name="maximumSize">
             <size>
              <width>75</width>
              <height>16777215</height>
             </size>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
            </property>
            <property name="precision">
             <number>4</number>
@@ -486,20 +409,20 @@
             <bool>false</bool>
            </property>
            <property name="channel">
-            <string>ca://${DEVICE}:STATE:01:SETPOINT</string>
+            <string>ca://${DEVICE}:STATE:04:SETPOINT_RBV</string>
            </property>
           </widget>
          </item>
-         <item row="1" column="2">
+         <item row="1" column="1">
           <widget class="PyDMLabel" name="PyDMLabel_setrbv01">
-           <property name="alignment">
-            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-           </property>
            <property name="maximumSize">
             <size>
              <width>75</width>
              <height>16777215</height>
             </size>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
            </property>
            <property name="precision">
             <number>4</number>
@@ -512,157 +435,7 @@
            </property>
           </widget>
          </item>
-         <item row="1" column="3">
-          <widget class="PyDMLineEdit" name="PyDMLineEdit_velo01">
-           <property name="maximumSize">
-            <size>
-             <width>75</width>
-             <height>16777215</height>
-            </size>
-           </property>
-           <property name="precision">
-            <number>3</number>
-           </property>
-           <property name="precisionFromPV">
-            <bool>false</bool>
-           </property>
-           <property name="channel">
-            <string>ca://${DEVICE}:STATE:01:VELO</string>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="0">
-          <widget class="PyDMLabel" name="PyDMLabel_name02">
-           <property name="font">
-            <font>
-             <pointsize>10</pointsize>
-            </font>
-           </property>
-           <property name="channel">
-            <string>ca://${DEVICE}:STATE:02:NAME_RBV</string>
-           </property>
-           <property name="displayFormat">
-            <enum>PyDMLabel::String</enum>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="1">
-          <widget class="PyDMLineEdit" name="PyDMLineEdit_set02">
-           <property name="maximumSize">
-            <size>
-             <width>75</width>
-             <height>16777215</height>
-            </size>
-           </property>
-           <property name="precision">
-            <number>4</number>
-           </property>
-           <property name="precisionFromPV">
-            <bool>false</bool>
-           </property>
-           <property name="channel">
-            <string>ca://${DEVICE}:STATE:02:SETPOINT</string>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="2">
-          <widget class="PyDMLabel" name="PyDMLabel_setrbv02">
-           <property name="alignment">
-            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>75</width>
-             <height>16777215</height>
-            </size>
-           </property>
-           <property name="precision">
-            <number>4</number>
-           </property>
-           <property name="precisionFromPV">
-            <bool>false</bool>
-           </property>
-           <property name="channel">
-            <string>ca://${DEVICE}:STATE:02:SETPOINT_RBV</string>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="3">
-          <widget class="PyDMLineEdit" name="PyDMLineEdit_velo02">
-           <property name="maximumSize">
-            <size>
-             <width>75</width>
-             <height>16777215</height>
-            </size>
-           </property>
-           <property name="precision">
-            <number>3</number>
-           </property>
-           <property name="precisionFromPV">
-            <bool>false</bool>
-           </property>
-           <property name="channel">
-            <string>ca://${DEVICE}:STATE:02:VELO</string>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="0">
-          <widget class="PyDMLabel" name="PyDMLabel_name03">
-           <property name="font">
-            <font>
-             <pointsize>10</pointsize>
-            </font>
-           </property>
-           <property name="channel">
-            <string>ca://${DEVICE}:STATE:03:NAME_RBV</string>
-           </property>
-           <property name="displayFormat">
-            <enum>PyDMLabel::String</enum>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="1">
-          <widget class="PyDMLineEdit" name="PyDMLineEdit_set03">
-           <property name="maximumSize">
-            <size>
-             <width>75</width>
-             <height>16777215</height>
-            </size>
-           </property>
-           <property name="precision">
-            <number>4</number>
-           </property>
-           <property name="precisionFromPV">
-            <bool>false</bool>
-           </property>
-           <property name="channel">
-            <string>ca://${DEVICE}:STATE:03:SETPOINT</string>
-           </property>
-          </widget>
-         </item>
          <item row="3" column="2">
-          <widget class="PyDMLabel" name="PyDMLabel_setrbv03">
-           <property name="alignment">
-            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>75</width>
-             <height>16777215</height>
-            </size>
-           </property>
-           <property name="precision">
-            <number>4</number>
-           </property>
-           <property name="precisionFromPV">
-            <bool>false</bool>
-           </property>
-           <property name="channel">
-            <string>ca://${DEVICE}:STATE:03:SETPOINT_RBV</string>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="3">
           <widget class="PyDMLineEdit" name="PyDMLineEdit_velo03">
            <property name="maximumSize">
             <size>
@@ -681,6 +454,56 @@
            </property>
           </widget>
          </item>
+         <item row="0" column="1">
+          <widget class="QLabel" name="hdrRbv">
+           <property name="font">
+            <font>
+             <pointsize>9</pointsize>
+             <weight>75</weight>
+             <bold>true</bold>
+            </font>
+           </property>
+           <property name="text">
+            <string>Readback</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="2">
+          <widget class="PyDMLineEdit" name="PyDMLineEdit_velo02">
+           <property name="maximumSize">
+            <size>
+             <width>75</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="precision">
+            <number>3</number>
+           </property>
+           <property name="precisionFromPV">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${DEVICE}:STATE:02:VELO</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="0">
+          <widget class="QLabel" name="hdrName">
+           <property name="font">
+            <font>
+             <pointsize>9</pointsize>
+             <weight>75</weight>
+             <bold>true</bold>
+            </font>
+           </property>
+           <property name="text">
+            <string>State</string>
+           </property>
+          </widget>
+         </item>
          <item row="4" column="0">
           <widget class="PyDMLabel" name="PyDMLabel_name04">
            <property name="font">
@@ -696,36 +519,17 @@
            </property>
           </widget>
          </item>
-         <item row="4" column="1">
-          <widget class="PyDMLineEdit" name="PyDMLineEdit_set04">
+         <item row="5" column="1">
+          <widget class="PyDMLabel" name="PyDMLabel_setrbv05">
            <property name="maximumSize">
             <size>
              <width>75</width>
              <height>16777215</height>
             </size>
            </property>
-           <property name="precision">
-            <number>4</number>
-           </property>
-           <property name="precisionFromPV">
-            <bool>false</bool>
-           </property>
-           <property name="channel">
-            <string>ca://${DEVICE}:STATE:04:SETPOINT</string>
-           </property>
-          </widget>
-         </item>
-         <item row="4" column="2">
-          <widget class="PyDMLabel" name="PyDMLabel_setrbv04">
            <property name="alignment">
             <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
            </property>
-           <property name="maximumSize">
-            <size>
-             <width>75</width>
-             <height>16777215</height>
-            </size>
-           </property>
            <property name="precision">
             <number>4</number>
            </property>
@@ -733,12 +537,12 @@
             <bool>false</bool>
            </property>
            <property name="channel">
-            <string>ca://${DEVICE}:STATE:04:SETPOINT_RBV</string>
+            <string>ca://${DEVICE}:STATE:05:SETPOINT_RBV</string>
            </property>
           </widget>
          </item>
-         <item row="4" column="3">
-          <widget class="PyDMLineEdit" name="PyDMLineEdit_velo04">
+         <item row="1" column="2">
+          <widget class="PyDMLineEdit" name="PyDMLineEdit_velo01">
            <property name="maximumSize">
             <size>
              <width>75</width>
@@ -752,7 +556,7 @@
             <bool>false</bool>
            </property>
            <property name="channel">
-            <string>ca://${DEVICE}:STATE:04:VELO</string>
+            <string>ca://${DEVICE}:STATE:01:VELO</string>
            </property>
           </widget>
          </item>
@@ -771,48 +575,37 @@
            </property>
           </widget>
          </item>
-         <item row="5" column="1">
-          <widget class="PyDMLineEdit" name="PyDMLineEdit_set05">
-           <property name="maximumSize">
-            <size>
-             <width>75</width>
-             <height>16777215</height>
-            </size>
-           </property>
-           <property name="precision">
-            <number>4</number>
-           </property>
-           <property name="precisionFromPV">
-            <bool>false</bool>
+         <item row="1" column="0">
+          <widget class="PyDMLabel" name="PyDMLabel_name01">
+           <property name="font">
+            <font>
+             <pointsize>10</pointsize>
+            </font>
            </property>
            <property name="channel">
-            <string>ca://${DEVICE}:STATE:05:SETPOINT</string>
+            <string>ca://${DEVICE}:STATE:01:NAME_RBV</string>
+           </property>
+           <property name="displayFormat">
+            <enum>PyDMLabel::String</enum>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="PyDMLabel" name="PyDMLabel_name02">
+           <property name="font">
+            <font>
+             <pointsize>10</pointsize>
+            </font>
+           </property>
+           <property name="channel">
+            <string>ca://${DEVICE}:STATE:02:NAME_RBV</string>
+           </property>
+           <property name="displayFormat">
+            <enum>PyDMLabel::String</enum>
            </property>
           </widget>
          </item>
          <item row="5" column="2">
-          <widget class="PyDMLabel" name="PyDMLabel_setrbv05">
-           <property name="alignment">
-            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>75</width>
-             <height>16777215</height>
-            </size>
-           </property>
-           <property name="precision">
-            <number>4</number>
-           </property>
-           <property name="precisionFromPV">
-            <bool>false</bool>
-           </property>
-           <property name="channel">
-            <string>ca://${DEVICE}:STATE:05:SETPOINT_RBV</string>
-           </property>
-          </widget>
-         </item>
-         <item row="5" column="3">
           <widget class="PyDMLineEdit" name="PyDMLineEdit_velo05">
            <property name="maximumSize">
             <size>
@@ -828,6 +621,101 @@
            </property>
            <property name="channel">
             <string>ca://${DEVICE}:STATE:05:VELO</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="2">
+          <widget class="PyDMLineEdit" name="PyDMLineEdit_velo04">
+           <property name="maximumSize">
+            <size>
+             <width>75</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="precision">
+            <number>3</number>
+           </property>
+           <property name="precisionFromPV">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${DEVICE}:STATE:04:VELO</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="PyDMLabel" name="PyDMLabel_setrbv02">
+           <property name="maximumSize">
+            <size>
+             <width>75</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+           </property>
+           <property name="precision">
+            <number>4</number>
+           </property>
+           <property name="precisionFromPV">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${DEVICE}:STATE:02:SETPOINT_RBV</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="2">
+          <widget class="QLabel" name="hdrVelo">
+           <property name="font">
+            <font>
+             <pointsize>9</pointsize>
+             <weight>75</weight>
+             <bold>true</bold>
+            </font>
+           </property>
+           <property name="text">
+            <string>Velo</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="PyDMLabel" name="PyDMLabel_setrbv03">
+           <property name="maximumSize">
+            <size>
+             <width>75</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+           </property>
+           <property name="precision">
+            <number>4</number>
+           </property>
+           <property name="precisionFromPV">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${DEVICE}:STATE:03:SETPOINT_RBV</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="PyDMLabel" name="PyDMLabel_name03">
+           <property name="font">
+            <font>
+             <pointsize>10</pointsize>
+            </font>
+           </property>
+           <property name="channel">
+            <string>ca://${DEVICE}:STATE:03:NAME_RBV</string>
+           </property>
+           <property name="displayFormat">
+            <enum>PyDMLabel::String</enum>
            </property>
           </widget>
          </item>

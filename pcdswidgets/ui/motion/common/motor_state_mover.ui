@@ -370,7 +370,7 @@
          </widget>
         </item>
         <item alignment="Qt::AlignVCenter">
-         <widget class="PyDMRelatedDisplayButton" name="expertScreenButton">
+         <widget class="PyDMShellCommand" name="expertScreenButton">
           <property name="sizePolicy">
            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
             <horstretch>0</horstretch>
@@ -400,27 +400,19 @@
            <string>Open the target state expert screen.</string>
           </property>
           <property name="whatsThis">
-           <string>Opens pcdswidgets/screens/common/beam_diagnostics/IPM_target_expert.ui (resolved to an absolute package path at runtime), forwarding the DEVICE macro.</string>
+           <string>Launches the python-enhanced state mover expert screen (pcdswidgets.screens.motion.motor_state_mover_expert:MotorStateMoverExpert) via pcdswidgets-show, forwarding the DEVICE macro. The remaining macros (PMPS, STATE_COUNT, DEVICE_TOKENS, MOTOR_TYPE) default from the IOC.</string>
           </property>
           <property name="text">
            <string>Expert
 Screen</string>
           </property>
-          <property name="filenames">
-           <stringlist>
-            <string>pcdswidgets/screens/common/beam_diagnostics/IPM_target_expert.ui</string>
-           </stringlist>
-          </property>
           <property name="showIcon">
            <bool>false</bool>
           </property>
-          <property name="macros">
+          <property name="commands">
            <stringlist>
-            <string>DEVICE=${DEVICE}</string>
+            <string>pcdswidgets-show motor_state_mover_expert --DEVICE ${DEVICE}</string>
            </stringlist>
-          </property>
-          <property name="openInNewWindow">
-           <bool>true</bool>
           </property>
          </widget>
         </item>
@@ -546,9 +538,9 @@ Screen</string>
    <header>pydm.widgets.label</header>
   </customwidget>
   <customwidget>
-   <class>PyDMRelatedDisplayButton</class>
+   <class>PyDMShellCommand</class>
    <extends>QPushButton</extends>
-   <header>pydm.widgets.related_display_button</header>
+   <header>pydm.widgets.shell_command</header>
   </customwidget>
   <customwidget>
    <class>MovingLabel</class>
