@@ -11,6 +11,7 @@
 from pydm.widgets.byte import PyDMByteIndicator
 from pydm.widgets.label import PyDMLabel
 from pydm.widgets.line_edit import PyDMLineEdit
+from pydm.widgets.pushbutton import PyDMPushButton
 from qtpy import QtCore, QtGui, QtWidgets
 
 
@@ -18,6 +19,621 @@ class Ui_Form(object):
     def setupUi(self, Form):
         Form.setObjectName("Form")
         Form.resize(800, 118)
+        Form.setStyleSheet(
+            "/*\n"
+            ' * carbon_gray10.qss  —  IBM Carbon Design System (Gray 10 / "g10" theme), for Qt/PyDM\n'
+            " *\n"
+            " * A STANDALONE, reusable Qt Style Sheet for PyDM / PyQt .ui screens, styled\n"
+            " * after IBM's Carbon Design System v11 GRAY 10 theme. Carbon is a WEB design\n"
+            " * system (React/CSS); this is a faithful reimplementation of its g10 design\n"
+            " * *tokens* (color, type, spacing) as QSS.\n"
+            " *\n"
+            " * It is the light sibling of carbon.qss (White theme) and carbon_dark.qss. The\n"
+            " * difference from the White theme is the LAYERING: the page background is\n"
+            " * Gray 10 (#f4f4f4) and the first layer — fields, inputs, table rows, the\n"
+            " * selected tab — is WHITE (#ffffff). (In the White theme it is the reverse:\n"
+            " * white page, #f4f4f4 fields.) Everything else — the Blue 60 accent, dark\n"
+            " * secondary buttons, square corners, IBM Plex type — is shared Carbon.\n"
+            " *\n"
+            " * SCOPE: generic and CLASS-based (QPushButton, QLineEdit, PyDMLabel, ...), so\n"
+            " * it drops onto ANY .ui file with no per-widget objectName requirements.\n"
+            " *\n"
+            " * Load with:\n"
+            " *     pydm --stylesheet carbon_gray10.qss <screen>.ui\n"
+            " * or globally:\n"
+            " *     export PYDM_STYLESHEET=/full/path/to/carbon_gray10.qss\n"
+            " *\n"
+            " * ----------------------------------------------------------------------\n"
+            " * CARBON v11 GRAY 10 TOKENS\n"
+            " * ----------------------------------------------------------------------\n"
+            " *   background ............ #f4f4f4   (Gray 10 — the page)\n"
+            " *   background-hover ...... #e8e8e8\n"
+            " *   layer-01 (fields/rows)  #ffffff   (white sits ON the g10 page)\n"
+            " *   layer-accent-01 ....... #e0e0e0   (headers, selected/hover surfaces)\n"
+            " *   field-01 .............. #ffffff\n"
+            " *   field-02 / readonly ... #f4f4f4\n"
+            " *   text-primary .......... #161616\n"
+            " *   text-secondary ........ #525252\n"
+            " *   text-placeholder ...... #a8a8a8\n"
+            " *   text-on-color ......... #ffffff\n"
+            " *   text/icon disabled .... #c6c6c6\n"
+            " *   border-subtle ......... #e0e0e0\n"
+            " *   border-strong ......... #8d8d8d\n"
+            " *   border-interactive .... #0f62fe   (focus)\n"
+            " *   button primary ........ #0f62fe   hover #0353e9   active #002d9c\n"
+            " *   button secondary ...... #393939   hover #4c4c4c   active #6f6f6f\n"
+            " *   button danger ......... #da1e28   hover #ba1b23   active #750e13\n"
+            " *   support-error ......... #da1e28\n"
+            " *   support-success ....... #24a148\n"
+            " *   support-warning ....... #f1c21b\n"
+            " *   type .................. IBM Plex Sans, 14px (Carbon body-01)\n"
+            " *\n"
+            " * ----------------------------------------------------------------------\n"
+            " * CARBON SIGNATURES\n"
+            " * ----------------------------------------------------------------------\n"
+            " *   - NO rounded corners anywhere (border-radius: 0).\n"
+            ' *   - Text fields are WHITE (layer-01) with a single bottom "underline";\n'
+            " *     focus thickens that underline to Blue 60.\n"
+            " *   - Default buttons are DARK (Gray 80 secondary), not light gray.\n"
+            " *   - Blue 60 (#0f62fe) is the single interaction/focus accent.\n"
+            " *   - IBM Plex Sans type (falls back to the platform sans-serif).\n"
+            " *\n"
+            " * ----------------------------------------------------------------------\n"
+            " * ALARM COMPATIBILITY (PyDM)\n"
+            " * ----------------------------------------------------------------------\n"
+            " * This sheet EMBEDS PyDM's standard alarm rules verbatim (see section 12 at the\n"
+            " * bottom), so alarm coloring works even when this sheet REPLACES PyDM's default\n"
+            " * stylesheet — i.e. without needing PYDM_STYLESHEET_INCLUDE_DEFAULT=True. The\n"
+            " * colors are PyDM's own: MINOR #EBEB00, MAJOR #FF0000, INVALID #EB00EB,\n"
+            " * DISCONNECTED #FFFFFF. None of the base rules above set a `border` on an\n"
+            ' * `*[alarmSeverity="..."]` selector, so they never fight the alarm palette.\n'
+            " */\n"
+            "\n"
+            "/* ====================================================================== */\n"
+            "/* 1. Base surface + type                                                 */\n"
+            "/* ====================================================================== */\n"
+            "QWidget,\n"
+            "QDialog,\n"
+            "QMainWindow {\n"
+            "    background-color: #f4f4f4;\n"
+            "    color: #161616;\n"
+            '    font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;\n'
+            "    font-size: 14px;\n"
+            "}\n"
+            "\n"
+            "QToolTip {\n"
+            "    background-color: #393939;\n"
+            "    color: #ffffff;\n"
+            "    border: none;\n"
+            "    padding: 4px 8px;\n"
+            "}\n"
+            "\n"
+            "/* ====================================================================== */\n"
+            "/* 2. Labels                                                              */\n"
+            "/* ====================================================================== */\n"
+            "/* Static QLabel captions are unfilled primary text. Read-only PyDMLabel\n"
+            " * readbacks get a visible gray box border matching the motor_expert_screen\n"
+            " * readback treatment (`border: 1px solid gray`, i.e. #808080). The alarm rules\n"
+            " * in section 12 override only `color`, so the border survives alarm coloring.\n"
+            " * For secondary (helper) text, set color #525252 on that specific label. */\n"
+            "QLabel {\n"
+            "    background-color: transparent;\n"
+            "    color: #161616;\n"
+            "}\n"
+            "PyDMLabel {\n"
+            "    background-color: transparent;\n"
+            "    border: 1px solid #808080;\n"
+            "    color: #161616;\n"
+            "    padding: 2px 8px;\n"
+            "}\n"
+            '/* Status captions beside byte-indicator LEDs (e.g. MovingLabel "moving"/"done")\n'
+            " * are not numeric readbacks — keep them unboxed. Declared after the PyDMLabel\n"
+            " * rule so the exact-class selector wins. */\n"
+            "MovingLabel {\n"
+            "    background-color: transparent;\n"
+            "    border: none;\n"
+            "    padding: 0;\n"
+            "}\n"
+            "\n"
+            "/* ====================================================================== */\n"
+            '/* 3. Text inputs — Carbon "field" (white layer-01 + bottom underline)    */\n'
+            "/* ====================================================================== */\n"
+            "QLineEdit,\n"
+            "PyDMLineEdit,\n"
+            "QPlainTextEdit,\n"
+            "QTextEdit,\n"
+            "QSpinBox,\n"
+            "QDoubleSpinBox,\n"
+            "PyDMSpinbox {\n"
+            "    background-color: #ffffff;\n"
+            "    color: #161616;\n"
+            "    border: none;\n"
+            "    border-bottom: 1px solid #8d8d8d;\n"
+            "    border-radius: 0;\n"
+            "    padding: 5px 8px;\n"
+            "    selection-background-color: #0f62fe;\n"
+            "    selection-color: #ffffff;\n"
+            "}\n"
+            "\n"
+            "QLineEdit:focus,\n"
+            "PyDMLineEdit:focus,\n"
+            "QPlainTextEdit:focus,\n"
+            "QTextEdit:focus,\n"
+            "QSpinBox:focus,\n"
+            "QDoubleSpinBox:focus,\n"
+            "PyDMSpinbox:focus {\n"
+            "    border-bottom: 2px solid #0f62fe;\n"
+            "    padding-bottom: 4px;   /* keep total height stable under the thicker line */\n"
+            "}\n"
+            "\n"
+            "QLineEdit:disabled,\n"
+            "PyDMLineEdit:disabled,\n"
+            "QPlainTextEdit:disabled,\n"
+            "QTextEdit:disabled,\n"
+            "QSpinBox:disabled,\n"
+            "QDoubleSpinBox:disabled,\n"
+            "PyDMSpinbox:disabled {\n"
+            "    background-color: #f4f4f4;\n"
+            "    color: #c6c6c6;\n"
+            "    border-bottom: 1px solid #c6c6c6;\n"
+            "}\n"
+            "\n"
+            'QLineEdit[readOnly="true"],\n'
+            'PyDMLineEdit[readOnly="true"] {\n'
+            "    background-color: #f4f4f4;\n"
+            "    color: #525252;\n"
+            "    border-bottom: 1px solid #e0e0e0;\n"
+            "}\n"
+            "\n"
+            "/* ====================================================================== */\n"
+            "/* 4. Buttons — Carbon secondary (Gray 80) by default                     */\n"
+            "/* ====================================================================== */\n"
+            "/* Square corners, dark fill, white text. Primary (blue) and danger (red)\n"
+            " * variants are opt-in via the `carbonKind` dynamic property (§4b). */\n"
+            "QPushButton,\n"
+            "PyDMPushButton,\n"
+            "PyDMShellCommand,\n"
+            "PyDMRelatedDisplayButton,\n"
+            "PyDMEnumButton,\n"
+            "QToolButton {\n"
+            "    background-color: #393939;\n"
+            "    color: #ffffff;\n"
+            "    border: 1px solid #393939;\n"
+            "    border-radius: 0;\n"
+            "    padding: 6px 14px;\n"
+            "    min-height: 16px;\n"
+            "}\n"
+            "\n"
+            "QPushButton:hover,\n"
+            "PyDMPushButton:hover,\n"
+            "PyDMShellCommand:hover,\n"
+            "PyDMRelatedDisplayButton:hover,\n"
+            "PyDMEnumButton:hover,\n"
+            "QToolButton:hover {\n"
+            "    background-color: #4c4c4c;\n"
+            "    border-color: #4c4c4c;\n"
+            "}\n"
+            "\n"
+            "QPushButton:pressed,\n"
+            "PyDMPushButton:pressed,\n"
+            "PyDMShellCommand:pressed,\n"
+            "PyDMRelatedDisplayButton:pressed,\n"
+            "PyDMEnumButton:pressed,\n"
+            "QToolButton:pressed {\n"
+            "    background-color: #6f6f6f;\n"
+            "    border-color: #6f6f6f;\n"
+            "}\n"
+            "\n"
+            "QPushButton:focus,\n"
+            "PyDMPushButton:focus,\n"
+            "PyDMShellCommand:focus,\n"
+            "PyDMRelatedDisplayButton:focus,\n"
+            "PyDMEnumButton:focus,\n"
+            "QToolButton:focus {\n"
+            "    border: 1px solid #0f62fe;\n"
+            "}\n"
+            "\n"
+            "QPushButton:disabled,\n"
+            "PyDMPushButton:disabled,\n"
+            "PyDMShellCommand:disabled,\n"
+            "PyDMRelatedDisplayButton:disabled,\n"
+            "PyDMEnumButton:disabled,\n"
+            "QToolButton:disabled {\n"
+            "    background-color: #c6c6c6;\n"
+            "    color: #ffffff;\n"
+            "    border-color: #c6c6c6;\n"
+            "}\n"
+            "\n"
+            "/* ---- 4b. Opt-in Carbon button kinds ---------------------------------- */\n"
+            "/* Dynamic property:  carbonKind = primary | danger */\n"
+            'QPushButton[carbonKind="primary"],\n'
+            'PyDMPushButton[carbonKind="primary"] {\n'
+            "    background-color: #0f62fe;\n"
+            "    border-color: #0f62fe;\n"
+            "    color: #ffffff;\n"
+            "}\n"
+            'QPushButton[carbonKind="primary"]:hover,\n'
+            'PyDMPushButton[carbonKind="primary"]:hover {\n'
+            "    background-color: #0353e9;\n"
+            "    border-color: #0353e9;\n"
+            "}\n"
+            'QPushButton[carbonKind="primary"]:pressed,\n'
+            'PyDMPushButton[carbonKind="primary"]:pressed {\n'
+            "    background-color: #002d9c;\n"
+            "    border-color: #002d9c;\n"
+            "}\n"
+            "\n"
+            'QPushButton[carbonKind="danger"],\n'
+            'PyDMPushButton[carbonKind="danger"] {\n'
+            "    background-color: #da1e28;\n"
+            "    border-color: #da1e28;\n"
+            "    color: #ffffff;\n"
+            "}\n"
+            'QPushButton[carbonKind="danger"]:hover,\n'
+            'PyDMPushButton[carbonKind="danger"]:hover {\n'
+            "    background-color: #ba1b23;\n"
+            "    border-color: #ba1b23;\n"
+            "}\n"
+            'QPushButton[carbonKind="danger"]:pressed,\n'
+            'PyDMPushButton[carbonKind="danger"]:pressed {\n'
+            "    background-color: #750e13;\n"
+            "    border-color: #750e13;\n"
+            "}\n"
+            "\n"
+            "/* ====================================================================== */\n"
+            "/* 5. Combo boxes                                                         */\n"
+            "/* ====================================================================== */\n"
+            "QComboBox,\n"
+            "PyDMEnumComboBox {\n"
+            "    background-color: #ffffff;\n"
+            "    color: #161616;\n"
+            "    border: none;\n"
+            "    border-bottom: 1px solid #8d8d8d;\n"
+            "    border-radius: 0;\n"
+            "    padding: 5px 8px;\n"
+            "}\n"
+            "\n"
+            "QComboBox:focus,\n"
+            "PyDMEnumComboBox:focus {\n"
+            "    border-bottom: 2px solid #0f62fe;\n"
+            "    padding-bottom: 4px;\n"
+            "}\n"
+            "\n"
+            "QComboBox:disabled,\n"
+            "PyDMEnumComboBox:disabled {\n"
+            "    color: #c6c6c6;\n"
+            "    border-bottom: 1px solid #c6c6c6;\n"
+            "}\n"
+            "\n"
+            "QComboBox::drop-down,\n"
+            "PyDMEnumComboBox::drop-down {\n"
+            "    subcontrol-origin: padding;\n"
+            "    subcontrol-position: top right;\n"
+            "    width: 22px;\n"
+            "    border-left: 1px solid #e0e0e0;\n"
+            "    background-color: transparent;\n"
+            "}\n"
+            "\n"
+            "QComboBox QAbstractItemView,\n"
+            "PyDMEnumComboBox QAbstractItemView {\n"
+            "    background-color: #ffffff;\n"
+            "    color: #161616;\n"
+            "    border: 1px solid #e0e0e0;\n"
+            "    selection-background-color: #0f62fe;\n"
+            "    selection-color: #ffffff;\n"
+            "    outline: none;\n"
+            "}\n"
+            "\n"
+            "/* ====================================================================== */\n"
+            "/* 6. Checkboxes + radio buttons                                          */\n"
+            "/* ====================================================================== */\n"
+            "QCheckBox,\n"
+            "PyDMCheckbox,\n"
+            "QRadioButton {\n"
+            "    background-color: transparent;\n"
+            "    color: #161616;\n"
+            "    spacing: 8px;\n"
+            "}\n"
+            "\n"
+            "QCheckBox::indicator,\n"
+            "PyDMCheckbox::indicator,\n"
+            "QRadioButton::indicator {\n"
+            "    width: 16px;\n"
+            "    height: 16px;\n"
+            "    background-color: #ffffff;\n"
+            "    border: 1px solid #8d8d8d;\n"
+            "}\n"
+            "\n"
+            "QRadioButton::indicator {\n"
+            "    border-radius: 8px;   /* radios are the ONE round exception */\n"
+            "}\n"
+            "\n"
+            "QCheckBox::indicator:hover,\n"
+            "PyDMCheckbox::indicator:hover,\n"
+            "QRadioButton::indicator:hover {\n"
+            "    border-color: #161616;\n"
+            "}\n"
+            "\n"
+            "QCheckBox::indicator:checked,\n"
+            "PyDMCheckbox::indicator:checked,\n"
+            "QRadioButton::indicator:checked {\n"
+            "    background-color: #161616;\n"
+            "    border-color: #161616;\n"
+            "}\n"
+            "\n"
+            "QCheckBox::indicator:disabled,\n"
+            "PyDMCheckbox::indicator:disabled,\n"
+            "QRadioButton::indicator:disabled {\n"
+            "    border-color: #c6c6c6;\n"
+            "    background-color: #f4f4f4;\n"
+            "}\n"
+            "\n"
+            "/* ====================================================================== */\n"
+            "/* 7. Group boxes + frames                                                */\n"
+            "/* ====================================================================== */\n"
+            "QGroupBox {\n"
+            "    background-color: transparent;\n"
+            "    border: 1px solid #e0e0e0;\n"
+            "    border-radius: 0;\n"
+            "    margin-top: 20px;\n"
+            "    padding: 10px 8px 8px 8px;\n"
+            "}\n"
+            "\n"
+            "QGroupBox::title {\n"
+            "    subcontrol-origin: margin;\n"
+            "    subcontrol-position: top left;\n"
+            "    left: 8px;\n"
+            "    padding: 0 4px;\n"
+            "    color: #525252;\n"
+            "}\n"
+            "\n"
+            'QFrame[frameShape="4"],   /* HLine */\n'
+            'QFrame[frameShape="5"] {  /* VLine */\n'
+            "    color: #e0e0e0;\n"
+            "}\n"
+            "\n"
+            "/* ====================================================================== */\n"
+            "/* 8. Tables + headers                                                    */\n"
+            "/* ====================================================================== */\n"
+            "QTableView,\n"
+            "QTreeView,\n"
+            "QListView {\n"
+            "    background-color: #ffffff;\n"
+            "    alternate-background-color: #f4f4f4;\n"
+            "    color: #161616;\n"
+            "    gridline-color: #e0e0e0;\n"
+            "    border: 1px solid #e0e0e0;\n"
+            "    selection-background-color: #0f62fe;\n"
+            "    selection-color: #ffffff;\n"
+            "    outline: none;\n"
+            "}\n"
+            "\n"
+            "QHeaderView::section {\n"
+            "    background-color: #e0e0e0;\n"
+            "    color: #161616;\n"
+            "    padding: 6px 8px;\n"
+            "    border: none;\n"
+            "    border-right: 1px solid #f4f4f4;\n"
+            "    border-bottom: 1px solid #f4f4f4;\n"
+            "}\n"
+            "\n"
+            "QTableCornerButton::section {\n"
+            "    background-color: #e0e0e0;\n"
+            "    border: none;\n"
+            "    border-right: 1px solid #f4f4f4;\n"
+            "    border-bottom: 1px solid #f4f4f4;\n"
+            "}\n"
+            "\n"
+            "/* ====================================================================== */\n"
+            "/* 9. Tabs                                                                */\n"
+            "/* ====================================================================== */\n"
+            "QTabWidget::pane {\n"
+            "    border: 1px solid #e0e0e0;\n"
+            "    background-color: #ffffff;\n"
+            "}\n"
+            "\n"
+            "QTabBar::tab {\n"
+            "    background-color: #f4f4f4;\n"
+            "    color: #525252;\n"
+            "    padding: 8px 16px;\n"
+            "    border: none;\n"
+            "    border-right: 1px solid #e0e0e0;\n"
+            "}\n"
+            "\n"
+            "QTabBar::tab:selected {\n"
+            "    background-color: #ffffff;\n"
+            "    color: #161616;\n"
+            "    border-bottom: 2px solid #0f62fe;\n"
+            "}\n"
+            "\n"
+            "QTabBar::tab:hover:!selected {\n"
+            "    background-color: #e8e8e8;\n"
+            "}\n"
+            "\n"
+            "/* ====================================================================== */\n"
+            "/* 10. Scrollbars                                                         */\n"
+            "/* ====================================================================== */\n"
+            "QScrollBar:vertical {\n"
+            "    background-color: #f4f4f4;\n"
+            "    width: 12px;\n"
+            "    margin: 0;\n"
+            "}\n"
+            "QScrollBar::handle:vertical {\n"
+            "    background-color: #c6c6c6;\n"
+            "    min-height: 24px;\n"
+            "}\n"
+            "QScrollBar::handle:vertical:hover {\n"
+            "    background-color: #8d8d8d;\n"
+            "}\n"
+            "QScrollBar:horizontal {\n"
+            "    background-color: #f4f4f4;\n"
+            "    height: 12px;\n"
+            "    margin: 0;\n"
+            "}\n"
+            "QScrollBar::handle:horizontal {\n"
+            "    background-color: #c6c6c6;\n"
+            "    min-width: 24px;\n"
+            "}\n"
+            "QScrollBar::handle:horizontal:hover {\n"
+            "    background-color: #8d8d8d;\n"
+            "}\n"
+            "QScrollBar::add-line,\n"
+            "QScrollBar::sub-line {\n"
+            "    width: 0;\n"
+            "    height: 0;\n"
+            "}\n"
+            "QScrollBar::add-page,\n"
+            "QScrollBar::sub-page {\n"
+            "    background: transparent;\n"
+            "}\n"
+            "\n"
+            "/* ====================================================================== */\n"
+            "/* 11. Progress bar                                                       */\n"
+            "/* ====================================================================== */\n"
+            "QProgressBar {\n"
+            "    background-color: #e0e0e0;\n"
+            "    border: none;\n"
+            "    border-radius: 0;\n"
+            "    text-align: center;\n"
+            "    color: #161616;\n"
+            "}\n"
+            "QProgressBar::chunk {\n"
+            "    background-color: #0f62fe;\n"
+            "}\n"
+            "\n"
+            "/* ====================================================================== */\n"
+            "/* 12. Alarm palette (PyDM) — embedded verbatim                           */\n"
+            "/* ====================================================================== */\n"
+            "/* PyDM's own default alarm rules, copied in so this sheet is             */\n"
+            "/* self-contained: alarm coloring works even when this sheet REPLACES     */\n"
+            "/* PyDM's default stylesheet (no PYDM_STYLESHEET_INCLUDE_DEFAULT needed).  */\n"
+            "/* Severity codes: 0 NONE  1 MINOR  2 MAJOR  3 INVALID  4 DISCONNECTED.    */\n"
+            "/* Colors are PyDM's own: #EBEB00 minor, #FF0000 major, #EB00EB invalid,   */\n"
+            "/* #FFFFFF disconnected. Edit here only to deliberately diverge from PyDM. */\n"
+            "\n"
+            "/* Alarm-sensitive BORDER (any widget) */\n"
+            '*[alarmSensitiveBorder="true"][alarmSeverity="0"] {\n'
+            "    padding: 2px;\n"
+            "}\n"
+            '*[alarmSensitiveBorder="true"][alarmSeverity="1"] {\n'
+            "    border: 2px solid #EBEB00;\n"
+            "}\n"
+            '*[alarmSensitiveBorder="true"][alarmSeverity="2"] {\n'
+            "    border: 2px solid #FF0000;\n"
+            "}\n"
+            '*[alarmSensitiveBorder="true"][alarmSeverity="3"] {\n'
+            "    border: 2px solid #EB00EB;\n"
+            "}\n"
+            '*[alarmSensitiveBorder="true"][alarmSeverity="4"] {\n'
+            "    border: 2px dashed #FFFFFF;\n"
+            "}\n"
+            "\n"
+            "/* PyDMDrawing border */\n"
+            'PyDMDrawing[alarmSensitiveBorder="true"] {\n'
+            "    border: none;\n"
+            "    qproperty-penWidth: 2;\n"
+            "}\n"
+            'PyDMDrawing[alarmSensitiveBorder="true"][alarmSeverity="1"] {\n'
+            "    border: none;\n"
+            "    qproperty-penColor: #EBEB00;\n"
+            "    qproperty-penStyle: SolidLine;\n"
+            "}\n"
+            'PyDMDrawing[alarmSensitiveBorder="true"][alarmSeverity="2"] {\n'
+            "    border: none;\n"
+            "    qproperty-penColor: #FF0000;\n"
+            "    qproperty-penStyle: SolidLine;\n"
+            "}\n"
+            'PyDMDrawing[alarmSensitiveBorder="true"][alarmSeverity="3"] {\n'
+            "    border: none;\n"
+            "    qproperty-penColor: #EB00EB;\n"
+            "    qproperty-penStyle: SolidLine;\n"
+            "}\n"
+            'PyDMDrawing[alarmSensitiveBorder="true"][alarmSeverity="4"] {\n'
+            "    border: none;\n"
+            "    qproperty-penColor: #FFFFFF;\n"
+            "    qproperty-penStyle: DashLine;\n"
+            "}\n"
+            "\n"
+            "/* Alarm-sensitive CONTENT — buttons / controls (background fill) */\n"
+            'PyDMCheckbox[alarmSensitiveContent="true"][alarmSeverity="1"],\n'
+            'PyDMSpinbox[alarmSensitiveContent="true"][alarmSeverity="1"],\n'
+            'PyDMEnumComboBox[alarmSensitiveContent="true"][alarmSeverity="1"],\n'
+            'PyDMPushButton[alarmSensitiveContent="true"][alarmSeverity="1"] {\n'
+            "    background-color: #EBEB00;\n"
+            "}\n"
+            'PyDMCheckbox[alarmSensitiveContent="true"][alarmSeverity="2"],\n'
+            'PyDMSpinbox[alarmSensitiveContent="true"][alarmSeverity="2"],\n'
+            'PyDMEnumComboBox[alarmSensitiveContent="true"][alarmSeverity="2"],\n'
+            'PyDMPushButton[alarmSensitiveContent="true"][alarmSeverity="2"] {\n'
+            "    background-color: #FF0000;\n"
+            "}\n"
+            'PyDMCheckbox[alarmSensitiveContent="true"][alarmSeverity="3"],\n'
+            'PyDMSpinbox[alarmSensitiveContent="true"][alarmSeverity="3"],\n'
+            'PyDMEnumComboBox[alarmSensitiveContent="true"][alarmSeverity="3"],\n'
+            'PyDMPushButton[alarmSensitiveContent="true"][alarmSeverity="3"] {\n'
+            "    background-color: #EB00EB;\n"
+            "}\n"
+            'PyDMCheckbox[alarmSensitiveContent="true"][alarmSeverity="4"],\n'
+            'PyDMSpinbox[alarmSensitiveContent="true"][alarmSeverity="4"],\n'
+            'PyDMEnumComboBox[alarmSensitiveContent="true"][alarmSeverity="4"],\n'
+            'PyDMPushButton[alarmSensitiveContent="true"][alarmSeverity="4"] {\n'
+            "    background-color: #FFFFFF;\n"
+            "}\n"
+            "\n"
+            "/* Alarm-sensitive CONTENT — labels / text (foreground color) */\n"
+            'PyDMLabel[alarmSensitiveContent="true"][alarmSeverity="1"],\n'
+            'PyDMLineEdit[alarmSensitiveContent="true"][alarmSeverity="1"],\n'
+            'PyDMSlider[alarmSensitiveContent="true"][alarmSeverity="1"] > QLabel#valueLabel {\n'
+            "    color: #EBEB00;\n"
+            "}\n"
+            'PyDMLabel[alarmSensitiveContent="true"][alarmSeverity="2"],\n'
+            'PyDMLineEdit[alarmSensitiveContent="true"][alarmSeverity="2"],\n'
+            'PyDMSlider[alarmSensitiveContent="true"][alarmSeverity="2"] > QLabel#valueLabel {\n'
+            "    color: #FF0000;\n"
+            "}\n"
+            'PyDMLabel[alarmSensitiveContent="true"][alarmSeverity="3"],\n'
+            'PyDMLineEdit[alarmSensitiveContent="true"][alarmSeverity="3"],\n'
+            'PyDMSlider[alarmSensitiveContent="true"][alarmSeverity="3"] > QLabel#valueLabel {\n'
+            "    color: #EB00EB;\n"
+            "}\n"
+            'PyDMLabel[alarmSensitiveContent="true"][alarmSeverity="4"],\n'
+            'PyDMLineEdit[alarmSensitiveContent="true"][alarmSeverity="4"],\n'
+            'PyDMSlider[alarmSensitiveContent="true"][alarmSeverity="4"] > QLabel#valueLabel {\n'
+            "    color: #FFFFFF;\n"
+            "}\n"
+            "\n"
+            "/* PyDMFrame background */\n"
+            'PyDMFrame[alarmSensitiveContent="true"][alarmSeverity="0"] {\n'
+            "    background-color: rgba(0,220,0,120);\n"
+            "}\n"
+            'PyDMFrame[alarmSensitiveContent="true"][alarmSeverity="1"] {\n'
+            "    background-color: rgba(220,220,0,255);\n"
+            "}\n"
+            'PyDMFrame[alarmSensitiveContent="true"][alarmSeverity="2"] {\n'
+            "    background-color: rgba(255,0,0,255);\n"
+            "}\n"
+            'PyDMFrame[alarmSensitiveContent="true"][alarmSeverity="3"] {\n'
+            "    background-color: rgba(220,0,220,120);\n"
+            "}\n"
+            'PyDMFrame[alarmSensitiveContent="true"][alarmSeverity="4"] {\n'
+            "    background-color: rgba(255,255,255,255);\n"
+            "}\n"
+            "\n"
+            "/* PyDMDrawing fill */\n"
+            'PyDMDrawing[alarmSensitiveContent="true"][alarmSeverity="1"] {\n'
+            "    qproperty-brush: #EBEB00;\n"
+            "}\n"
+            'PyDMDrawing[alarmSensitiveContent="true"][alarmSeverity="2"] {\n'
+            "    qproperty-brush: #FF0000;\n"
+            "}\n"
+            'PyDMDrawing[alarmSensitiveContent="true"][alarmSeverity="3"] {\n'
+            "    qproperty-brush: #EB00EB;\n"
+            "}\n"
+            'PyDMDrawing[alarmSensitiveContent="true"][alarmSeverity="4"] {\n'
+            "    qproperty-brush: #FFFFFF;\n"
+            "}\n"
+            ""
+        )
         self.frame = QtWidgets.QFrame(Form)
         self.frame.setGeometry(QtCore.QRect(2, 2, 795, 111))
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Preferred, QtWidgets.QSizePolicy.Preferred)
@@ -30,151 +646,13 @@ class Ui_Form(object):
         self.frame.setFrameShadow(QtWidgets.QFrame.Raised)
         self.frame.setObjectName("frame")
         self.layoutWidget = QtWidgets.QWidget(self.frame)
-        self.layoutWidget.setGeometry(QtCore.QRect(10, 0, 781, 109))
+        self.layoutWidget.setGeometry(QtCore.QRect(3, 0, 790, 109))
         self.layoutWidget.setObjectName("layoutWidget")
         self.gridLayout = QtWidgets.QGridLayout(self.layoutWidget)
         self.gridLayout.setContentsMargins(0, 0, 0, 0)
+        self.gridLayout.setHorizontalSpacing(5)
         self.gridLayout.setVerticalSpacing(10)
         self.gridLayout.setObjectName("gridLayout")
-        self.ByteIndicatorGap2Move = PyDMByteIndicator(self.layoutWidget)
-        self.ByteIndicatorGap2Move.setEnabled(False)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.ByteIndicatorGap2Move.sizePolicy().hasHeightForWidth())
-        self.ByteIndicatorGap2Move.setSizePolicy(sizePolicy)
-        self.ByteIndicatorGap2Move.setMinimumSize(QtCore.QSize(25, 0))
-        self.ByteIndicatorGap2Move.setMaximumSize(QtCore.QSize(25, 25))
-        self.ByteIndicatorGap2Move.setToolTip("")
-        self.ByteIndicatorGap2Move.setAlarmSensitiveContent(False)
-        self.ByteIndicatorGap2Move.setAlarmSensitiveBorder(False)
-        self.ByteIndicatorGap2Move.setPyDMToolTip("")
-        self.ByteIndicatorGap2Move.setBlinkOnChange(False)
-        self.ByteIndicatorGap2Move.setToggleMode(False)
-        self.ByteIndicatorGap2Move.setBlinkInterval(99)
-        self.ByteIndicatorGap2Move.setShowLabels(False)
-        self.ByteIndicatorGap2Move.setBigEndian(False)
-        self.ByteIndicatorGap2Move.setCircles(True)
-        self.ByteIndicatorGap2Move.setNumBits(1)
-        self.ByteIndicatorGap2Move.setShift(0)
-        self.ByteIndicatorGap2Move.setLabels(["Bit 0"])
-        self.ByteIndicatorGap2Move.setObjectName("ByteIndicatorGap2Move")
-        self.gridLayout.addWidget(self.ByteIndicatorGap2Move, 2, 5, 1, 1)
-        self.Center = QtWidgets.QLabel(self.layoutWidget)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Minimum)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.Center.sizePolicy().hasHeightForWidth())
-        self.Center.setSizePolicy(sizePolicy)
-        self.Center.setMinimumSize(QtCore.QSize(120, 0))
-        self.Center.setMaximumSize(QtCore.QSize(130, 16777215))
-        font = QtGui.QFont()
-        font.setPointSize(11)
-        self.Center.setFont(font)
-        self.Center.setStyleSheet("color: rgb(43, 43, 43);")
-        self.Center.setIndent(5)
-        self.Center.setObjectName("Center")
-        self.gridLayout.addWidget(self.Center, 1, 4, 1, 1)
-        self.ByteIndicatorCenter1Move = PyDMByteIndicator(self.layoutWidget)
-        self.ByteIndicatorCenter1Move.setEnabled(False)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.ByteIndicatorCenter1Move.sizePolicy().hasHeightForWidth())
-        self.ByteIndicatorCenter1Move.setSizePolicy(sizePolicy)
-        self.ByteIndicatorCenter1Move.setMinimumSize(QtCore.QSize(25, 0))
-        self.ByteIndicatorCenter1Move.setMaximumSize(QtCore.QSize(25, 25))
-        self.ByteIndicatorCenter1Move.setToolTip("")
-        self.ByteIndicatorCenter1Move.setAlarmSensitiveContent(False)
-        self.ByteIndicatorCenter1Move.setAlarmSensitiveBorder(False)
-        self.ByteIndicatorCenter1Move.setPyDMToolTip("")
-        self.ByteIndicatorCenter1Move.setBlinkOnChange(False)
-        self.ByteIndicatorCenter1Move.setToggleMode(False)
-        self.ByteIndicatorCenter1Move.setBlinkInterval(99)
-        self.ByteIndicatorCenter1Move.setShowLabels(False)
-        self.ByteIndicatorCenter1Move.setBigEndian(False)
-        self.ByteIndicatorCenter1Move.setCircles(True)
-        self.ByteIndicatorCenter1Move.setNumBits(1)
-        self.ByteIndicatorCenter1Move.setShift(0)
-        self.ByteIndicatorCenter1Move.setLabels(["Bit 0"])
-        self.ByteIndicatorCenter1Move.setObjectName("ByteIndicatorCenter1Move")
-        self.gridLayout.addWidget(self.ByteIndicatorCenter1Move, 1, 1, 1, 1)
-        self.GapSet2 = PyDMLineEdit(self.layoutWidget)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Minimum)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.GapSet2.sizePolicy().hasHeightForWidth())
-        self.GapSet2.setSizePolicy(sizePolicy)
-        self.GapSet2.setMinimumSize(QtCore.QSize(75, 32))
-        self.GapSet2.setMaximumSize(QtCore.QSize(75, 16777215))
-        font = QtGui.QFont()
-        font.setPointSize(11)
-        self.GapSet2.setFont(font)
-        self.GapSet2.setToolTip("")
-        self.GapSet2.setStyleSheet("color: rgb(43,43,43);\nbackground-color: rgb(250, 250, 250);")
-        self.GapSet2.setAlignment(QtCore.Qt.AlignCenter)
-        self.GapSet2.setPrecision(3)
-        self.GapSet2.setPrecisionFromPV(False)
-        self.GapSet2.setObjectName("GapSet2")
-        self.gridLayout.addWidget(self.GapSet2, 2, 7, 1, 1)
-        self.CenterLabel1 = QtWidgets.QLabel(self.layoutWidget)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.CenterLabel1.sizePolicy().hasHeightForWidth())
-        self.CenterLabel1.setSizePolicy(sizePolicy)
-        self.CenterLabel1.setMinimumSize(QtCore.QSize(120, 0))
-        self.CenterLabel1.setMaximumSize(QtCore.QSize(130, 16777215))
-        font = QtGui.QFont()
-        font.setPointSize(11)
-        self.CenterLabel1.setFont(font)
-        self.CenterLabel1.setStyleSheet("color: rgb(43, 43, 43);")
-        self.CenterLabel1.setIndent(5)
-        self.CenterLabel1.setObjectName("CenterLabel1")
-        self.gridLayout.addWidget(self.CenterLabel1, 1, 0, 1, 1)
-        self.CenterRBV2 = PyDMLabel(self.layoutWidget)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Minimum)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.CenterRBV2.sizePolicy().hasHeightForWidth())
-        self.CenterRBV2.setSizePolicy(sizePolicy)
-        self.CenterRBV2.setMinimumSize(QtCore.QSize(75, 0))
-        self.CenterRBV2.setMaximumSize(QtCore.QSize(75, 16777215))
-        font = QtGui.QFont()
-        font.setPointSize(11)
-        self.CenterRBV2.setFont(font)
-        self.CenterRBV2.setToolTip("")
-        self.CenterRBV2.setWhatsThis("")
-        self.CenterRBV2.setStyleSheet("color: rgb(43, 43, 43);")
-        self.CenterRBV2.setAlignment(QtCore.Qt.AlignCenter)
-        self.CenterRBV2.setPrecision(0)
-        self.CenterRBV2.setShowUnits(False)
-        self.CenterRBV2.setPrecisionFromPV(True)
-        self.CenterRBV2.setAlarmSensitiveContent(False)
-        self.CenterRBV2.setAlarmSensitiveBorder(True)
-        self.CenterRBV2.setPyDMToolTip("")
-        self.CenterRBV2.setEnableRichText(False)
-        self.CenterRBV2.setObjectName("CenterRBV2")
-        self.gridLayout.addWidget(self.CenterRBV2, 1, 6, 1, 1)
-        self.CenterSet1 = PyDMLineEdit(self.layoutWidget)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.CenterSet1.sizePolicy().hasHeightForWidth())
-        self.CenterSet1.setSizePolicy(sizePolicy)
-        self.CenterSet1.setMinimumSize(QtCore.QSize(75, 32))
-        self.CenterSet1.setMaximumSize(QtCore.QSize(75, 16777215))
-        font = QtGui.QFont()
-        font.setPointSize(11)
-        self.CenterSet1.setFont(font)
-        self.CenterSet1.setToolTip("")
-        self.CenterSet1.setStyleSheet("color: rgb(43,43,43);\nbackground-color: rgb(250, 250, 250);")
-        self.CenterSet1.setFrame(True)
-        self.CenterSet1.setAlignment(QtCore.Qt.AlignCenter)
-        self.CenterSet1.setPrecision(3)
-        self.CenterSet1.setPrecisionFromPV(False)
-        self.CenterSet1.setObjectName("CenterSet1")
-        self.gridLayout.addWidget(self.CenterSet1, 1, 3, 1, 1)
         self.CenterRBV1 = PyDMLabel(self.layoutWidget)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Minimum)
         sizePolicy.setHorizontalStretch(0)
@@ -199,63 +677,25 @@ class Ui_Form(object):
         self.CenterRBV1.setEnableRichText(False)
         self.CenterRBV1.setObjectName("CenterRBV1")
         self.gridLayout.addWidget(self.CenterRBV1, 1, 2, 1, 1)
-        self.GapLabel1 = QtWidgets.QLabel(self.layoutWidget)
+        self.CenterSet1 = PyDMLineEdit(self.layoutWidget)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.GapLabel1.sizePolicy().hasHeightForWidth())
-        self.GapLabel1.setSizePolicy(sizePolicy)
-        self.GapLabel1.setMinimumSize(QtCore.QSize(120, 0))
-        self.GapLabel1.setMaximumSize(QtCore.QSize(120, 16777215))
+        sizePolicy.setHeightForWidth(self.CenterSet1.sizePolicy().hasHeightForWidth())
+        self.CenterSet1.setSizePolicy(sizePolicy)
+        self.CenterSet1.setMinimumSize(QtCore.QSize(75, 32))
+        self.CenterSet1.setMaximumSize(QtCore.QSize(75, 16777215))
         font = QtGui.QFont()
         font.setPointSize(11)
-        self.GapLabel1.setFont(font)
-        self.GapLabel1.setStyleSheet("color: rgb(43,43,43);")
-        self.GapLabel1.setIndent(5)
-        self.GapLabel1.setObjectName("GapLabel1")
-        self.gridLayout.addWidget(self.GapLabel1, 2, 0, 1, 1)
-        self.GapSet1 = PyDMLineEdit(self.layoutWidget)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Minimum)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.GapSet1.sizePolicy().hasHeightForWidth())
-        self.GapSet1.setSizePolicy(sizePolicy)
-        self.GapSet1.setMinimumSize(QtCore.QSize(75, 32))
-        self.GapSet1.setMaximumSize(QtCore.QSize(75, 16777215))
-        font = QtGui.QFont()
-        font.setPointSize(11)
-        self.GapSet1.setFont(font)
-        self.GapSet1.setToolTip("")
-        self.GapSet1.setStyleSheet("color: rgb(43,43,43);\nbackground-color: rgb(250, 250, 250);")
-        self.GapSet1.setAlignment(QtCore.Qt.AlignCenter)
-        self.GapSet1.setPrecision(3)
-        self.GapSet1.setPrecisionFromPV(False)
-        self.GapSet1.setObjectName("GapSet1")
-        self.gridLayout.addWidget(self.GapSet1, 2, 3, 1, 1)
-        self.ByteIndicatorGap1Move = PyDMByteIndicator(self.layoutWidget)
-        self.ByteIndicatorGap1Move.setEnabled(False)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.ByteIndicatorGap1Move.sizePolicy().hasHeightForWidth())
-        self.ByteIndicatorGap1Move.setSizePolicy(sizePolicy)
-        self.ByteIndicatorGap1Move.setMinimumSize(QtCore.QSize(25, 0))
-        self.ByteIndicatorGap1Move.setMaximumSize(QtCore.QSize(25, 25))
-        self.ByteIndicatorGap1Move.setToolTip("")
-        self.ByteIndicatorGap1Move.setAlarmSensitiveContent(False)
-        self.ByteIndicatorGap1Move.setAlarmSensitiveBorder(False)
-        self.ByteIndicatorGap1Move.setPyDMToolTip("")
-        self.ByteIndicatorGap1Move.setBlinkOnChange(False)
-        self.ByteIndicatorGap1Move.setToggleMode(False)
-        self.ByteIndicatorGap1Move.setBlinkInterval(99)
-        self.ByteIndicatorGap1Move.setShowLabels(False)
-        self.ByteIndicatorGap1Move.setBigEndian(False)
-        self.ByteIndicatorGap1Move.setCircles(True)
-        self.ByteIndicatorGap1Move.setNumBits(1)
-        self.ByteIndicatorGap1Move.setShift(0)
-        self.ByteIndicatorGap1Move.setLabels(["Bit 0"])
-        self.ByteIndicatorGap1Move.setObjectName("ByteIndicatorGap1Move")
-        self.gridLayout.addWidget(self.ByteIndicatorGap1Move, 2, 1, 1, 1)
+        self.CenterSet1.setFont(font)
+        self.CenterSet1.setToolTip("")
+        self.CenterSet1.setStyleSheet("color: rgb(43,43,43);\nbackground-color: rgb(250, 250, 250);")
+        self.CenterSet1.setFrame(True)
+        self.CenterSet1.setAlignment(QtCore.Qt.AlignCenter)
+        self.CenterSet1.setPrecision(3)
+        self.CenterSet1.setPrecisionFromPV(False)
+        self.CenterSet1.setObjectName("CenterSet1")
+        self.gridLayout.addWidget(self.CenterSet1, 1, 3, 1, 1)
         self.GapRBV1 = PyDMLabel(self.layoutWidget)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Minimum)
         sizePolicy.setHorizontalStretch(0)
@@ -280,6 +720,185 @@ class Ui_Form(object):
         self.GapRBV1.setEnableRichText(False)
         self.GapRBV1.setObjectName("GapRBV1")
         self.gridLayout.addWidget(self.GapRBV1, 2, 2, 1, 1)
+        self.GapSet2 = PyDMLineEdit(self.layoutWidget)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Minimum)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.GapSet2.sizePolicy().hasHeightForWidth())
+        self.GapSet2.setSizePolicy(sizePolicy)
+        self.GapSet2.setMinimumSize(QtCore.QSize(75, 32))
+        self.GapSet2.setMaximumSize(QtCore.QSize(75, 16777215))
+        font = QtGui.QFont()
+        font.setPointSize(11)
+        self.GapSet2.setFont(font)
+        self.GapSet2.setToolTip("")
+        self.GapSet2.setStyleSheet("color: rgb(43,43,43);\nbackground-color: rgb(250, 250, 250);")
+        self.GapSet2.setAlignment(QtCore.Qt.AlignCenter)
+        self.GapSet2.setPrecision(3)
+        self.GapSet2.setPrecisionFromPV(False)
+        self.GapSet2.setObjectName("GapSet2")
+        self.gridLayout.addWidget(self.GapSet2, 2, 8, 1, 1)
+        self.CenterSet2 = PyDMLineEdit(self.layoutWidget)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Minimum)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.CenterSet2.sizePolicy().hasHeightForWidth())
+        self.CenterSet2.setSizePolicy(sizePolicy)
+        self.CenterSet2.setMinimumSize(QtCore.QSize(75, 32))
+        self.CenterSet2.setMaximumSize(QtCore.QSize(75, 16777215))
+        font = QtGui.QFont()
+        font.setPointSize(11)
+        self.CenterSet2.setFont(font)
+        self.CenterSet2.setToolTip("")
+        self.CenterSet2.setStyleSheet("color: rgb(43,43,43);\nbackground-color: rgb(250, 250, 250);")
+        self.CenterSet2.setAlignment(QtCore.Qt.AlignCenter)
+        self.CenterSet2.setPrecision(3)
+        self.CenterSet2.setPrecisionFromPV(False)
+        self.CenterSet2.setObjectName("CenterSet2")
+        self.gridLayout.addWidget(self.CenterSet2, 1, 8, 1, 1)
+        self.CenterRBV2 = PyDMLabel(self.layoutWidget)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Minimum)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.CenterRBV2.sizePolicy().hasHeightForWidth())
+        self.CenterRBV2.setSizePolicy(sizePolicy)
+        self.CenterRBV2.setMinimumSize(QtCore.QSize(75, 0))
+        self.CenterRBV2.setMaximumSize(QtCore.QSize(75, 16777215))
+        font = QtGui.QFont()
+        font.setPointSize(11)
+        self.CenterRBV2.setFont(font)
+        self.CenterRBV2.setToolTip("")
+        self.CenterRBV2.setWhatsThis("")
+        self.CenterRBV2.setStyleSheet("color: rgb(43, 43, 43);")
+        self.CenterRBV2.setAlignment(QtCore.Qt.AlignCenter)
+        self.CenterRBV2.setPrecision(0)
+        self.CenterRBV2.setShowUnits(False)
+        self.CenterRBV2.setPrecisionFromPV(True)
+        self.CenterRBV2.setAlarmSensitiveContent(False)
+        self.CenterRBV2.setAlarmSensitiveBorder(True)
+        self.CenterRBV2.setPyDMToolTip("")
+        self.CenterRBV2.setEnableRichText(False)
+        self.CenterRBV2.setObjectName("CenterRBV2")
+        self.gridLayout.addWidget(self.CenterRBV2, 1, 7, 1, 1)
+        self.PyDMPushButton = PyDMPushButton(self.layoutWidget)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.PyDMPushButton.sizePolicy().hasHeightForWidth())
+        self.PyDMPushButton.setSizePolicy(sizePolicy)
+        self.PyDMPushButton.setMinimumSize(QtCore.QSize(70, 0))
+        self.PyDMPushButton.setMaximumSize(QtCore.QSize(75, 16777215))
+        self.PyDMPushButton.setToolTip("")
+        self.PyDMPushButton.setAlarmSensitiveContent(False)
+        self.PyDMPushButton.setAlarmSensitiveBorder(False)
+        self.PyDMPushButton.setPyDMToolTip("")
+        self.PyDMPushButton.setMonitorDisp(False)
+        self.PyDMPushButton.setPyDMIcon("")
+        self.PyDMPushButton.setPasswordProtected(False)
+        self.PyDMPushButton.setPassword("")
+        self.PyDMPushButton.setProtectedPassword("")
+        self.PyDMPushButton.setShowConfirmDialog(True)
+        self.PyDMPushButton.setRelativeChange(False)
+        self.PyDMPushButton.setWriteWhenRelease(False)
+        self.PyDMPushButton.setObjectName("PyDMPushButton")
+        self.gridLayout.addWidget(self.PyDMPushButton, 1, 4, 1, 1)
+        self.ByteIndicatorGap1Move = PyDMByteIndicator(self.layoutWidget)
+        self.ByteIndicatorGap1Move.setEnabled(False)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.ByteIndicatorGap1Move.sizePolicy().hasHeightForWidth())
+        self.ByteIndicatorGap1Move.setSizePolicy(sizePolicy)
+        self.ByteIndicatorGap1Move.setMinimumSize(QtCore.QSize(25, 0))
+        self.ByteIndicatorGap1Move.setMaximumSize(QtCore.QSize(25, 25))
+        self.ByteIndicatorGap1Move.setToolTip("")
+        self.ByteIndicatorGap1Move.setAlarmSensitiveContent(False)
+        self.ByteIndicatorGap1Move.setAlarmSensitiveBorder(False)
+        self.ByteIndicatorGap1Move.setPyDMToolTip("")
+        self.ByteIndicatorGap1Move.setBlinkOnChange(False)
+        self.ByteIndicatorGap1Move.setToggleMode(False)
+        self.ByteIndicatorGap1Move.setBlinkInterval(99)
+        self.ByteIndicatorGap1Move.setShowLabels(False)
+        self.ByteIndicatorGap1Move.setBigEndian(False)
+        self.ByteIndicatorGap1Move.setCircles(True)
+        self.ByteIndicatorGap1Move.setNumBits(1)
+        self.ByteIndicatorGap1Move.setShift(0)
+        self.ByteIndicatorGap1Move.setLabels(["Bit 0"])
+        self.ByteIndicatorGap1Move.setObjectName("ByteIndicatorGap1Move")
+        self.gridLayout.addWidget(self.ByteIndicatorGap1Move, 2, 1, 1, 1)
+        self.VerticalLabel = QtWidgets.QLabel(self.layoutWidget)
+        font = QtGui.QFont()
+        font.setPointSize(11)
+        font.setBold(True)
+        font.setWeight(75)
+        self.VerticalLabel.setFont(font)
+        self.VerticalLabel.setObjectName("VerticalLabel")
+        self.gridLayout.addWidget(self.VerticalLabel, 0, 5, 1, 4)
+        self.HorizontalLabel = QtWidgets.QLabel(self.layoutWidget)
+        font = QtGui.QFont()
+        font.setPointSize(11)
+        font.setBold(True)
+        font.setWeight(75)
+        self.HorizontalLabel.setFont(font)
+        self.HorizontalLabel.setObjectName("HorizontalLabel")
+        self.gridLayout.addWidget(self.HorizontalLabel, 0, 0, 1, 4)
+        self.ByteIndicatorGap2Move = PyDMByteIndicator(self.layoutWidget)
+        self.ByteIndicatorGap2Move.setEnabled(False)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.ByteIndicatorGap2Move.sizePolicy().hasHeightForWidth())
+        self.ByteIndicatorGap2Move.setSizePolicy(sizePolicy)
+        self.ByteIndicatorGap2Move.setMinimumSize(QtCore.QSize(25, 0))
+        self.ByteIndicatorGap2Move.setMaximumSize(QtCore.QSize(25, 25))
+        self.ByteIndicatorGap2Move.setToolTip("")
+        self.ByteIndicatorGap2Move.setAlarmSensitiveContent(False)
+        self.ByteIndicatorGap2Move.setAlarmSensitiveBorder(False)
+        self.ByteIndicatorGap2Move.setPyDMToolTip("")
+        self.ByteIndicatorGap2Move.setBlinkOnChange(False)
+        self.ByteIndicatorGap2Move.setToggleMode(False)
+        self.ByteIndicatorGap2Move.setBlinkInterval(99)
+        self.ByteIndicatorGap2Move.setShowLabels(False)
+        self.ByteIndicatorGap2Move.setBigEndian(False)
+        self.ByteIndicatorGap2Move.setCircles(True)
+        self.ByteIndicatorGap2Move.setNumBits(1)
+        self.ByteIndicatorGap2Move.setShift(0)
+        self.ByteIndicatorGap2Move.setLabels(["Bit 0"])
+        self.ByteIndicatorGap2Move.setObjectName("ByteIndicatorGap2Move")
+        self.gridLayout.addWidget(self.ByteIndicatorGap2Move, 2, 6, 1, 1)
+        self.GapSet1 = PyDMLineEdit(self.layoutWidget)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Minimum)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.GapSet1.sizePolicy().hasHeightForWidth())
+        self.GapSet1.setSizePolicy(sizePolicy)
+        self.GapSet1.setMinimumSize(QtCore.QSize(75, 32))
+        self.GapSet1.setMaximumSize(QtCore.QSize(75, 16777215))
+        font = QtGui.QFont()
+        font.setPointSize(11)
+        self.GapSet1.setFont(font)
+        self.GapSet1.setToolTip("")
+        self.GapSet1.setStyleSheet("color: rgb(43,43,43);\nbackground-color: rgb(250, 250, 250);")
+        self.GapSet1.setAlignment(QtCore.Qt.AlignCenter)
+        self.GapSet1.setPrecision(3)
+        self.GapSet1.setPrecisionFromPV(False)
+        self.GapSet1.setObjectName("GapSet1")
+        self.gridLayout.addWidget(self.GapSet1, 2, 3, 1, 1)
+        self.GapLabel1 = QtWidgets.QLabel(self.layoutWidget)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.GapLabel1.sizePolicy().hasHeightForWidth())
+        self.GapLabel1.setSizePolicy(sizePolicy)
+        self.GapLabel1.setMinimumSize(QtCore.QSize(120, 0))
+        self.GapLabel1.setMaximumSize(QtCore.QSize(120, 16777215))
+        font = QtGui.QFont()
+        font.setPointSize(11)
+        self.GapLabel1.setFont(font)
+        self.GapLabel1.setStyleSheet("color: rgb(43,43,43);")
+        self.GapLabel1.setIndent(5)
+        self.GapLabel1.setObjectName("GapLabel1")
+        self.gridLayout.addWidget(self.GapLabel1, 2, 0, 1, 1)
         self.ByteIndicatorCenter2Move = PyDMByteIndicator(self.layoutWidget)
         self.ByteIndicatorCenter2Move.setEnabled(False)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
@@ -303,7 +922,7 @@ class Ui_Form(object):
         self.ByteIndicatorCenter2Move.setShift(0)
         self.ByteIndicatorCenter2Move.setLabels(["Bit 0"])
         self.ByteIndicatorCenter2Move.setObjectName("ByteIndicatorCenter2Move")
-        self.gridLayout.addWidget(self.ByteIndicatorCenter2Move, 1, 5, 1, 1)
+        self.gridLayout.addWidget(self.ByteIndicatorCenter2Move, 1, 6, 1, 1)
         self.GapLabel2 = QtWidgets.QLabel(self.layoutWidget)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Minimum)
         sizePolicy.setHorizontalStretch(0)
@@ -319,7 +938,24 @@ class Ui_Form(object):
         self.GapLabel2.setStyleSheet("color: rgb(43, 43, 43);")
         self.GapLabel2.setIndent(5)
         self.GapLabel2.setObjectName("GapLabel2")
-        self.gridLayout.addWidget(self.GapLabel2, 2, 4, 1, 1)
+        self.gridLayout.addWidget(self.GapLabel2, 2, 5, 1, 1)
+        self.PyDMPushButton_2 = PyDMPushButton(self.layoutWidget)
+        self.PyDMPushButton_2.setMinimumSize(QtCore.QSize(70, 0))
+        self.PyDMPushButton_2.setMaximumSize(QtCore.QSize(75, 16777215))
+        self.PyDMPushButton_2.setToolTip("")
+        self.PyDMPushButton_2.setAlarmSensitiveContent(False)
+        self.PyDMPushButton_2.setAlarmSensitiveBorder(False)
+        self.PyDMPushButton_2.setPyDMToolTip("")
+        self.PyDMPushButton_2.setMonitorDisp(False)
+        self.PyDMPushButton_2.setPyDMIcon("")
+        self.PyDMPushButton_2.setPasswordProtected(False)
+        self.PyDMPushButton_2.setPassword("")
+        self.PyDMPushButton_2.setProtectedPassword("")
+        self.PyDMPushButton_2.setShowConfirmDialog(True)
+        self.PyDMPushButton_2.setRelativeChange(False)
+        self.PyDMPushButton_2.setWriteWhenRelease(False)
+        self.PyDMPushButton_2.setObjectName("PyDMPushButton_2")
+        self.gridLayout.addWidget(self.PyDMPushButton_2, 2, 4, 1, 1)
         self.GapRBV2 = PyDMLabel(self.layoutWidget)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Minimum)
         sizePolicy.setHorizontalStretch(0)
@@ -343,41 +979,95 @@ class Ui_Form(object):
         self.GapRBV2.setPyDMToolTip("")
         self.GapRBV2.setEnableRichText(False)
         self.GapRBV2.setObjectName("GapRBV2")
-        self.gridLayout.addWidget(self.GapRBV2, 2, 6, 1, 1)
-        self.CenterSet2 = PyDMLineEdit(self.layoutWidget)
+        self.gridLayout.addWidget(self.GapRBV2, 2, 7, 1, 1)
+        self.CenterLabel1 = QtWidgets.QLabel(self.layoutWidget)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.CenterLabel1.sizePolicy().hasHeightForWidth())
+        self.CenterLabel1.setSizePolicy(sizePolicy)
+        self.CenterLabel1.setMinimumSize(QtCore.QSize(120, 0))
+        self.CenterLabel1.setMaximumSize(QtCore.QSize(130, 16777215))
+        font = QtGui.QFont()
+        font.setPointSize(11)
+        self.CenterLabel1.setFont(font)
+        self.CenterLabel1.setStyleSheet("color: rgb(43, 43, 43);")
+        self.CenterLabel1.setIndent(5)
+        self.CenterLabel1.setObjectName("CenterLabel1")
+        self.gridLayout.addWidget(self.CenterLabel1, 1, 0, 1, 1)
+        self.Center = QtWidgets.QLabel(self.layoutWidget)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Minimum)
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.CenterSet2.sizePolicy().hasHeightForWidth())
-        self.CenterSet2.setSizePolicy(sizePolicy)
-        self.CenterSet2.setMinimumSize(QtCore.QSize(75, 32))
-        self.CenterSet2.setMaximumSize(QtCore.QSize(75, 16777215))
+        sizePolicy.setHeightForWidth(self.Center.sizePolicy().hasHeightForWidth())
+        self.Center.setSizePolicy(sizePolicy)
+        self.Center.setMinimumSize(QtCore.QSize(120, 0))
+        self.Center.setMaximumSize(QtCore.QSize(130, 16777215))
         font = QtGui.QFont()
         font.setPointSize(11)
-        self.CenterSet2.setFont(font)
-        self.CenterSet2.setToolTip("")
-        self.CenterSet2.setStyleSheet("color: rgb(43,43,43);\nbackground-color: rgb(250, 250, 250);")
-        self.CenterSet2.setAlignment(QtCore.Qt.AlignCenter)
-        self.CenterSet2.setPrecision(3)
-        self.CenterSet2.setPrecisionFromPV(False)
-        self.CenterSet2.setObjectName("CenterSet2")
-        self.gridLayout.addWidget(self.CenterSet2, 1, 7, 1, 1)
-        self.VerticalLabel = QtWidgets.QLabel(self.layoutWidget)
-        font = QtGui.QFont()
-        font.setPointSize(11)
-        font.setBold(True)
-        font.setWeight(75)
-        self.VerticalLabel.setFont(font)
-        self.VerticalLabel.setObjectName("VerticalLabel")
-        self.gridLayout.addWidget(self.VerticalLabel, 0, 4, 1, 4)
-        self.HorizontalLabel = QtWidgets.QLabel(self.layoutWidget)
-        font = QtGui.QFont()
-        font.setPointSize(11)
-        font.setBold(True)
-        font.setWeight(75)
-        self.HorizontalLabel.setFont(font)
-        self.HorizontalLabel.setObjectName("HorizontalLabel")
-        self.gridLayout.addWidget(self.HorizontalLabel, 0, 0, 1, 4)
+        self.Center.setFont(font)
+        self.Center.setStyleSheet("color: rgb(43, 43, 43);")
+        self.Center.setIndent(5)
+        self.Center.setObjectName("Center")
+        self.gridLayout.addWidget(self.Center, 1, 5, 1, 1)
+        self.ByteIndicatorCenter1Move = PyDMByteIndicator(self.layoutWidget)
+        self.ByteIndicatorCenter1Move.setEnabled(False)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.ByteIndicatorCenter1Move.sizePolicy().hasHeightForWidth())
+        self.ByteIndicatorCenter1Move.setSizePolicy(sizePolicy)
+        self.ByteIndicatorCenter1Move.setMinimumSize(QtCore.QSize(25, 0))
+        self.ByteIndicatorCenter1Move.setMaximumSize(QtCore.QSize(25, 25))
+        self.ByteIndicatorCenter1Move.setToolTip("")
+        self.ByteIndicatorCenter1Move.setAlarmSensitiveContent(False)
+        self.ByteIndicatorCenter1Move.setAlarmSensitiveBorder(False)
+        self.ByteIndicatorCenter1Move.setPyDMToolTip("")
+        self.ByteIndicatorCenter1Move.setBlinkOnChange(False)
+        self.ByteIndicatorCenter1Move.setToggleMode(False)
+        self.ByteIndicatorCenter1Move.setBlinkInterval(99)
+        self.ByteIndicatorCenter1Move.setShowLabels(False)
+        self.ByteIndicatorCenter1Move.setBigEndian(False)
+        self.ByteIndicatorCenter1Move.setCircles(True)
+        self.ByteIndicatorCenter1Move.setNumBits(1)
+        self.ByteIndicatorCenter1Move.setShift(0)
+        self.ByteIndicatorCenter1Move.setLabels(["Bit 0"])
+        self.ByteIndicatorCenter1Move.setObjectName("ByteIndicatorCenter1Move")
+        self.gridLayout.addWidget(self.ByteIndicatorCenter1Move, 1, 1, 1, 1)
+        self.PyDMPushButton_3 = PyDMPushButton(self.layoutWidget)
+        self.PyDMPushButton_3.setMinimumSize(QtCore.QSize(70, 0))
+        self.PyDMPushButton_3.setMaximumSize(QtCore.QSize(75, 16777215))
+        self.PyDMPushButton_3.setToolTip("")
+        self.PyDMPushButton_3.setAlarmSensitiveContent(False)
+        self.PyDMPushButton_3.setAlarmSensitiveBorder(False)
+        self.PyDMPushButton_3.setPyDMToolTip("")
+        self.PyDMPushButton_3.setMonitorDisp(False)
+        self.PyDMPushButton_3.setPyDMIcon("")
+        self.PyDMPushButton_3.setPasswordProtected(False)
+        self.PyDMPushButton_3.setPassword("")
+        self.PyDMPushButton_3.setProtectedPassword("")
+        self.PyDMPushButton_3.setShowConfirmDialog(True)
+        self.PyDMPushButton_3.setRelativeChange(False)
+        self.PyDMPushButton_3.setWriteWhenRelease(False)
+        self.PyDMPushButton_3.setObjectName("PyDMPushButton_3")
+        self.gridLayout.addWidget(self.PyDMPushButton_3, 1, 9, 1, 1)
+        self.PyDMPushButton_4 = PyDMPushButton(self.layoutWidget)
+        self.PyDMPushButton_4.setMinimumSize(QtCore.QSize(70, 0))
+        self.PyDMPushButton_4.setMaximumSize(QtCore.QSize(75, 16777215))
+        self.PyDMPushButton_4.setToolTip("")
+        self.PyDMPushButton_4.setAlarmSensitiveContent(False)
+        self.PyDMPushButton_4.setAlarmSensitiveBorder(False)
+        self.PyDMPushButton_4.setPyDMToolTip("")
+        self.PyDMPushButton_4.setMonitorDisp(False)
+        self.PyDMPushButton_4.setPyDMIcon("")
+        self.PyDMPushButton_4.setPasswordProtected(False)
+        self.PyDMPushButton_4.setPassword("")
+        self.PyDMPushButton_4.setProtectedPassword("")
+        self.PyDMPushButton_4.setShowConfirmDialog(True)
+        self.PyDMPushButton_4.setRelativeChange(False)
+        self.PyDMPushButton_4.setWriteWhenRelease(False)
+        self.PyDMPushButton_4.setObjectName("PyDMPushButton_4")
+        self.gridLayout.addWidget(self.PyDMPushButton_4, 2, 9, 1, 1)
 
         self.retranslateUi(Form)
         QtCore.QMetaObject.connectSlotsByName(Form)
@@ -385,9 +1075,25 @@ class Ui_Form(object):
     def retranslateUi(self, Form):
         _translate = QtCore.QCoreApplication.translate
         Form.setWindowTitle(_translate("Form", "Form"))
-        self.Center.setText(_translate("Form", "Center (mm)"))
-        self.CenterLabel1.setText(_translate("Form", "Center (mm)"))
-        self.GapLabel1.setText(_translate("Form", "Gap (mm)"))
-        self.GapLabel2.setText(_translate("Form", "Gap (mm)"))
+        self.PyDMPushButton.setText(_translate("Form", "Set 0"))
+        self.PyDMPushButton.setConfirmMessage(_translate("Form", "Are you sure you want to proceed?"))
+        self.PyDMPushButton.setPressValue(_translate("Form", "0"))
+        self.PyDMPushButton.setReleaseValue(_translate("Form", "None"))
         self.VerticalLabel.setText(_translate("Form", "Vertical"))
         self.HorizontalLabel.setText(_translate("Form", "Horizontal"))
+        self.GapLabel1.setText(_translate("Form", "Gap (mm)"))
+        self.GapLabel2.setText(_translate("Form", "Gap (mm)"))
+        self.PyDMPushButton_2.setText(_translate("Form", "Set 0"))
+        self.PyDMPushButton_2.setConfirmMessage(_translate("Form", "Are you sure you want to proceed?"))
+        self.PyDMPushButton_2.setPressValue(_translate("Form", "0"))
+        self.PyDMPushButton_2.setReleaseValue(_translate("Form", "None"))
+        self.CenterLabel1.setText(_translate("Form", "Center (mm)"))
+        self.Center.setText(_translate("Form", "Center (mm)"))
+        self.PyDMPushButton_3.setText(_translate("Form", "Set 0"))
+        self.PyDMPushButton_3.setConfirmMessage(_translate("Form", "Are you sure you want to proceed?"))
+        self.PyDMPushButton_3.setPressValue(_translate("Form", "0"))
+        self.PyDMPushButton_3.setReleaseValue(_translate("Form", "None"))
+        self.PyDMPushButton_4.setText(_translate("Form", "Set 0"))
+        self.PyDMPushButton_4.setConfirmMessage(_translate("Form", "Are you sure you want to proceed?"))
+        self.PyDMPushButton_4.setPressValue(_translate("Form", "0"))
+        self.PyDMPushButton_4.setReleaseValue(_translate("Form", "None"))

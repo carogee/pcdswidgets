@@ -47,6 +47,10 @@ class MotorBeckhoffSlitsBase(DesignerWidget):
     GapSet1: "PyDMLineEdit"
     GapSet2: "PyDMLineEdit"
     HorizontalLabel: "QtWidgets.QLabel"
+    PyDMPushButton: "PyDMPushButton"
+    PyDMPushButton_2: "PyDMPushButton"
+    PyDMPushButton_3: "PyDMPushButton"
+    PyDMPushButton_4: "PyDMPushButton"
     VerticalLabel: "QtWidgets.QLabel"
     frame: "QtWidgets.QFrame"
     layoutWidget: "QtWidgets.QWidget"
@@ -54,18 +58,22 @@ class MotorBeckhoffSlitsBase(DesignerWidget):
     ui_form = Ui_Form
     _macro_to_widget = {
         "prefix": [
-            "ByteIndicatorGap2Move",
-            "ByteIndicatorCenter1Move",
-            "GapSet2",
-            "CenterRBV2",
-            "CenterSet1",
             "CenterRBV1",
-            "GapSet1",
-            "ByteIndicatorGap1Move",
+            "CenterSet1",
             "GapRBV1",
-            "ByteIndicatorCenter2Move",
-            "GapRBV2",
+            "GapSet2",
             "CenterSet2",
+            "CenterRBV2",
+            "PyDMPushButton",
+            "ByteIndicatorGap1Move",
+            "ByteIndicatorGap2Move",
+            "GapSet1",
+            "ByteIndicatorCenter2Move",
+            "PyDMPushButton_2",
+            "GapRBV2",
+            "ByteIndicatorCenter1Move",
+            "PyDMPushButton_3",
+            "PyDMPushButton_4",
         ],
     }
     _widget_to_macro = {
@@ -105,6 +113,18 @@ class MotorBeckhoffSlitsBase(DesignerWidget):
         "GapSet2": [
             "prefix",
         ],
+        "PyDMPushButton": [
+            "prefix",
+        ],
+        "PyDMPushButton_2": [
+            "prefix",
+        ],
+        "PyDMPushButton_3": [
+            "prefix",
+        ],
+        "PyDMPushButton_4": [
+            "prefix",
+        ],
     }
     _widget_to_pre_template = {
         "ByteIndicatorCenter1Move": [
@@ -141,6 +161,18 @@ class MotorBeckhoffSlitsBase(DesignerWidget):
             ("channel", """ca://${prefix}:XWID_REQ"""),
         ],
         "GapSet2": [
+            ("channel", """ca://${prefix}:YWID_REQ"""),
+        ],
+        "PyDMPushButton": [
+            ("channel", """ca://${prefix}:XCEN_REQ"""),
+        ],
+        "PyDMPushButton_2": [
+            ("channel", """ca://${prefix}:XWID_REQ"""),
+        ],
+        "PyDMPushButton_3": [
+            ("channel", """ca://${prefix}:YCEN_REQ"""),
+        ],
+        "PyDMPushButton_4": [
             ("channel", """ca://${prefix}:YWID_REQ"""),
         ],
     }
